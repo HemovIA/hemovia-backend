@@ -18,6 +18,7 @@ services:
       DONATION_CHAT_ENABLED: &chat_enabled ${DONATION_CHAT_ENABLED:-false}
       DONATION_CHAT_OLLAMA_URL: http://ollama:11434
       DONATION_CHAT_OLLAMA_MODEL: &chat_model qwen3:4b-instruct-2507-q4_K_M
+      DONATION_CHAT_REQUEST_TIMEOUT: ${DONATION_CHAT_REQUEST_TIMEOUT:-60s}
   ollama:
     image: ollama/ollama@sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec
     restart: unless-stopped
