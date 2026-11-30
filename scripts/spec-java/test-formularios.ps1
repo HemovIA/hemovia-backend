@@ -27,15 +27,17 @@ foreach ($fixedPort in @(5179,5180,18080)) {
   try { $probe.Start() } catch { throw "Porta $fixedPort ocupada; não será encerrado processo externo." } finally { $probe.Stop() }
 }
 $previous = @{}
-$names = @('JAVA_HOME','HEMOVIA_TEST_JDBC_URL','HEMOVIA_TEST_DB_USER','HEMOVIA_TEST_DB_PASSWORD','POSTGRES_HOST','POSTGRES_PORT','POSTGRES_DB','POSTGRES_USER','POSTGRES_PASSWORD','HEMOVIA_API_PROXY_TARGET','HEMOVIA_VITE_ENV_DIR','HEMOVIA_TEST_CHAT_MODEL_PORT')
+$names = @('JAVA_HOME','HEMOVIA_TEST_JDBC_URL','HEMOVIA_TEST_DB_USER','HEMOVIA_TEST_DB_PASSWORD','POSTGRES_HOST','POSTGRES_PORT','POSTGRES_DB','POSTGRES_USER','POSTGRES_PASSWORD','HEMOVIA_API_PROXY_TARGET','HEMOVIA_VITE_ENV_DIR','HEMOVIA_TEST_CHAT_MODEL_PORT','SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE')
 foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name,'Process') }
 $oldPath = $env:Path; $env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-22'; $env:Path = "$env:JAVA_HOME\bin;$env:Path"
+# Os contextos Spring em cache compartilham o mesmo servidor PostgreSQL de teste.
+$env:SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE = '0'
 $started = $false; $app = $null; $viteTest = $null; $viteQa = $null; $result = 1
 Push-Location $taskRoot
 try {
   & "$pg\initdb.exe" -D $cluster -U qa -A trust --encoding=UTF8 --locale=C *> (Join-Path $run 'initdb.log')
   if ($LASTEXITCODE -ne 0) { throw 'initdb falhou; consulte initdb.log.' }
-  $launcher = Start-Process -FilePath "$pg\pg_ctl.exe" -ArgumentList @('-D', "`"$cluster`"", '-l', "`"$cluster\server.log`"", '-o', "`"-h 127.0.0.1 -p $port`"", '-w', 'start') -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $run 'pg-start.log') -RedirectStandardError (Join-Path $run 'pg-start.err')
+  $launcher = Start-Process -FilePath "$pg\pg_ctl.exe" -ArgumentList @('-D', "`"$cluster`"", '-l', "`"$cluster\server.log`"", '-o', "`"-h 127.0.0.1 -p $port -c max_connections=100`"", '-w', 'start') -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $run 'pg-start.log') -RedirectStandardError (Join-Path $run 'pg-start.err')
   $started = $true
   if (-not $launcher.WaitForExit(20000)) { throw 'Inicializador PostgreSQL excedeu o prazo.' }
   & "$pg\pg_isready.exe" -h 127.0.0.1 -p $port *> $null

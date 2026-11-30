@@ -29,5 +29,5 @@ public class QueryHospitals {
         var found=store.find(id,null,null,user,0,1);
         return found.getContent().stream().map(QueryHospitals::response).findFirst().orElseThrow(() -> new ResourceNotFoundException("Hospital",id));
     }
-    private static HospitalResponse response(Hospital h) { return new HospitalResponse(h.getId(),h.getName(),h.getCity(),h.getLatitude(),h.getLongitude(),h.getPriority()); }
+    private static HospitalResponse response(Hospital h) { return new HospitalResponse(h.getId(),h.getName(),h.getCity(),h.getLatitude(),h.getLongitude(),h.getPriority(),h.getDeliveryAddress()); }
 }

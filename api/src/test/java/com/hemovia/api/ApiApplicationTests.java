@@ -24,8 +24,8 @@ class ApiApplicationTests {
     }
 
     @Test
-    void deveAplicarAsMigracoesAteAV19AoSubirOContexto() {
+    void deveAplicarAsMigracoesAteAV20AoSubirOContexto() {
         // Ciclo 4 da Seção 2: ao subir, a aplicação deixa o banco na última versão da aplicação
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("19");
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("20");
     }
 }

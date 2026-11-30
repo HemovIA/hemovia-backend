@@ -65,6 +65,12 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, ApiPrefixConfiguration.PREFIXO + "/requests/*/cancel").hasRole(Role.HOSPITAL.name())
                 .requestMatchers(HttpMethod.POST, ApiPrefixConfiguration.PREFIXO + "/route-graph/nodes", ApiPrefixConfiguration.PREFIXO + "/route-graph/edges").hasRole(Role.ADMIN.name())
                 .requestMatchers(HttpMethod.POST, ApiPrefixConfiguration.PREFIXO + "/routes/calculate").hasRole(Role.HEMOCENTRO.name())
+                .requestMatchers(ApiPrefixConfiguration.PREFIXO + "/trips/planning/**").hasRole(Role.HEMOCENTRO.name())
+                .requestMatchers(HttpMethod.POST, ApiPrefixConfiguration.PREFIXO + "/trips").hasRole(Role.HEMOCENTRO.name())
+                .requestMatchers(HttpMethod.POST, ApiPrefixConfiguration.PREFIXO + "/trips/*/stops/*/complete",
+                        ApiPrefixConfiguration.PREFIXO + "/trips/*/return").hasRole(Role.TRANSPORTADOR.name())
+                .requestMatchers(ApiPrefixConfiguration.PREFIXO + "/trips", ApiPrefixConfiguration.PREFIXO + "/trips/**")
+                        .hasAnyRole(Role.HEMOCENTRO.name(), Role.TRANSPORTADOR.name())
                 .requestMatchers(HttpMethod.POST, ApiPrefixConfiguration.PREFIXO + "/transports/start").hasRole(Role.HEMOCENTRO.name())
                 .requestMatchers(HttpMethod.POST, ApiPrefixConfiguration.PREFIXO + "/transports/*/complete").hasRole(Role.HOSPITAL.name())
                 .requestMatchers(HttpMethod.POST, ApiPrefixConfiguration.PREFIXO + "/vehicles").hasRole(Role.ADMIN.name())
@@ -97,4 +103,3 @@ public class SecurityConfig {
         return source;
     }
 }
-

@@ -68,9 +68,9 @@ class AtualizacaoDeBancoLegadoTest {
     }
 
     @Test
-    void deveChegarNaVersao19() {
+    void deveChegarNaVersao20() {
         // Então o Flyway termina na última migration
-        assertThat(banco.versaoAtual()).isEqualTo("19");
+        assertThat(banco.versaoAtual()).isEqualTo("20");
     }
 
     @Test

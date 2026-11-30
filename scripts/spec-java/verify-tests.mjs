@@ -25,7 +25,10 @@ const maven = spawnSync(process.platform === 'win32' ? 'mvn.cmd' : 'mvn',
 writeFileSync(path.join(directory, 'maven.log'), `${maven.stdout ?? ''}\n${maven.stderr ?? ''}`);
 let cases = [], reportError;
 try { cases = readFreshReports(directory, startedAt); } catch (error) { reportError = error; }
-const sharedCriteria = new Set(['AC-124', 'AC-132', 'AC-133', 'AC-134', 'AC-135', 'AC-138']);
+const sharedCriteria = new Set([
+  'AC-124', 'AC-132', 'AC-133', 'AC-134', 'AC-135', 'AC-138',
+  'AC-144', 'AC-148', 'AC-149', 'AC-153', 'AC-154', 'AC-155', 'AC-157',
+]);
 function junitPassed(id) {
   if (reportError) throw reportError;
   const result = assessCriterion(cases, manifest[id]);

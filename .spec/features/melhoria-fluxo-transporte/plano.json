@@ -1,0 +1,61 @@
+{
+  "runId": "hemovia-backend-melhoria-fluxo-transporte-mx3fblnt",
+  "feature": "melhoria-fluxo-transporte",
+  "agent": "codex",
+  "modo": "sequencial",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-30 15:29",
+  "branchTrabalho": "spec/melhoria-fluxo-transporte",
+  "baseDir": ".spec/features/melhoria-fluxo-transporte",
+  "specDir": ".spec",
+  "repoName": "hemovia-backend",
+  "logsDir": "../onp-worktrees/hemovia-backend-melhoria-fluxo-transporte-logs",
+  "ondas": [],
+  "faixas": [],
+  "sequenciais": [
+    {
+      "id": "T-072",
+      "titulo": "Integrar as provas e atualizar o roteiro operacional",
+      "modelo": "gpt-6.2-sol",
+      "esforco": "medium",
+      "arquivos": [
+        "scripts/spec-java/acceptance-cases.json",
+        "scripts/spec-java/verify-tests.mjs",
+        "scripts/spec-java/test-formularios.ps1",
+        "onpspec.config.json",
+        "README.md",
+        "api/src/test/java/com/hemovia/api/ApiApplicationTests.java",
+        "api/src/test/java/com/hemovia/api/model/MigrationSourcesTest.java",
+        "api/src/test/java/com/hemovia/api/migration/AtualizacaoDeBancoLegadoTest.java",
+        "api/src/test/java/com/hemovia/api/migration/MigracoesEmBancoVazioTest.java",
+        "api/src/test/java/com/hemovia/api/migration/MigracaoV16TransportesTest.java",
+        "api/src/test/java/com/hemovia/api/documentation/OpenApiContractIT.java",
+        "../hemovia-frontend/docs/roteiros-demo/04-requisicoes-e-distribuicao.md",
+        "../hemovia-frontend/tests/transport-trip-integrated.spec.ts"
+      ],
+      "refs": [
+        "US-045",
+        "US-048",
+        "US-049",
+        "AC-140",
+        "AC-150",
+        "AC-152",
+        "AC-154"
+      ]
+    }
+  ],
+  "concluidas": [
+    "T-065",
+    "T-066",
+    "T-067",
+    "T-068",
+    "T-069",
+    "T-070",
+    "T-071"
+  ],
+  "avisos": [
+    "T-072 está [em-andamento] — entrou no plano; se já houver trabalho local, commite antes de executar"
+  ]
+}

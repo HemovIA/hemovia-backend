@@ -50,10 +50,51 @@ public class OsrmRoadRoutingProvider implements RoadRoutingProvider {
     }
 
     @Override
-    public synchronized RoadSegment route(GeoPoint from, GeoPoint to) {
+    public RoadSegment route(GeoPoint from, GeoPoint to) {
+        return route(List.of(from, to));
+    }
+
+    @Override
+    public RoadSegment route(List<GeoPoint> points) {
+        return parseRoute(get("route", points, "?overview=full&geometries=geojson&steps=false"));
+    }
+
+    @Override
+    public long[][] travelTimes(List<GeoPoint> points) {
+        var table = get("table", points, "?annotations=duration").path("durations");
+        int size = points.size();
+        if (!table.isArray() || table.size() != size) {
+            throw unavailable();
+        }
+        long[][] times = new long[size][size];
+        for (int i = 0; i < size; i++) {
+            var row = table.get(i);
+            if (!row.isArray() || row.size() != size) {
+                throw unavailable();
+            }
+            for (int j = 0; j < size; j++) {
+                var cell = row.get(j);
+                if (cell.isNull()) {
+                    times[i][j] = -1;
+                } else if (cell.isNumber() && Double.isFinite(cell.asDouble())
+                        && cell.asDouble() >= 0 && cell.asDouble() < Integer.MAX_VALUE) {
+                    times[i][j] = (long) Math.ceil(cell.asDouble());
+                } else {
+                    throw unavailable();
+                }
+            }
+        }
+        return times;
+    }
+
+    private synchronized JsonNode get(String service, List<GeoPoint> points, String query) {
         try {
             throttle();
-            HttpRequest request = HttpRequest.newBuilder(routeUri(from, to))
+            String base = properties.getBaseUrl().replaceAll("/+$", "");
+            String locations = points.stream().map(point -> point.longitude() + "," + point.latitude())
+                    .collect(java.util.stream.Collectors.joining(";"));
+            URI uri = URI.create(base + "/" + service + "/v1/driving/" + locations + query);
+            HttpRequest request = HttpRequest.newBuilder(uri)
                     .timeout(properties.getRequestTimeout())
                     .header("User-Agent", "Hemovia/1.0")
                     .GET().build();
@@ -63,13 +104,13 @@ public class OsrmRoadRoutingProvider implements RoadRoutingProvider {
             }
             JsonNode root = mapper.readTree(response.body());
             String code = root.path("code").asText();
-            if ("NoRoute".equals(code) || "NoSegment".equals(code)) {
+            if ("NoRoute".equals(code) || "NoSegment".equals(code) || "NoTable".equals(code)) {
                 throw new InvalidRouteException("Não há rota viária entre os pontos.");
             }
             if (response.statusCode() != 200 || !"Ok".equals(code)) {
                 throw unavailable();
             }
-            return parseRoute(root);
+            return root;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw unavailable();
@@ -81,13 +122,6 @@ public class OsrmRoadRoutingProvider implements RoadRoutingProvider {
             lastCompletedCall = System.nanoTime();
             called = true;
         }
-    }
-
-    private URI routeUri(GeoPoint from, GeoPoint to) {
-        String base = properties.getBaseUrl().replaceAll("/+$", "");
-        return URI.create(base + "/route/v1/driving/" + from.longitude() + "," + from.latitude()
-                + ";" + to.longitude() + "," + to.latitude()
-                + "?overview=full&geometries=geojson&steps=false");
     }
 
     private void throttle() throws InterruptedException {

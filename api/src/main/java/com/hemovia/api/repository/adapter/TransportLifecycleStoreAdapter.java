@@ -29,10 +29,11 @@ public class TransportLifecycleStoreAdapter implements TransportLifecycleStore {
     private final BloodRequestRepository requests;
     private final TransportRepository transports;
     private final VehicleRepository vehicles;
+    private final TripStore trips;
 
     public TransportLifecycleStoreAdapter(AllocationRepository allocations, AllocationItemRepository items,
             BloodBagRepository bags, BloodCenterRepository centers, BloodRequestRepository requests,
-            TransportRepository transports, VehicleRepository vehicles) {
+            TransportRepository transports, VehicleRepository vehicles, TripStore trips) {
         this.allocations = allocations;
         this.items = items;
         this.bags = bags;
@@ -40,6 +41,7 @@ public class TransportLifecycleStoreAdapter implements TransportLifecycleStore {
         this.requests = requests;
         this.transports = transports;
         this.vehicles = vehicles;
+        this.trips = trips;
     }
 
     @Override
@@ -104,7 +106,7 @@ public class TransportLifecycleStoreAdapter implements TransportLifecycleStore {
 
     @Override
     public boolean vehicleInTransit(UUID vehicleId) {
-        return transports.existsByVehicleIdAndStatus(vehicleId, TransportStatus.IN_TRANSIT);
+        return transports.existsByVehicleIdAndStatus(vehicleId, TransportStatus.IN_TRANSIT) || trips.vehicleInUse(vehicleId);
     }
 
     @Override

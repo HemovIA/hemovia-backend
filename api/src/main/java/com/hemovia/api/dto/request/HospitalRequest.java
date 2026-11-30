@@ -29,6 +29,7 @@ public record HospitalRequest(
         @Min(1)
         @Max(5)
         @Schema(requiredMode = Schema.RequiredMode.REQUIRED, minimum = "1", maximum = "5", description = "Prioridade operacional", example = "3")
-        Integer priority
+        Integer priority,
+        @Size(max = 255) String deliveryAddress
 ) {
 }
