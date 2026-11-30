@@ -36,7 +36,7 @@ O Compose da raiz sobe a API, o PostgreSQL, o Mailpit e o Tempo no projeto `hemo
 
 O PostgreSQL usa o volume `hemovia-backend_postgres_data`. Instalações que executaram o Compose antigo podem ter dados separados no volume `api_postgres_data`, que pode ser consultado antes de qualquer transferência.
 
-Para conectar pelo DBeaver ou outro cliente PostgreSQL, use o host `127.0.0.1` e a porta publicada pelo Compose. Confira a porta com `docker compose port postgres 5432`. O banco, o usuário e a senha são definidos por `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD` no `.env` da raiz.
+Para conectar pelo DBeaver ou outro cliente PostgreSQL, use o host `127.0.0.1` e a porta padrão `5432`. Se precisar de outra porta, defina `POSTGRES_FORWARD_PORT` no `.env` da raiz e confira o mapeamento com `docker compose port postgres 5432`. O banco, o usuário e a senha são definidos por `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD` nesse mesmo arquivo.
 
 ## Entregas
 
@@ -201,7 +201,7 @@ Com o Compose iniciado, a interface Swagger UI fica em [http://localhost:18080/s
 #### Executar a API com Maven
 
 - JDK 21 e Docker com Docker Compose.
-- PostgreSQL 16, iniciado pelo Compose da raiz. No `api/.env`, use as mesmas credenciais de banco do `.env` da raiz, `POSTGRES_HOST=127.0.0.1` e `POSTGRES_PORT` igual à porta publicada pelo Compose. Os arquivos de exemplo usam `5432`. Quando `POSTGRES_FORWARD_PORT` está ausente no `.env` da raiz, o Compose publica `5433`.
+- PostgreSQL 16, iniciado pelo Compose da raiz. No `api/.env`, use as mesmas credenciais de banco do `.env` da raiz, `POSTGRES_HOST=127.0.0.1` e `POSTGRES_PORT=5432`. Se tiver definido outra porta em `POSTGRES_FORWARD_PORT`, use a mesma em `POSTGRES_PORT`.
 - Flyway habilitado; a aplicação aplica as migrações no startup. Dados legados incompatíveis podem interromper o startup com diagnóstico; Swagger não corrige nem transforma esses dados.
 
 No PowerShell, a partir da raiz do repositório:
@@ -401,7 +401,7 @@ Use Docker Engine Linux rootful ou Docker Desktop com contêineres Linux, Docker
 | Serviço | Porta interna | Acesso publicado local |
 |---|---:|---|
 | API / gerenciamento | 8080 / 8081 | 18080 / não publicado |
-| PostgreSQL | 5432 | `POSTGRES_FORWARD_PORT` ou 5433 quando ausente |
+| PostgreSQL | 5432 | 5432 por padrão, configurável por `POSTGRES_FORWARD_PORT` |
 | Mailpit HTTP / SMTP | 8025 / 1025 | 8025 / 1025 |
 | pgAdmin (perfil `tools`) | 80 | 5050 |
 | Prometheus | 9090 | 19090 |
