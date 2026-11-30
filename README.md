@@ -402,7 +402,7 @@ As métricas populacionais dividem por `n`; as amostrais, por `n - 1`. Médias, 
 | Alice Sena | [amsp@cesar.school](mailto:amsp@cesar.school) |
 | Abraão Santos | [afs6@cesar.school](mailto:afs6@cesar.school) |
 | Cecília Lopes | [cvls@cesar.school](mailto:cvls@cesar.school) |
-| Matheus | [mngv@cesar.school](mailto:mngv@cesar.school) | 
+| Matheus do Nascimento Vaz | [mngv@cesar.school](mailto:mngv@cesar.school) |
 | Emily Raquel |  [emrs@cesar.school](mailto:emrs@cesar.school) |
 | Vinicius Wagner | [vwgg@cesar.school](mailto:vwgg@cesar.school) |
 
@@ -435,9 +435,9 @@ docker compose exec -T api wget -qO- http://127.0.0.1:8081/actuator/prometheus
 
 O health check da API no Docker Compose usa `/readyz`. Na demo da AWS, o script de publicação verifica esse endpoint localmente na VM antes de confirmar a versão.
 
-No Grafana, entre com a conta Viewer e abra Explore com Loki. A consulta `{application="hemovia-api"} |= "Requisicao de sangue processada"` encontra eventos da carga; abra o campo derivado `traceId` para consultar o mesmo trace no Tempo. Para diagnóstico operacional, use `docker compose logs api`, `docker compose logs alloy` e `docker compose logs prometheus`. Não inclua credenciais nas evidências.
+Para reproduzir a correlação em uma sessão com acesso ao Explore, consulte Loki com `{application="hemovia-api"} |= "Requisicao de sangue processada"` e abra o campo derivado `traceId` para ver o mesmo trace no Tempo. Para diagnóstico operacional, use `docker compose logs api`, `docker compose logs alloy` e `docker compose logs prometheus`.
 
-A publicação para a correção depende de definir a URL HTTPS, a janela de disponibilidade e a entrega da credencial Viewer em canal privado. Encaminhe apenas o Grafana e valide o acesso de outra rede durante a janela combinada.
+Para a avaliação, abra o [Grafana da demo na AWS](https://18.216.26.95/grafana/) com a conta Viewer. Na instância Lightsail, o Caddy publica o Grafana por HTTPS e o Prometheus e o Actuator ficam restritos ao ambiente interno. Compartilhe as credenciais do Viewer pelo Classroom e confirme a janela de disponibilidade com o professor. Durante a apresentação e a correção, execute a carga sintética no host da API e confira se os dashboards exibem dados recentes.
 
 Para verificar a entrega local após configurar a conta Viewer:
 
