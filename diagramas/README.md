@@ -2,7 +2,15 @@
 
 ---
 
+## Arquitetura e demonstração atual
+
+- [Deploy atual no Lightsail](../docs/arquitetura/diagramas/deploy-atual.md)
+- [Relatório de redes e observabilidade](../docs/observabilidade/relatorio.pdf) e [evidências](../docs/observabilidade/evidencias/)
+- [Histórias em BDD](../docs/historias.md) e [README do projeto](../README.md)
+
 ## Sumário
+
+- [Arquitetura e demonstração atual](#arquitetura-e-demonstração-atual)
 - [Sobre os Diagramas](#sobre-os-diagramas)
 - [Guia Rápido de Notação UML](#guia-rápido-de-notação-uml)
 - [1. Programação Orientada a Objetos (POO)](#1-programação-orientada-a-objetos-poo)
@@ -69,7 +77,7 @@
 
 ## Sobre os Diagramas
 
-Esta documentação contém os **Diagramas UML de Estados e Atividades (Mermaid `stateDiagram-v2`)** modelados para cobrir todas as **44 Histórias de Usuário** do projeto HemovIA (Rota Vital), distribuídas pelas 5 disciplinas do 3º Semestre de ADS (CESAR School).
+Este catálogo reúne diagramas Mermaid para **44 histórias** do backlog acadêmico, organizadas pelas cinco disciplinas. Os cenários descrevem requisitos de aceite de cada história. Os links em [Arquitetura e demonstração atual](#arquitetura-e-demonstração-atual) registram a configuração e as evidências da demo.
 
 Cada diagrama mapeia:
 1. **O Fluxo Principal (Caminho Feliz / Critério de Aceitação Positivo)**;
@@ -79,6 +87,8 @@ Cada diagrama mapeia:
 ---
 
 ## Guia Rápido de Notação UML
+
+Os diagramas de estados (`stateDiagram-v2`) mostram transições. Os fluxogramas (`flowchart`) mostram etapas de CI, deploy e recuperação.
 
 | Formato da Forma | Descrição | Exemplo no HemovIA |
 | :--- | :--- | :--- |
@@ -1372,75 +1382,38 @@ stateDiagram-v2
 
 <a id="sous01"></a>
 ### SOUS01 — Esteira de Integração e Entrega Contínua (Pipeline CI/CD)
-* **Cenário Positivo:** Push dispara GitHub Actions, compila o código Java, passa nos testes e gera o artefato JAR.
-* **Cenário Negativo:** Quebra de teste unitário aborta o pipeline e notifica a equipe com relatório do erro.
+**Implementação atual.** A CI do backend roda em pushes e em pull requests para `main` ou `develop`. Os testes usam JDK 21, Maven e PostgreSQL 16. Após um push validado na `main`, o workflow publica a imagem da API no GHCR. A publicação da demo tem um workflow manual próprio.
 
 ```mermaid
-stateDiagram-v2
-    [*] --> PushEngatilhado
-
-    state "Execução GitHub Actions" as PushEngatilhado {
-        [*] --> CheckoutEJavaSetup
-        state "Checkout do Repositório<br/>e Setup do JDK 17+" as CheckoutEJavaSetup
-        state "Executar Compilação Maven/Gradle<br/>e Testes Automatizados" as ExecutarTestes
-        CheckoutEJavaSetup --> ExecutarTestes
-    }
-
-    PushEngatilhado --> PipelineQuebrado : Falha em Teste Unitário<br/>ou Erro de Compilação
-    PushEngatilhado --> GerarArtefatoDeploy : Todos os Testes Aprovados
-
-    state "Falha e Notificação" as PipelineQuebrado {
-        [*] --> InterromperEsteira
-        state "Interromper Pipeline Imediatamente<br/>e Bloquear Etapa de Deploy" as InterromperEsteira
-        state "Notificar Equipe no GitHub<br/>com Log de Erro" as NotificarEquipe
-        InterromperEsteira --> NotificarEquipe
-    }
-
-    state "Empacotamento com Sucesso" as GerarArtefatoDeploy {
-        [*] --> GerarJAR
-        state "Empacotar Artefato Executável JAR<br/>e Preparar para Entrega Contínua" as GerarJAR
-    }
-
-    PipelineQuebrado --> [*]
-    GerarArtefatoDeploy --> [*]
+flowchart TD
+    Trigger["Push em qualquer branch ou PR para main/develop"] --> Build["JDK 21, PostgreSQL 16 e Maven verify"]
+    Build --> Passed{"Verificação aprovada?"}
+    Passed -->|"Não"| Failure["Registrar falha e enviar relatórios de teste"]
+    Passed -->|"Sim"| Main{"Push na main?"}
+    Main -->|"Sim"| Image["Publicar imagem Docker no GHCR por SHA"]
+    Main -->|"Não"| Finish["Concluir a CI"]
 ```
+
+[Workflow de CI do backend](../.github/workflows/ci-cd.yml)
 
 ---
 
 <a id="sous02"></a>
 ### SOUS02 — Deploy Contínuo e Publicação da Aplicação em Nuvem
-* **Cenário Positivo:** Implantação em PaaS/Cloud validada com resposta 200 OK no endpoint `/actuator/health`.
-* **Cenário Negativo:** Falha de conexão de banco aborta a nova versão e mantém a release estável anterior em execução.
+**Implementação atual.** A publicação no Lightsail é iniciada manualmente e usa os commits validados do frontend e do backend. A VM aplica a versão via Docker Compose, confere o `/readyz` interno, a resposta HTTPS da SPA e os serviços da stack. Se a ativação falhar, o script tenta reaplicar a versão anterior.
 
 ```mermaid
-stateDiagram-v2
-    [*] --> IniciarDeployCloud
-
-    state "Provisionamento em Nuvem" as IniciarDeployCloud {
-        [*] --> EnviarContêiner
-        state "Subir Imagem Docker / Pacote JAR<br/>no Provedor PaaS/Cloud" as EnviarContêiner
-        state "Executar Health Check:<br/>GET /actuator/health" as ExecutarHealthCheck
-        EnviarContêiner --> ExecutarHealthCheck
-    }
-
-    IniciarDeployCloud --> FalhaVariaveisOuBanco : Erro de Configuração<br/>(URL de BD Inválida)
-    IniciarDeployCloud --> DeployAtivoSucesso : Resposta HTTP 200 OK<br/>na Rota de Saúde
-
-    state "Abortar Implantação" as FalhaVariaveisOuBanco {
-        [*] --> CancelarSubida
-        state "Contêiner Falha ao Conectar no BD<br/>e Aborta Nova Implantação" as CancelarSubida
-        state "Preservar Versão Anterior no Ar<br/>sem Indisponibilidade" as ManterVersaoAntiga
-        CancelarSubida --> ManterVersaoAntiga
-    }
-
-    state "Versão em Produção" as DeployAtivoSucesso {
-        [*] --> RotaPublicaAtiva
-        state "Liberar Tráfego para Nova Versão<br/>com PostgreSQL Conectado" as RotaPublicaAtiva
-    }
-
-    FalhaVariaveisOuBanco --> [*]
-    DeployAtivoSucesso --> [*]
+flowchart TD
+    Start["Executar Deploy AWS Demo"] --> CI{"CI aprovada nos dois commits?"}
+    CI -->|"Não"| Block["Encerrar antes de aplicar na VM"]
+    CI -->|"Sim"| Package["Empacotar SPA, imagem da API e configuração"]
+    Package --> Apply["Guardar pacote no S3 e aplicar na VM via Systems Manager"]
+    Apply --> Verify{"Readiness, SPA e serviços OK?"}
+    Verify -->|"Sim"| Record["Registrar versão ativa"]
+    Verify -->|"Não"| Restore["Tentar reaplicar a versão anterior"]
 ```
+
+[Arquitetura do deploy atual](../docs/arquitetura/diagramas/deploy-atual.md) · [Workflow de publicação](../.github/workflows/deploy-aws-demo.yml) · [Script de publicação](../deploy/lightsail/release.sh)
 
 ---
 
@@ -1597,38 +1570,20 @@ stateDiagram-v2
 
 <a id="sous07"></a>
 ### SOUS07 — Rollback Automatizado no Pipeline de Deploy
-* **Cenário Positivo:** Falha no Health Check pós-deploy aciona reversão automática de tráfego para a versão anterior estável sem indisponibilidade.
-* **Cenário Negativo:** Instalação saudável desativa contêineres antigos consolidando a nova release.
+**Implementação atual.** Se a publicação falhar, o script tenta recuperar a versão que estava ativa. A equipe também pode iniciar **Rollback AWS Demo** para reaplicar a versão anterior registrada na VM. A operação preserva os volumes do Compose. A recuperação pode falhar, e migrações do banco seguem um ciclo próprio.
 
 ```mermaid
-stateDiagram-v2
-    [*] --> MonitorarDeployRecente
-
-    state "Validação Pós-Deploy" as MonitorarDeployRecente {
-        [*] --> ChecarHealthStatus
-        state "Executar Bateria de Health Checks<br/>na Nova Versão Implantada" as ChecarHealthStatus
-    }
-
-    MonitorarDeployRecente --> FalhaHealthCheck : Erro Consecutivo de Inicialização
-    MonitorarDeployRecente --> DeployEstavel : Health Check Aprovado (200 OK)
-
-    state "Rollback Automatizado" as FalhaHealthCheck {
-        [*] --> ReverterTrafego
-        state "Interromper Tráfego da Nova Versão<br/>e Restaurar Imagem Estável Anterior" as ReverterTrafego
-        state "Notificar Equipe de Engenharia<br/>sobre Incidente e Rollback Acionado" as NotificarIncidente
-        state "Garantir Atendimento Normal aos Hospitais<br/>sem Queda de Serviço" as ManterAtendimento
-        ReverterTrafego --> NotificarIncidente
-        NotificarIncidente --> ManterAtendimento
-    }
-
-    state "Ambiente Estabilizado" as DeployEstavel {
-        [*] --> ConfirmarProducao
-        state "Confirmar Estabilidade da Nova Release<br/>em Produção" as ConfirmarProducao
-    }
-
-    FalhaHealthCheck --> [*]
-    DeployEstavel --> [*]
+flowchart TD
+    Deploy["Falha na ativação de uma nova versão"] --> Automatic["Tentar reaplicar a versão antes ativa"]
+    Manual["Executar Rollback AWS Demo"] --> Previous["Tentar reaplicar a versão anterior registrada"]
+    Automatic --> Check{"Verificações passaram?"}
+    Previous --> Check
+    Check -->|"Sim"| Healthy["Confirmar a versão recuperada"]
+    Check -->|"Não, rollback manual"| Fallback["Tentar recuperar a versão que estava ativa e encerrar com falha"]
+    Check -->|"Não, recuperação após deploy"| Failure["Registrar falha de recuperação"]
 ```
+
+[Workflow de rollback](../.github/workflows/rollback.yml) · [Script de publicação e recuperação](../deploy/lightsail/release.sh)
 
 ---
 
@@ -1640,6 +1595,9 @@ stateDiagram-v2
 
 <a id="rsdus01"></a>
 ### RSDUS01 — Projeto da Topologia de Rede da Hemorrede
+
+**Cenário proposto.** O diagrama abaixo descreve uma topologia com VPN, enlaces móveis, broker e redundância. A demo usa [uma VM Lightsail com Caddy e Docker Compose](../docs/arquitetura/diagramas/deploy-atual.md).
+
 * **Cenário Positivo:** Topologia conectando nós fixos (VPN/HTTPS) e móveis (4G/5G/Broker) com links de redundância e sem SPOF (*Single Point of Failure*).
 * **Cenário Negativo:** Proposta sem redundância no enlace central é reprovada exigindo rota de failover.
 
@@ -1710,6 +1668,9 @@ stateDiagram-v2
 
 <a id="rsdus03"></a>
 ### RSDUS03 — Especificação dos Protocolos e Contratos de Telemetria
+
+**Cenário proposto.** As referências a MQTT no diagrama fazem parte do desenho do backlog. Use o [README técnico](../README.md#transporte-e-entrega--poous09-e-poous11) para consultar os fluxos de transporte documentados na API.
+
 * **Cenário Positivo:** Formato REST/JSON bem estruturado com latitude, longitude, temperatura e timestamp é aceito e responde 202 Accepted.
 * **Cenário Negativo:** Payload corrompido ou com tipos incorretos é rejeitado na camada de transporte com HTTP 400 Bad Request.
 
@@ -1786,6 +1747,9 @@ stateDiagram-v2
 
 <a id="rsdus05"></a>
 ### RSDUS05 — Monitoramento das Taxas de Erro HTTP (4xx e 5xx)
+
+**Cenário de aceite proposto.** O limiar de 503 e a notificação abaixo são requisitos do cenário. Na versão atual, o [dashboard de aplicação](../grafana/dashboards/aplicacao.json) mostra a taxa de respostas 5xx coletada pelo Prometheus. A execução e as capturas estão no [relatório de observabilidade](../docs/observabilidade/relatorio.pdf).
+
 * **Cenário Positivo:** Erros de cliente (4xx) e de servidor (5xx) são contabilizados separadamente em logs de auditoria.
 * **Cenário Negativo:** Taxa de erro 503 superior a 5% em 1 minuto dispara alerta crítico no painel de operações.
 
@@ -1885,6 +1849,9 @@ stateDiagram-v2
 
 <a id="rsdus08"></a>
 ### RSDUS08 — Implantação do Ambiente de Comunicação em Produção
+
+**Cenário proposto para produção.** A [publicação atual da demonstração](../docs/arquitetura/diagramas/deploy-atual.md) usa HTTPS no IP público com Caddy.
+
 * **Cenário Positivo:** Portas de firewall ativas, DNS resolvido, certificado TLS instalado e telemetria recebida em produção com sucesso.
 * **Cenário Negativo:** Certificado SSL/TLS inválido impede a abertura do tráfego público e notifica incidente de segurança.
 

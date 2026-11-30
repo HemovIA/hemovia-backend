@@ -2,52 +2,65 @@
 
 ## Descrição do projeto
 
-O **HEMOVIA (Rota Vital)** é um sistema para simulação da gestão e distribuição de hemocomponentes em uma rede de hemocentros e hospitais. O projeto centraliza o cadastro de hospitais e bolsas de sangue, controle de estoque, requisições hospitalares, verificação de compatibilidade ABO/Rh, priorização por validade (FEFO), roteirização logística, telemetria de transporte e indicadores estatísticos da rede. Todos os dados utilizados são **sintéticos** — nenhuma informação real de pacientes ou doadores é armazenada.
+O **HEMOVIA (Rota Vital)** é um sistema para simulação da gestão e distribuição de hemocomponentes em uma rede de hemocentros e hospitais. O projeto centraliza o cadastro de hospitais e bolsas de sangue, controle de estoque, requisições hospitalares, verificação de compatibilidade ABO/Rh, priorização por validade (FEFO), roteirização logística, telemetria de transporte e indicadores estatísticos da rede. A demonstração usa **dados sintéticos** de pacientes e doadores.
 
 Projeto Integrador desenvolvido na **CESAR School**, curso de Análise e Desenvolvimento de Sistemas, 3º semestre (2026.2), integrando as disciplinas de POO, AED, Estatística, Infraestrutura de Software (SO) e Infraestrutura de Comunicação (RSD).
 
-## Tecnologias usadas
+[Demo do Hemovia](https://18.216.26.95/) · [Frontend](https://github.com/HemovIA/hemovia-frontend) · [Grafana da demo](https://18.216.26.95/grafana/)
 
-- **Backend:** Java + Spring Boot
-- **Arquitetura:** backend em cinco camadas Java (`controller`, `service`, `dto`, `repository` e `model`)
-- **Banco de dados:** PostgreSQL (Spring Data JPA)
-- **Documentação de API:** OpenAPI/Swagger
-- **CI/CD:** GitHub Actions
-- **Containerização:** Docker / docker-compose
-- **Protótipo:** Lovable (Lo-Fi)
+## Stack
 
----
+- **Backend e banco** — Java 21, Spring Boot, Maven, PostgreSQL, Spring Data JPA e Flyway.
+- **Frontend** — React e Vite.
+- **API e entrega** — OpenAPI/Swagger, Docker Compose, GitHub Actions, Amazon Lightsail e Caddy.
+- **Observabilidade** — Spring Boot Actuator, Micrometer, Prometheus, Grafana, Loki e Tempo.
+
+## Sumário
+
+- [Início rápido](#início-rápido)
+- [Entregas](#entregas)
+- [Documentação técnica](#documentação-técnica)
+- [Equipe](#equipe)
+
+## Início rápido
+
+Com Docker e Docker Compose instalados, execute na raiz do backend:
+
+```powershell
+if (-not (Test-Path api/.env)) { Copy-Item api/.env.example api/.env }
+# Configure POSTGRES_*, JWT_SECRET (mínimo 32 caracteres) e os quatro campos ADMIN_* em api/.env.
+docker compose --env-file api/.env -f api/compose.yaml up -d --build
+```
+
+Abra o [Swagger local](http://localhost:8080/swagger-ui.html) ou confira a [prontidão da API](http://localhost:8080/readyz). Para testar a interface no seu computador, siga o [guia do frontend](https://github.com/HemovIA/hemovia-frontend#executar-localmente). Para subir a coleta com Grafana, use o [Compose de observabilidade](#observabilidade-da-api-e-infraestrutura).
 
 ## Entregas
 
-### Entrega 01 — 31/08
+| Entrega | Data | Histórias e materiais | Screencast |
+| --- | --- | --- | --- |
+| 01 | 31/08 | [Histórias em BDD](docs/historias.md) e [protótipo Lo-Fi no Lovable](https://hemovia-lofiprototype.lovable.app/) | [Vídeo](https://youtu.be/6ujUBhdNyCA) |
+| 02 | 21/09 | POOUS01 e POOUS02 | [Vídeo](https://youtu.be/npM3RlHqVcY) |
+| 03 | 19/10 | POOUS03 e PI3E6-54 | [Vídeo](https://youtu.be/qHIdWBhU4DY) |
+| 04 | [09/11](https://github.com/HemovIA/hemovia-backend/pull/68) | [POOUS13](https://github.com/HemovIA/hemovia-backend/issues/64) e [POOUS04](https://github.com/HemovIA/hemovia-backend/issues/6) | [Demonstração](https://www.youtube.com/watch?v=d44n4RsEXDw) · [Explicação do código](https://www.youtube.com/watch?v=TQqrf7Rikus) |
 
-#### Histórias de usuário (BDD)
+A data da Entrega 04 corresponde à integração na `main`.
 
-> Histórias completas, com cenários de validação (positivo e negativo), escritas em formato BDD (Dado/Quando/Então).
+<details>
+<summary><b>Entrega 01 — backlog e protótipo</b></summary>
 
-- **Cenário 1 (Positivo):** Dado uma bolsa BAG-999 com validade em dia, quando inserida, então é adicionada e localizável com complexidade O(n).
-- **Cenário 2 (Negativo):** Dado uma lista populada, quando tenta-se remover BAG-000 (inexistente), então retorna falso/exceção sem corromper a lista.
+- **Cenário positivo (AED):** Dado uma bolsa BAG-999 com validade em dia, quando inserida, então é adicionada e localizável com complexidade O(n).
+- **Cenário negativo (AED):** Dado uma lista populada, quando tenta-se remover BAG-000 (inexistente), então retorna falso/exceção sem corromper a lista.
 
-Documento completo com todas as histórias do backlog (POO, AED, EST, SO e RSD — mínimo 7 aqui apresentadas): **[link para o documento de histórias no GitHub](https://github.com/HemovIA/hemovia-backend/tree/main/diagramas)**
+O documento de BDD reúne exemplos das cinco disciplinas. O [catálogo de diagramas](diagramas/README.md) complementa os cenários com fluxos e transições.
 
-#### Protótipo (Lo-Fi — Figma)
+</details>
 
-- Protótipo Lo-Fi cobrindo no mínimo 5 histórias: **[Protótipo](https://hemovia-lofiprototype.lovable.app/)**
-- Screencast explicando cada história implementada no protótipo: **[YouTube](https://youtu.be/6ujUBhdNyCA?is=7e5ZPCPDCTEUPSc6)**
-
----
-
-### Entrega 02 — 21/09
-
-Nesta entrega, foram implementadas duas histórias de usuário do backend da plataforma HemovIA:
-
-- **POOUS01 — Cadastro de Doação e Entrada de Bolsa no Estoque**
-- **POOUS02 — Cadastro e Controle de Validade das Bolsas de Sangue**
+<details>
+<summary><b>Entrega 02 — doação e validade de bolsas</b></summary>
 
 Essas histórias contemplam o cadastro de doações e o registro das bolsas de sangue, incluindo a associação com a doação, o controle de validade e a estrutura inicial do fluxo de estoque do sistema.
 
-#### Funcionalidades entregues
+**Funcionalidades entregues**
 
 - Cadastro de doação via API REST
 - Cadastro de bolsas de sangue com dados de tipo sanguíneo, fator Rh, componente, data de coleta e validade
@@ -57,47 +70,23 @@ Essas histórias contemplam o cadastro de doações e o registro das bolsas de s
 - Configuração inicial de segurança para ambiente de desenvolvimento
 - Migration inicial do banco para criar as tabelas de `person`, `blood_bags` e `donations`
 
-#### Screencast
+</details>
 
-A seguir, o screencast com a apresentação do que foi implementado nesta entrega:
+<details>
+<summary><b>Entrega 03 — hospitais, usuários e autenticação</b></summary>
 
-**[Vídeo da entrega 02](https://youtu.be/npM3RlHqVcY?si=utX1xd-HdhkL4oeI)**
+- **POOUS03** — gestão do cadastro de hospitais.
+- **PI3E6-54** — cadastro de usuários e login.
+- Inclusão do pgAdmin como ferramenta opcional no Docker Compose.
 
----
+O acompanhamento de correções fica no [GitHub Issues](https://github.com/HemovIA/hemovia-backend/issues).
 
-**Entrega 03 — 19/10**
+</details>
 
-Nesta entrega, foram implementadas mais duas histórias de usuário do backend da plataforma HemovIA:
+<details>
+<summary><b>Entrega 04 — detalhes e confirmações</b></summary>
 
-* **POOUS03v — Gestão de Cadastro de Hospitais**
-* **PI3E6-54 — Cadastro de Usuário e Login**
-
-* **Funcionalidades entregues**
-
-- Cadastro de usuário
-- Autenticação de Usuário
-- Cadastro de Hospital
-- Atualização no Docker Compose para comportar imagem do PGAdmin (SGBD)
-
-Screencasts
-
-* Explicação do código das histórias implementadas:
-* **[Vídeo da entrega 03](https://youtu.be/qHIdWBhU4DY)**
-
-Issue/Bug tracker
-
-Issues organizadas e atualizadas pela ferramenta de issues do GitHub:
-[Issues](https://github.com/HemovIA/hemovia-backend/issues)
-
-![Print do bug tracker](CAMINHO_DA_IMAGEM)
-
----
-
-### Entrega 04
-
-#### Histórias implementadas
-
-##### [POOUS13 — Gestão do Cadastro de Hemocentros](https://github.com/HemovIA/hemovia-backend/issues/64)
+#### [POOUS13 — Gestão do Cadastro de Hemocentros](https://github.com/HemovIA/hemovia-backend/issues/64)
 
 **Cartão:** Como administrador, quero cadastrar, consultar, atualizar e excluir hemocentros com sua localização para manter o cadastro operacional e preservar o histórico.
 
@@ -108,7 +97,7 @@ Issues organizadas e atualizadas pela ferramenta de issues do GitHub:
 - **Dado** um administrador autenticado e dados válidos, **quando** ele cadastra e atualiza um hemocentro, **então** a criação retorna `201` com o ID e a atualização retorna `200`, preservando o ID e gravando os novos dados.
 - **Dado** um hemocentro com vínculos existentes, **quando** um administrador o exclui, **então** a API retorna `204`, retira o centro das consultas do cadastro e mantém o registro e seus vínculos no banco.
 
-##### [POOUS04 — Emissão de Requisições Hospitalares](https://github.com/HemovIA/hemovia-backend/issues/6)
+#### [POOUS04 — Emissão de Requisições Hospitalares](https://github.com/HemovIA/hemovia-backend/issues/6)
 
 **Cartão:** Como profissional de um hospital, quero solicitar hemocomponentes informando o tipo sanguíneo, o fator Rh, o componente, a quantidade, a prioridade e o prazo de entrega para suprir demandas médicas urgentes.
 
@@ -119,16 +108,19 @@ Issues organizadas e atualizadas pela ferramenta de issues do GitHub:
 - **Dado** um profissional autorizado que solicita quatro bolsas de plaquetas A+ com prioridade alta e prazo de seis horas, **quando** ele envia a requisição a `POST /api/v1/requests`, **então** a API retorna `201`, o ID para acompanhamento e o status `PENDING`.
 - **Dado** um pedido com os demais dados válidos, **quando** o profissional envia quantidade nula, zero ou negativa, **então** a API retorna `400` e não grava a requisição.
 
-#### Screencasts
+</details>
 
--  **[Vídeo da entrega 04](https://www.youtube.com/watch?v=d44n4RsEXDw)**
--  **[Explicação do código](https://www.youtube.com/watch?v=TQqrf7Rikus)**
+## Documentação técnica
 
-## Desenvolvimento local
+- [Arquitetura e especificações](#arquitetura-e-especificações)
+- [Documentação interativa da API](#documentação-interativa-da-api) e [consultas operacionais](#consultas-operacionais)
+- [Testes do backend](#testes-do-backend)
+- [Rotas](#rotas-na-rede-cadastrada--aedus04-e-poous07), [transporte](#transporte-e-entrega--poous09-e-poous11) e [estatísticas](#estatísticas-de-estoque-e-demanda--estus01-e-estus02)
+- [Observabilidade](#observabilidade-da-api-e-infraestrutura) e [deploy da demo](#deploy-da-demo-na-aws)
 
-*(seção detalhada a partir da segunda entrega)*
+### Arquitetura e especificações
 
-### Especificações
+Consulte o [diagrama do deploy atual](docs/arquitetura/diagramas/deploy-atual.md), o [catálogo de diagramas por história](diagramas/README.md) e o [planejamento de arquitetura](docs/arquitetura/README.md).
 
 As especificações e tarefas de cada funcionalidade ficam em [`.spec/features`](.spec/features/). As provas dos critérios de aceite ficam em [`.spec/verification`](.spec/verification/).
 
@@ -165,8 +157,8 @@ Para a verificação de aceitação em PostgreSQL isolado, com dependências Mav
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/spec-java/test-postgres.ps1 -Verify
-node <diretorio-da-skill-onp-spec-driven>/scripts/onp-spec.mjs verify finalizando-entidades-base
-node <diretorio-da-skill-onp-spec-driven>/scripts/onp-spec.mjs audit --ci
+node .agents/skills/onp-spec-driven/scripts/onp-spec.mjs verify finalizando-entidades-base
+node .agents/skills/onp-spec-driven/scripts/onp-spec.mjs audit --ci
 ```
 
 Os dois últimos comandos só devem ser considerados aprovados quando terminarem com exit code `0`; veja as limitações e evidências reais em [resultado-validacao.md](.spec/features/finalizando-entidades-base/resultado-validacao.md).
@@ -175,7 +167,7 @@ Os dois últimos comandos só devem ser considerados aprovados quando terminarem
 
 Na tela de login, selecione **Criar conta** e informe um e-mail. O link recebido fica válido por 30 minutos. Após abri-lo, informe nome, CPF e senha. A conta é criada com o papel `DOADOR` e pode entrar pelo mesmo formulário de login.
 
-Quando CPF e e-mail confirmado correspondem a um cadastro de doador, a nova conta é vinculada a esse cadastro. Se o CPF já existir e o e-mail estiver ausente ou divergente, a pessoa precisa atualizar seus dados com o hemocentro. Para CPF sem cadastro de doador, a conta é criada sem vínculo.
+Quando o CPF e o e-mail confirmado correspondem a um cadastro de doador, a nova conta é vinculada a esse cadastro. Se o CPF já existir e o e-mail estiver ausente ou divergente, a pessoa precisa atualizar seus dados com o hemocentro. Para CPF sem cadastro de doador, a conta é criada sem vínculo.
 
 Para enviar por um provedor SMTP, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` e `REGISTRATION_EMAIL_FROM` no ambiente da API. A autenticação SMTP e o STARTTLS vêm habilitados por padrão. Em produção, defina `REGISTRATION_FRONTEND_URL` com a URL HTTPS do frontend. A configuração local está nos arquivos `.env.example`.
 
@@ -200,9 +192,9 @@ Com o chat desabilitado ou o Ollama indisponível, o endpoint responde com HTTP 
 
 ### Documentação interativa da API
 
-Com a aplicação iniciada, a interface Swagger UI fica em [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) e o documento OpenAPI em [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs). A documentação é pública; isso não altera a autenticação das operações de negócio. O endpoint `/auth/me` exige JWT e as outras rotas mantêm a política atual descrita no próprio documento.
+Com a aplicação iniciada, a interface Swagger UI fica em [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) e o documento OpenAPI em [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs). No desenvolvimento local, a documentação pode ser aberta sem sessão. Na demo pública, o Swagger está desabilitado na configuração do deploy. O endpoint `/auth/me` exige JWT e as outras rotas mantêm a política atual descrita no próprio documento.
 
-#### Pré-requisitos e inicialização local
+#### Executar a API com Maven
 
 - JDK 21 e Docker com Docker Compose.
 - PostgreSQL 16, iniciado pelo Compose deste projeto, e variáveis de conexão preenchidas em `api/.env` a partir de `api/.env.example`.
@@ -240,50 +232,17 @@ Para testar no Swagger, siga a autenticação acima, abra a operação de cancel
 
 O cancelamento e a alocação usam o mesmo bloqueio da requisição. A liberação acontece em uma única transação; uma falha de gravação desfaz todas as alterações. [História e critérios de aceite](https://github.com/HemovIA/hemovia-backend/issues/12).
 
----
+### Consultas operacionais
 
-### ⚙️ Infraestrutura de Software (SO)
+Com sessão autenticada, `GET /api/v1/requests`, `/api/v1/transports` e `/api/v1/hospitals` retornam `content`, `page`, `size`, `totalElements` e `totalPages`. Os detalhes usam `GET` no mesmo caminho com `/{id}`. A paginação começa em zero, usa 20 itens por padrão e aceita tamanhos de 1 a 100. A ordenação é data de criação decrescente para requisições, início decrescente para transportes e nome crescente para hospitais; empates usam identificador crescente.
 
-| Funcionalidade | Diagrama | Funcionalidade | Diagrama | Funcionalidade | Diagrama |
-| :--- | :---: | :--- | :---: | :--- | :---: |
-| [**SOUS01. Pipeline CI/CD**](diagramas/README.md#sous01) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#sous01) | [**SOUS02. Deploy Contínuo Cloud**](diagramas/README.md#sous02) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#sous02) | [**SOUS03. Ingestão Multi-Thread**](diagramas/README.md#sous03) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#sous03) |
-| [**SOUS04. Trava Anti-Race Condition**](diagramas/README.md#sous04) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#sous04) | [**SOUS05. Três Cenários de Carga**](diagramas/README.md#sous05) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#sous05) | [**SOUS06. Orçamento em Nuvem**](diagramas/README.md#sous06) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#sous06) |
-| [**SOUS07. Rollback Automatizado**](diagramas/README.md#sous07) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#sous07) | | | | |
+Requisições aceitam `status`, `hospitalId`, `bloodType`, `rhFactor`, `component` e `priority`; transportes aceitam `status`, `requestId` e `vehicleId`; hospitais aceitam trechos `name` e `city` sem distinção entre maiúsculas e minúsculas. Os filtros são combinados entre si e com o vínculo da sessão antes da contagem e paginação. ADMIN vê todos os recursos; HOSPITAL vê seu hospital e os pedidos e viagens vinculados; HEMOCENTRO vê hospitais, pedidos pendentes ou que alocou e viagens de suas alocações; TRANSPORTADOR vê viagens de seu veículo e pedidos associados, sem acesso ao cadastro de hospitais. Detalhes fora do vínculo retornam 404. As consultas usam rota persistida, sem calcular nova rota.
 
----
+### Testes do backend
 
-### 🌐 Infraestrutura de Comunicação / Redes (RSD)
+Execute `./mvnw test` no diretório `api`. No Windows, use `.\mvnw.cmd test`. A [CI do backend](.github/workflows/ci-cd.yml) usa PostgreSQL 16 e executa `./mvnw -B -Pbase-entities-acceptance verify` com a configuração do banco definida no workflow.
 
-| Funcionalidade | Diagrama | Funcionalidade | Diagrama | Funcionalidade | Diagrama |
-| :--- | :---: | :--- | :---: | :--- | :---: |
-| [**RSDUS01. Topologia da Hemorrede**](diagramas/README.md#rsdus01) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#rsdus01) | [**RSDUS02. Mapeamento Técnico**](diagramas/README.md#rsdus02) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#rsdus02) | [**RSDUS03. Contratos de Telemetria**](diagramas/README.md#rsdus03) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#rsdus03) |
-| [**RSDUS04. Benchmarking de Rede**](diagramas/README.md#rsdus04) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#rsdus04) | [**RSDUS05. Monitoramento Erros HTTP**](diagramas/README.md#rsdus05) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#rsdus05) | [**RSDUS06. Painel Qualidade de Rede**](diagramas/README.md#rsdus06) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#rsdus06) |
-| [**RSDUS07. Plano Migração & TLS**](diagramas/README.md#rsdus07) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#rsdus07) | [**RSDUS08. Implantação em Produção**](diagramas/README.md#rsdus08) | [![Ver Diagrama](https://img.shields.io/badge/UML-Fluxo-2ea44f?style=flat-square)](diagramas/README.md#rsdus08) | | |
-
----
-
-Documento completo com todas as histórias do backlog (POO, AED, EST, SO e RSD — mínimo 7 aqui apresentadas): **[link para o documento de histórias no GitHub]**
-
-#### Protótipo (Lo-Fi — Figma)
-
-- Protótipo Lo-Fi cobrindo no mínimo 5 histórias: **[colar link do Figma aqui]**
-- Screencast explicando cada história implementada no protótipo: **[YouTube](https://youtu.be/6ujUBhdNyCA?is=7e5ZPCPDCTEUPSc6)**
-
----
-
-## Deploy da demo na AWS
-
-A demonstração roda em uma instância Lightsail em `us-east-2`. O GitHub Actions publica o frontend e a API em uma mesma versão, identificada pelos dois commits. Para publicar, os dois commits da `main` precisam ter passado na CI.
-
-1. No repositório do backend, abra **Actions → Deploy AWS Demo → Run workflow**, selecione `main` e inicie a publicação.
-2. Confira os commits no resumo do workflow e o sucesso da verificação de saúde. Abra a [demo do Hemovia](https://18.216.26.95/) e o [Grafana](https://18.216.26.95/grafana/).
-3. Para voltar à versão anterior, abra **Actions → Rollback AWS Demo → Run workflow** e selecione `main`. A recuperação usa a versão anterior guardada na VM e preserva os volumes do Compose.
-
-O workflow usa credenciais temporárias do IAM por OIDC. A stack [AWS CI/CD](deploy/lightsail/aws-cicd.json) define a função, o bucket privado e o documento Systems Manager. As variáveis do repositório do backend são `HEMOVIA_AWS_ROLE_ARN`, `HEMOVIA_RELEASE_BUCKET`, `HEMOVIA_SSM_DOCUMENT` e `HEMOVIA_SSM_NODE`. A VM executa o script [release.sh](deploy/lightsail/release.sh) e usa o `.env` do ambiente.
-
----
-
-## Rotas na rede cadastrada — AEDUS04 e POOUS07
+### Rotas na rede cadastrada — AEDUS04 e POOUS07
 
 O [OSRM](https://project-osrm.org/) fornece trajetos de ruas com dados do [OpenStreetMap](https://www.openstreetmap.org/copyright). Nosso Dijkstra escolhe a sequência de ligações cadastradas com menor tempo total. Defina as coordenadas dos hemocentros e hospitais antes de preparar a malha.
 
@@ -329,7 +288,7 @@ O endereço do serviço é configurável por `ROUTING_BASE_URL`. O servidor púb
 
 O limite de plaquetas na prévia é a regra didática do backlog: 60 minutos por padrão, configurável em segundos por `ROUTING_PLATELETS_MAX_SECONDS`. O transporte reutiliza a rota associada à alocação, conforme o fluxo abaixo.
 
-## Transporte e entrega — POOUS09 e POOUS11
+### Transporte e entrega — POOUS09 e POOUS11
 
 Pré-requisito: uma requisição alocada com rota, conforme o roteiro anterior. A viagem transporta o lote inteiro de uma alocação. A frota é compartilhada, e a capacidade de cada veículo é medida em bolsas.
 
@@ -359,7 +318,7 @@ Em todos os POSTs, envie o cookie da sessão e o header `X-XSRF-TOKEN` obtido em
 
 Este fluxo registra saída e recebimento. Ingestão de GPS, temperatura e alertas será desenvolvida nas histórias de telemetria. A migração V16 impede duas viagens em trânsito no mesmo veículo, preservando o histórico de viagens encerradas.
 
-## Estatísticas de estoque e demanda — ESTUS01 e ESTUS02
+### Estatísticas de estoque e demanda — ESTUS01 e ESTUS02
 
 Autentique-se como `ADMIN` ou `HEMOCENTRO` no Swagger. Os dois endpoints abaixo consultam a rede inteira com o cookie da sessão; são GETs e não exigem o header CSRF. `HOSPITAL` e `TRANSPORTADOR` recebem `403`, e sessão ausente recebe `401`.
 
@@ -391,28 +350,7 @@ Emita três requisições, de 10, 20 e 30 bolsas, pelos profissionais dos hospit
 
 As métricas populacionais dividem por `n`; as amostrais, por `n - 1`. Médias, medianas e desvios são medidos em bolsas; variâncias, em bolsas ao quadrado. Os decimais têm duas casas. Com menos de duas requisições, as dispersões são zero e `insufficientSample: true` vem acompanhado de `warning`. No histórico vazio, todas as métricas são zero e `byHospital` é uma lista vazia. Essa convenção evita divisões por zero e não indica erro na consulta.
 
----
-
-## Equipe
-
-### Membros atuais
-
-| Nome | E-mail |
-|---|---|
-| Alice Sena | [amsp@cesar.school](mailto:amsp@cesar.school) |
-| Abraão Santos | [afs6@cesar.school](mailto:afs6@cesar.school) |
-| Cecília Lopes | [cvls@cesar.school](mailto:cvls@cesar.school) |
-| Matheus do Nascimento Vaz | [mngv@cesar.school](mailto:mngv@cesar.school) |
-| Emily Raquel |  [emrs@cesar.school](mailto:emrs@cesar.school) |
-| Vinicius Wagner | [vwgg@cesar.school](mailto:vwgg@cesar.school) |
-
-### Consultas operacionais
-
-Com sessão autenticada, `GET /api/v1/requests`, `/api/v1/transports` e `/api/v1/hospitals` retornam `content`, `page`, `size`, `totalElements` e `totalPages`. Os detalhes usam `GET` no mesmo caminho com `/{id}`. A paginação começa em zero, usa 20 itens por padrão e aceita tamanhos de 1 a 100. A ordenação é data de criação decrescente para requisições, início decrescente para transportes e nome crescente para hospitais; empates usam identificador crescente.
-
-Requisições aceitam `status`, `hospitalId`, `bloodType`, `rhFactor`, `component` e `priority`; transportes aceitam `status`, `requestId` e `vehicleId`; hospitais aceitam trechos `name` e `city` sem distinção entre maiúsculas e minúsculas. Os filtros são combinados entre si e com o vínculo da sessão antes da contagem e paginação. ADMIN vê todos os recursos; HOSPITAL vê seu hospital e os pedidos e viagens vinculados; HEMOCENTRO vê hospitais, pedidos pendentes ou que alocou e viagens de suas alocações; TRANSPORTADOR vê viagens de seu veículo e pedidos associados, sem acesso ao cadastro de hospitais. Detalhes fora do vínculo retornam 404. As consultas usam rota persistida, sem calcular nova rota.
-
-## Observabilidade da API e infraestrutura
+### Observabilidade da API e infraestrutura
 
 A demonstração usa a API Java com dados sintéticos. O Compose provisiona Prometheus, Grafana, Loki, Tempo, Alloy, Node Exporter e cAdvisor. O diagrama e as provas datadas estão no [relatório de observabilidade](docs/observabilidade/relatorio.pdf) e em [evidências](docs/observabilidade/evidencias/).
 
@@ -446,7 +384,7 @@ $env:HEMOVIA_OBS_VERIFY='true'
 node --env-file=.env .agents/skills/onp-spec-driven/scripts/onp-spec.mjs verify observabilidade
 ```
 
-### Pré-requisitos e portas da demonstração
+#### Pré-requisitos e portas da demonstração
 
 Use Docker Engine Linux rootful ou Docker Desktop com contêineres Linux, Docker Compose, Node.js 22 e Python com `pypdf` para a verificação documental. Caso o Python com `pypdf` não esteja no PATH, configure `$env:HEMOVIA_PDF_PYTHON='C:\caminho\para\python.exe'` antes do comando de verificação.
 
@@ -461,3 +399,28 @@ Use Docker Engine Linux rootful ou Docker Desktop com contêineres Linux, Docker
 | Node Exporter | 9100 | rede do host Docker |
 | cAdvisor | 8080 | não publicado |
 | Alloy | 12345 | não publicado |
+
+**Legenda.** “Não publicado” indica que a porta é acessível pela rede do Docker Compose, sem mapeamento para `localhost`.
+
+### Deploy da demo na AWS
+
+A demonstração roda em uma instância Lightsail em `us-east-2`. O GitHub Actions publica o frontend e a API em uma mesma versão, identificada pelos dois commits. Para publicar, os dois commits da `main` precisam ter passado na CI.
+
+1. No repositório do backend, abra **Actions → Deploy AWS Demo → Run workflow**, selecione `main` e inicie a publicação.
+2. Confira os commits no resumo do workflow e o sucesso da verificação de saúde. Abra a [demo do Hemovia](https://18.216.26.95/) e o [Grafana](https://18.216.26.95/grafana/).
+3. Para voltar à versão anterior, abra **Actions → Rollback AWS Demo → Run workflow** e selecione `main`. A recuperação usa a versão anterior guardada na VM e preserva os volumes do Compose.
+
+O workflow usa credenciais temporárias do IAM por OIDC. A stack [AWS CI/CD](deploy/lightsail/aws-cicd.json) define a função, o bucket privado e o documento Systems Manager. As variáveis do repositório do backend são `HEMOVIA_AWS_ROLE_ARN`, `HEMOVIA_RELEASE_BUCKET`, `HEMOVIA_SSM_DOCUMENT` e `HEMOVIA_SSM_NODE`. A VM executa o script [release.sh](deploy/lightsail/release.sh) e usa o `.env` do ambiente.
+
+O [diagrama de publicação](docs/arquitetura/diagramas/deploy-atual.md) mostra como a CI, o pacote da versão e a VM se conectam.
+
+## Equipe
+
+| Nome | E-mail |
+|---|---|
+| Alice Sena | [amsp@cesar.school](mailto:amsp@cesar.school) |
+| Abraão Santos | [afs6@cesar.school](mailto:afs6@cesar.school) |
+| Cecília Lopes | [cvls@cesar.school](mailto:cvls@cesar.school) |
+| Matheus do Nascimento Vaz | [mngv@cesar.school](mailto:mngv@cesar.school) |
+| Emily Raquel |  [emrs@cesar.school](mailto:emrs@cesar.school) |
+| Vinicius Wagner | [vwgg@cesar.school](mailto:vwgg@cesar.school) |
