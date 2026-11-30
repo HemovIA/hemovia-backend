@@ -46,6 +46,8 @@ jobs:
       HEMOVIA_TEST_DB_USER: hemovia
       HEMOVIA_TEST_DB_PASSWORD: hemovia
       JWT_SECRET: ci-only-secret-key-for-tests-0123456789
+      # Os contextos Spring em cache compartilham o PostgreSQL de teste.
+      SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: "0"
     steps:
       - uses: actions/checkout@v4
 

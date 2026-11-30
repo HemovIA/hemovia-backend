@@ -231,6 +231,8 @@ class OpenApiContractIT {
         if (!Files.exists(readmePath)) readmePath = Path.of("..", "README.md");
         String readme = Files.readString(readmePath);
 
+        assertTrue(readme.contains("http://localhost:18080/swagger-ui.html"));
+        assertTrue(readme.contains("http://localhost:18080/v3/api-docs"));
         assertTrue(readme.contains("http://localhost:8080/swagger-ui.html"));
         assertTrue(readme.contains("http://localhost:8080/v3/api-docs"));
         assertTrue(readme.contains("HEMOVIA_API_DOCS_ENABLED=true"));

@@ -196,7 +196,7 @@ Com o chat desabilitado ou o Ollama indisponível, o endpoint responde com HTTP 
 
 ### Documentação interativa da API
 
-Com o Compose iniciado, a interface Swagger UI fica em [http://localhost:18080/swagger-ui.html](http://localhost:18080/swagger-ui.html) e o documento OpenAPI em [http://localhost:18080/v3/api-docs](http://localhost:18080/v3/api-docs). Com Maven, use a porta `8080`. No desenvolvimento local, a documentação pode ser aberta sem sessão. Na demo pública, o Swagger está desabilitado na configuração do deploy. O endpoint `/auth/me` exige JWT e as outras rotas mantêm a política atual descrita no próprio documento.
+Com o Compose iniciado, acesse o [Swagger UI](http://localhost:18080/swagger-ui.html) e o [documento OpenAPI](http://localhost:18080/v3/api-docs). Com Maven, acesse o [Swagger UI](http://localhost:8080/swagger-ui.html) e o [documento OpenAPI](http://localhost:8080/v3/api-docs) na porta `8080`. No desenvolvimento local, a documentação pode ser aberta sem sessão. Na demo pública, o Swagger está desabilitado na configuração do deploy. O endpoint `/auth/me` exige JWT e as outras rotas mantêm a política atual descrita no próprio documento.
 
 #### Executar a API com Maven
 
