@@ -21,4 +21,5 @@ public interface SpringDataUserRepository extends JpaRepository<UserEntity, UUID
     boolean existsByCpf(String cpf);
 
     boolean existsByRole(Role role);
+    java.util.List<UserEntity> findByRoleAndVehicleIdAndActiveTrueOrderByName(com.hemovia.api.model.enums.Role role, UUID vehicleId);
 }

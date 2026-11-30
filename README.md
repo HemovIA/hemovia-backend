@@ -244,7 +244,11 @@ Execute `./mvnw test` no diretório `api`. No Windows, use `.\mvnw.cmd test`. A 
 
 ### Rotas na rede cadastrada — AEDUS04 e POOUS07
 
-O [OSRM](https://project-osrm.org/) fornece trajetos de ruas com dados do [OpenStreetMap](https://www.openstreetmap.org/copyright). Nosso Dijkstra escolhe a sequência de ligações cadastradas com menor tempo total. Defina as coordenadas dos hemocentros e hospitais antes de preparar a malha.
+O [OSRM](https://project-osrm.org/) fornece trajetos de ruas com dados do [OpenStreetMap](https://www.openstreetmap.org/copyright). A prévia para um destino e a alocação podem usar as coordenadas do cadastro mesmo sem ligações na malha. Quando já existe uma rota na malha cadastrada, o cálculo de um destino pode reutilizá-la.
+
+Para uma viagem com várias paradas, a expedição abre **Planejar viagem**, seleciona as requisições alocadas e escolhe veículo, motorista, horário, tempo de entrega por hospital e retorno opcional. A API usa a matriz de tempos do OSRM, considera os prazos e oferece a ordem das paradas. O limite padrão é de oito hospitais, configurável de um a nove em `hemovia.routing.trip-max-stops`.
+
+O motorista entra com uma conta `TRANSPORTADOR` ativa vinculada ao veículo e atribuída à viagem. Confirma cada entrega no roteiro, e o estoque registra a baixa apenas das bolsas daquela parada. Com retorno opcional ativo, o veículo é liberado quando o motorista confirma a chegada ao hemocentro. O cadastro do hospital aceita o endereço de entrega opcional. Na ausência dele, o roteiro mostra as coordenadas e abre a navegação para o ponto cadastrado.
 
 1. Autentique-se como `ADMIN`, obtenha o CSRF e cadastre o ponto de origem em `POST /api/v1/route-graph/nodes`:
 

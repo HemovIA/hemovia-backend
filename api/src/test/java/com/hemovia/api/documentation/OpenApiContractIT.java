@@ -54,6 +54,13 @@ class OpenApiContractIT {
             Map.entry("/route-graph/nodes", Set.of("get", "post")),
             Map.entry("/route-graph/edges", Set.of("get", "post")),
             Map.entry("/routes/calculate", Set.of("post")),
+            Map.entry("/trips", Set.of("get", "post")),
+            Map.entry("/trips/{id}", Set.of("get")),
+            Map.entry("/trips/{id}/stops/{position}/complete", Set.of("post")),
+            Map.entry("/trips/{id}/return", Set.of("post")),
+            Map.entry("/trips/planning/candidates", Set.of("get")),
+            Map.entry("/trips/planning/drivers", Set.of("get")),
+            Map.entry("/trips/planning/preview", Set.of("post")),
             Map.entry("/vehicles", Set.of("get", "post")),
             Map.entry("/transports", Set.of("get")),
             Map.entry("/transports/{id}", Set.of("get")),
@@ -87,7 +94,8 @@ class OpenApiContractIT {
                 assertTrue(objectFieldNames(operation.path("responses")).stream().anyMatch(code -> code.startsWith("2")));
             }
         }
-        assertEquals(52, operationIds.size());
+        assertEquals(60, operationIds.size());
+        assertTrue(paths.path("/trips").path("post").path("responses").has("201"));
         assertTrue(paths.path("/auth/register").path("post").path("responses").has("202"));
         assertTrue(paths.path("/auth/register/confirm").path("post").path("responses").has("201"));
         assertFalse(paths.has("/error"));

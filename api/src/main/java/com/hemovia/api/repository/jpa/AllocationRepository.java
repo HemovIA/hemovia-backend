@@ -12,6 +12,7 @@ import java.util.UUID;
 
 public interface AllocationRepository extends JpaRepository<Allocation, UUID> {
     Optional<Allocation> findById(@NotNull UUID id);
+    List<Allocation> findByBloodCenter_IdAndStatus(UUID centerId, com.hemovia.api.model.enums.AllocationStatus status);
     boolean existsById(@NotNull UUID id);
     @Query("select a.request.id from Allocation a where a.id = :id")
     Optional<UUID> findRequestId(@Param("id") UUID id);

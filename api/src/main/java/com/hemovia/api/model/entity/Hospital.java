@@ -10,6 +10,7 @@ public class Hospital {
     @Id @GeneratedValue(strategy = GenerationType.UUID) private UUID id;
     @NotBlank @Column(nullable = false) private String name;
     @NotBlank @Column(nullable = false) private String city;
+    @Column(name = "delivery_address") private String deliveryAddress;
     @NotNull @DecimalMin("-90.0") @DecimalMax("90.0") @Column(nullable = false) private Double latitude;
     @NotNull @DecimalMin("-180.0") @DecimalMax("180.0") @Column(nullable = false) private Double longitude;
     @NotNull @Min(1) @Max(5) @Column(nullable = false) private Integer priority;
@@ -21,6 +22,10 @@ public class Hospital {
     public void setName(String name) { this.name = requiredText(name, "name"); }
     public String getCity() { return city; }
     public void setCity(String city) { this.city = requiredText(city, "city"); }
+    public String getDeliveryAddress() { return deliveryAddress; }
+    public void setDeliveryAddress(String address) {
+        this.deliveryAddress = address == null || address.isBlank() ? null : address.strip();
+    }
     public Integer getPriority() { return priority; }
     public void setPriority(Integer priority) {
         if (priority == null || priority < 1 || priority > 5) throw new IllegalArgumentException("priority must be between 1 and 5");
