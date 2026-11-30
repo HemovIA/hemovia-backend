@@ -18,13 +18,14 @@ public class CreateHospital {
         Hospital hospital = new Hospital();
         hospital.setName(request.name());
         hospital.setCity(request.city());
+        hospital.setDeliveryAddress(request.deliveryAddress());
         hospital.setLatitude(request.latitude());
         hospital.setLongitude(request.longitude());
         hospital.setPriority(request.priority());
 
         hospital = repository.save(hospital);
         return new HospitalResponse(hospital.getId(), hospital.getName(), hospital.getCity(),
-                hospital.getLatitude(), hospital.getLongitude(), hospital.getPriority());
+                hospital.getLatitude(), hospital.getLongitude(), hospital.getPriority(), hospital.getDeliveryAddress());
     }
 
 }

@@ -27,12 +27,16 @@ Projeto Integrador desenvolvido na **CESAR School**, curso de Análise e Desenvo
 Com Docker e Docker Compose instalados, execute na raiz do backend:
 
 ```powershell
-if (-not (Test-Path api/.env)) { Copy-Item api/.env.example api/.env }
-# Configure POSTGRES_*, JWT_SECRET (mínimo 32 caracteres) e os quatro campos ADMIN_* em api/.env.
-docker compose --env-file api/.env -f api/compose.yaml up -d --build
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# Configure POSTGRES_*, JWT_SECRET (mínimo 32 caracteres), ADMIN_* e GRAFANA_ADMIN_* em .env.
+docker compose up -d --build --wait api
 ```
 
-Abra o [Swagger local](http://localhost:8080/swagger-ui.html) ou confira a [prontidão da API](http://localhost:8080/readyz). Para testar a interface no seu computador, siga o [guia do frontend](https://github.com/HemovIA/hemovia-frontend#executar-localmente). Para subir a coleta com Grafana, use o [Compose de observabilidade](#observabilidade-da-api-e-infraestrutura).
+O Compose da raiz sobe a API, o PostgreSQL, o Mailpit e o Tempo no projeto `hemovia-backend`. Abra o [Swagger local](http://localhost:18080/swagger-ui.html) ou confira a [prontidão da API](http://localhost:18080/readyz). Para testar a interface, siga o [guia do frontend](https://github.com/HemovIA/hemovia-frontend#executar-localmente). Para subir também o Grafana e os demais coletores, siga a seção de [observabilidade](#observabilidade-da-api-e-infraestrutura).
+
+O PostgreSQL usa o volume `hemovia-backend_postgres_data`. Instalações que executaram o Compose antigo podem ter dados separados no volume `api_postgres_data`, que pode ser consultado antes de qualquer transferência.
+
+Para conectar pelo DBeaver ou outro cliente PostgreSQL, use o host `127.0.0.1` e a porta padrão `5432`. Se precisar de outra porta, defina `POSTGRES_FORWARD_PORT` no `.env` da raiz e confira o mapeamento com `docker compose port postgres 5432`. O banco, o usuário e a senha são definidos por `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD` nesse mesmo arquivo.
 
 ## Entregas
 
@@ -169,16 +173,16 @@ Na tela de login, selecione **Criar conta** e informe um e-mail. O link recebido
 
 Quando o CPF e o e-mail confirmado correspondem a um cadastro de doador, a nova conta é vinculada a esse cadastro. Se o CPF já existir e o e-mail estiver ausente ou divergente, a pessoa precisa atualizar seus dados com o hemocentro. Para CPF sem cadastro de doador, a conta é criada sem vínculo.
 
-Para enviar por um provedor SMTP, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` e `REGISTRATION_EMAIL_FROM` no ambiente da API. A autenticação SMTP e o STARTTLS vêm habilitados por padrão. Em produção, defina `REGISTRATION_FRONTEND_URL` com a URL HTTPS do frontend. A configuração local está nos arquivos `.env.example`.
+Para enviar por um provedor SMTP, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` e `REGISTRATION_EMAIL_FROM` no ambiente da API. Configure `SMTP_AUTH` e `SMTP_STARTTLS` conforme o provedor. O Compose local desabilita ambos por padrão para usar o Mailpit. Em produção, defina `REGISTRATION_FRONTEND_URL` com a URL HTTPS do frontend.
 
 A interface obtém a proteção CSRF em `GET /api/v1/auth/csrf` e envia `X-XSRF-TOKEN` ao solicitar `POST /api/v1/auth/register` e concluir `POST /api/v1/auth/register/confirm`. Os endpoints respondem com `202` e `201`, respectivamente.
 
 #### Testar o cadastro com Mailpit
 
-O Compose de desenvolvimento em `api/compose.yaml` captura os e-mails na [caixa de entrada local](http://127.0.0.1:8025). Abra o [frontend local](http://localhost:5173/), selecione **Criar conta** e use um endereço de teste. O link de confirmação aparece no Mailpit.
+O Compose da raiz captura os e-mails na [caixa de entrada local do Mailpit](http://127.0.0.1:8025). Abra o [frontend local](http://localhost:5173/), selecione **Criar conta** e use um endereço de teste. O link de confirmação aparece no Mailpit.
 
-- **API executada na máquina**. Inicie o banco e o Mailpit com `docker compose --env-file api/.env -f api/compose.yaml up -d postgres mailpit`. Use em `api/.env` os valores de Mailpit definidos em `api/.env.example`. O SMTP local é `127.0.0.1:1025`.
-- **API executada no Compose**. Suba os serviços com `docker compose --env-file api/.env -f api/compose.yaml up -d --build`. A API usa `mailpit:1025` na rede do Compose.
+- **API executada na máquina**. Inicie o banco e o Mailpit com `docker compose up -d --wait postgres mailpit`. Use em `api/.env` os valores de Mailpit definidos em `api/.env.example`. O SMTP local é `127.0.0.1:1025`.
+- **API executada no Compose**. Suba os serviços com `docker compose up -d --build --wait api`. A API usa `mailpit:1025` na rede do Compose por padrão. Se usar um provedor externo, defina o host, a porta, a autenticação e o STARTTLS desse provedor no `.env` da raiz.
 
 Se o frontend estiver em outra origem, ajuste `REGISTRATION_FRONTEND_URL` para gerar o link correto e inclua essa origem em `CORS_ALLOWED_ORIGINS`. A caixa de entrada e a porta SMTP são acessíveis pela máquina local.
 
@@ -186,18 +190,18 @@ Se o frontend estiver em outra origem, ajuste `REGISTRATION_FRONTEND_URL` para g
 
 O endpoint `POST /api/v1/donation-chat/messages` exige a sessão de um usuário `DOADOR` e o token CSRF em `X-XSRF-TOKEN`. A requisição leva até nove mensagens recentes. A resposta usa orientações revisadas e links oficiais do catálogo em [api/src/main/resources/donation-chat/catalog.json](api/src/main/resources/donation-chat/catalog.json). A API não grava o histórico da conversa.
 
-Para habilitar o assistente, execute o [Ollama em modo local](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features) com `OLLAMA_NO_CLOUD=1` e instale o modelo com `ollama pull qwen2.5:7b`. Defina `DONATION_CHAT_ENABLED=true` no ambiente da API ou em `api/.env` e reinicie a API. Se a API e o Ollama estiverem em máquinas ou contêineres diferentes, defina `DONATION_CHAT_OLLAMA_URL` com a origem acessível pela rede privada da API. Use um modelo local disponível no servidor e, se precisar alterar o padrão, configure `DONATION_CHAT_OLLAMA_MODEL`.
+Para habilitar o assistente, execute o [Ollama em modo local](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features) com `OLLAMA_NO_CLOUD=1` e instale o modelo com `ollama pull qwen2.5:7b`. Defina `DONATION_CHAT_ENABLED=true` no `.env` da raiz para o Compose ou em `api/.env` para o Maven, e reinicie a API. Defina `DONATION_CHAT_OLLAMA_URL` com a origem alcançável pela API. No Docker Desktop, o padrão do Compose é `http://host.docker.internal:11434`. Para escolher outro modelo local, configure `DONATION_CHAT_OLLAMA_MODEL`.
 
 Com o chat desabilitado ou o Ollama indisponível, o endpoint responde com HTTP 503. A seção [Fontes oficiais do chat](.spec/features/chat-com-ia/fontes.md) registra as referências para manutenção do catálogo.
 
 ### Documentação interativa da API
 
-Com a aplicação iniciada, a interface Swagger UI fica em [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) e o documento OpenAPI em [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs). No desenvolvimento local, a documentação pode ser aberta sem sessão. Na demo pública, o Swagger está desabilitado na configuração do deploy. O endpoint `/auth/me` exige JWT e as outras rotas mantêm a política atual descrita no próprio documento.
+Com o Compose iniciado, a interface Swagger UI fica em [http://localhost:18080/swagger-ui.html](http://localhost:18080/swagger-ui.html) e o documento OpenAPI em [http://localhost:18080/v3/api-docs](http://localhost:18080/v3/api-docs). Com Maven, use a porta `8080`. No desenvolvimento local, a documentação pode ser aberta sem sessão. Na demo pública, o Swagger está desabilitado na configuração do deploy. O endpoint `/auth/me` exige JWT e as outras rotas mantêm a política atual descrita no próprio documento.
 
 #### Executar a API com Maven
 
 - JDK 21 e Docker com Docker Compose.
-- PostgreSQL 16, iniciado pelo Compose deste projeto, e variáveis de conexão preenchidas em `api/.env` a partir de `api/.env.example`.
+- PostgreSQL 16, iniciado pelo Compose da raiz. No `api/.env`, use as mesmas credenciais de banco do `.env` da raiz, `POSTGRES_HOST=127.0.0.1` e `POSTGRES_PORT=5432`. Se tiver definido outra porta em `POSTGRES_FORWARD_PORT`, use a mesma em `POSTGRES_PORT`.
 - Flyway habilitado; a aplicação aplica as migrações no startup. Dados legados incompatíveis podem interromper o startup com diagnóstico; Swagger não corrige nem transforma esses dados.
 
 No PowerShell, a partir da raiz do repositório:
@@ -206,10 +210,12 @@ No PowerShell, a partir da raiz do repositório:
 if (-not (Test-Path api/.env)) { Copy-Item api/.env.example api/.env }
 # Preencha as variáveis POSTGRES_*, JWT_SECRET (mínimo 32 caracteres) e ADMIN_* em api/.env.
 # Para HTTP local, defina COOKIE_SECURE=false.
-docker compose --env-file api/.env -f api/compose.yaml up -d postgres mailpit
+docker compose up -d --wait postgres mailpit
 Set-Location api
 .\mvnw.cmd spring-boot:run
 ```
+
+Para usar o pgAdmin, preencha as variáveis `PGADMIN_DEFAULT_*` no `.env` da raiz, rode `docker compose --profile tools up -d pgadmin` e acesse [localhost:5050](http://127.0.0.1:5050). Use `postgres` como host do banco no pgAdmin.
 
 Para habilitar explicitamente a documentação, defina `HEMOVIA_API_DOCS_ENABLED=true`; esse também é o padrão. Para desabilitá-la, defina `HEMOVIA_API_DOCS_ENABLED=false`; a mesma opção desabilita `/v3/api-docs`, sua configuração e a Swagger UI.
 
@@ -244,7 +250,11 @@ Execute `./mvnw test` no diretório `api`. No Windows, use `.\mvnw.cmd test`. A 
 
 ### Rotas na rede cadastrada — AEDUS04 e POOUS07
 
-O [OSRM](https://project-osrm.org/) fornece trajetos de ruas com dados do [OpenStreetMap](https://www.openstreetmap.org/copyright). Nosso Dijkstra escolhe a sequência de ligações cadastradas com menor tempo total. Defina as coordenadas dos hemocentros e hospitais antes de preparar a malha.
+O [OSRM](https://project-osrm.org/) fornece trajetos de ruas com dados do [OpenStreetMap](https://www.openstreetmap.org/copyright). A prévia para um destino e a alocação podem usar as coordenadas do cadastro mesmo sem ligações na malha. Quando já existe uma rota na malha cadastrada, o cálculo de um destino pode reutilizá-la.
+
+Para uma viagem com várias paradas, a expedição abre **Planejar viagem**, seleciona as requisições alocadas e escolhe veículo, motorista, horário, tempo de entrega por hospital e retorno opcional. A API usa a matriz de tempos do OSRM, considera os prazos e oferece a ordem das paradas. O limite padrão é de oito hospitais, configurável de um a nove em `hemovia.routing.trip-max-stops`.
+
+O motorista entra com uma conta `TRANSPORTADOR` ativa vinculada ao veículo e atribuída à viagem. Confirma cada entrega no roteiro, e o estoque registra a baixa apenas das bolsas daquela parada. Com retorno opcional ativo, o veículo é liberado quando o motorista confirma a chegada ao hemocentro. O cadastro do hospital aceita o endereço de entrega opcional. Na ausência dele, o roteiro mostra as coordenadas e abre a navegação para o ponto cadastrado.
 
 1. Autentique-se como `ADMIN`, obtenha o CSRF e cadastre o ponto de origem em `POST /api/v1/route-graph/nodes`:
 
@@ -391,7 +401,9 @@ Use Docker Engine Linux rootful ou Docker Desktop com contêineres Linux, Docker
 | Serviço | Porta interna | Acesso publicado local |
 |---|---:|---|
 | API / gerenciamento | 8080 / 8081 | 18080 / não publicado |
-| PostgreSQL | 5432 | não publicado |
+| PostgreSQL | 5432 | 5432 por padrão, configurável por `POSTGRES_FORWARD_PORT` |
+| Mailpit HTTP / SMTP | 8025 / 1025 | 8025 / 1025 |
+| pgAdmin (perfil `tools`) | 80 | 5050 |
 | Prometheus | 9090 | 19090 |
 | Grafana | 3000 | 13000 |
 | Loki | 3100 | não publicado |

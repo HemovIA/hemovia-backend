@@ -407,5 +407,23 @@
   ],
   "AC-139": [
     "com.hemovia.api.service.chat.ModelDonationChatInterpreterTest#malformedOrUnknownSelectionReturnsOnlyOfficialReferral"
-  ]
+  ],
+  "AC-140": ["com.hemovia.api.controller.TripAcceptanceTest#calculatesWithoutGraph"],
+  "AC-141": ["com.hemovia.api.service.usecase.transport.StopSequenceOptimizerTest#identifiesInvalidLocation"],
+  "AC-142": ["com.hemovia.api.controller.TripAcceptanceTest#routingFailureRollsBack"],
+  "AC-143": ["com.hemovia.api.controller.TripAcceptanceTest#selectsEligibleCargo"],
+  "AC-144": ["com.hemovia.api.controller.TripAcceptanceTest#selectsEligibleCargo"],
+  "AC-145": ["com.hemovia.api.controller.TripAcceptanceTest#selectsEligibleCargo"],
+  "AC-146": ["com.hemovia.api.controller.TripAcceptanceTest#ordersWithDeadlinesAndReturn"],
+  "AC-147": ["com.hemovia.api.controller.TripAcceptanceTest#ordersWithDeadlinesAndReturn", "com.hemovia.api.service.usecase.transport.StopSequenceOptimizerTest#minimizesDurationOnPriorityTie"],
+  "AC-148": ["com.hemovia.api.controller.TripAcceptanceTest#ordersWithDeadlinesAndReturn"],
+  "AC-149": ["com.hemovia.api.controller.TripAcceptanceTest#ordersWithDeadlinesAndReturn"],
+  "AC-150": ["com.hemovia.api.controller.TripAcceptanceTest#dispatchesAndCompletesByStop"],
+  "AC-151": ["com.hemovia.api.controller.TripAcceptanceTest#dispatchCompetition"],
+  "AC-152": ["com.hemovia.api.controller.TripAcceptanceTest#legacyHistory"],
+  "AC-153": ["com.hemovia.api.controller.TripAcceptanceTest#dispatchesAndCompletesByStop"],
+  "AC-154": ["com.hemovia.api.controller.TripAcceptanceTest#dispatchesAndCompletesByStop"],
+  "AC-155": ["com.hemovia.api.controller.TripAcceptanceTest#dispatchesAndCompletesByStop"],
+  "AC-156": ["com.hemovia.api.controller.TripAcceptanceTest#dispatchesAndCompletesByStop"],
+  "AC-157": ["com.hemovia.api.controller.TripAcceptanceTest#dispatchesAndCompletesByStop"]
 }

@@ -1,6 +1,7 @@
 services:
   postgres:
     restart: unless-stopped
+    ports: !reset []
   api:
     restart: unless-stopped
     mem_limit: 1536m
@@ -80,9 +81,8 @@ services:
   cadvisor:
     restart: unless-stopped
   mailpit:
-    image: axllent/mailpit:v1.34.0
     restart: unless-stopped
-    ports: ["127.0.0.1:18025:8025"]
+    ports: !override ["127.0.0.1:18025:8025"]
   caddy:
     image: caddy:2.11.1-alpine
     restart: unless-stopped

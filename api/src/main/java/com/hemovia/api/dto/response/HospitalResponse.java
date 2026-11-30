@@ -21,6 +21,10 @@ public record HospitalResponse(
         double longitude,
 
         @Schema(description = "Prioridade operacional", example = "3")
-        int priority
+        int priority,
+        String deliveryAddress
 ) {
+    public HospitalResponse(UUID id, String name, String city, double latitude, double longitude, int priority) {
+        this(id, name, city, latitude, longitude, priority, null);
+    }
 }

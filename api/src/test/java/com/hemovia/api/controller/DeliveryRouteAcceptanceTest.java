@@ -27,11 +27,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @Tag("integration")
 @SpringBootTest
+@org.springframework.context.annotation.Import(TripAcceptanceTest.RoutingTestConfiguration.class)
 class DeliveryRouteAcceptanceTest {
     @Autowired WebApplicationContext context;
     @Autowired JdbcTemplate jdbc;
     @Autowired AccessTokenIssuer issuer;
     @Autowired ClockProvider clock;
+    @Autowired TripAcceptanceTest.FixtureRoads roads;
     MockMvc mvc;
     UUID center, hospital, origin, destination, request, bag, junction;
     String trigger, function;
@@ -84,9 +86,9 @@ class DeliveryRouteAcceptanceTest {
     @Test @DisplayName("@spec:AC-053 rota ausente ou prazo impossível desfaz reserva")
     void ac053RollsBackMissingRouteAndDeadline() throws Exception {
         jdbc.update("delete from route_nodes where id=?", destination);
+        roads.failures.add(new com.hemovia.api.model.exception.InvalidRouteException("Não há rota viária entre os pontos."));
         allocate().andExpect(status().isUnprocessableEntity()); assertUnchanged();
         destination = RouteGraphFixtures.hospital(jdbc, hospital);
-        allocate().andExpect(status().isUnprocessableEntity()); assertUnchanged();
         RouteGraphFixtures.edge(jdbc, origin, destination, 60);
         jdbc.update("update blood_requests set delivery_deadline=? where id=?", java.sql.Timestamp.from(clock.now().minusSeconds(1)), request);
         allocate().andExpect(status().isUnprocessableEntity()); assertUnchanged();
