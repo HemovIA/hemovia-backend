@@ -33,7 +33,7 @@ test('@spec:AC-122 Viewer consulta dashboards e Compose limita o acesso a loopba
     cwd: fileURLToPath(repo), encoding: 'utf8', timeout: 15000,
   }));
   for (const [name, service] of Object.entries(config.services)) {
-    if (['api', 'grafana', 'prometheus'].includes(name)) {
+    if (['api', 'grafana', 'mailpit', 'postgres', 'prometheus'].includes(name)) {
       assert.ok(service.ports.length > 0);
       assert.ok(service.ports.every(port => port.host_ip === '127.0.0.1'), name);
     } else {
