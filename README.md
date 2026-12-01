@@ -128,6 +128,26 @@ Consulte o [diagrama do deploy atual](docs/arquitetura/diagramas/deploy-atual.md
 
 As especificações e tarefas de cada funcionalidade ficam em [`.spec/features`](.spec/features/). As provas dos critérios de aceite ficam em [`.spec/verification`](.spec/verification/).
 
+#### Ferramenta de especificação
+
+As especificações são escritas e auditadas com a skill [onp-spec-driven](https://github.com/onovoprogramador/onp-spec-driven). A skill não é versionada neste repositório: cada pessoa instala a variante do agente que usa. Na raiz do backend, com Node.js 18 ou superior, execute o comando do seu agente:
+
+```powershell
+npx @onovoprogramador/onp-spec init --agents claude
+```
+
+```powershell
+npx @onovoprogramador/onp-spec init --agents codex
+```
+
+A instalação cria a skill em `.claude/skills/onp-spec-driven/` (Claude Code) ou em `.agents/skills/onp-spec-driven/` (Codex). As duas pastas estão no `.gitignore`. A instalação preserva `.spec/` e `onpspec.config.json`, que continuam versionados. Nos comandos deste README, `$onp` indica o motor instalado. Defina a variável conforme o agente:
+
+```powershell
+$onp = '.claude/skills/onp-spec-driven/scripts/onp-spec.mjs'   # Claude Code; no Codex use .agents/skills/...
+```
+
+Os scripts em `scripts/spec-java/` localizam o motor em qualquer uma das duas pastas.
+
 ### Organização do backend
 
 As cinco camadas ficam sob o pacote `com.hemovia.api`.
@@ -161,8 +181,8 @@ Para a verificação de aceitação em PostgreSQL isolado, com dependências Mav
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/spec-java/test-postgres.ps1 -Verify
-node .agents/skills/onp-spec-driven/scripts/onp-spec.mjs verify finalizando-entidades-base
-node .agents/skills/onp-spec-driven/scripts/onp-spec.mjs audit --ci
+node $onp verify finalizando-entidades-base
+node $onp audit --ci
 ```
 
 Os dois últimos comandos só devem ser considerados aprovados quando terminarem com exit code `0`; veja as limitações e evidências reais em [resultado-validacao.md](.spec/features/finalizando-entidades-base/resultado-validacao.md).
@@ -391,7 +411,7 @@ Para verificar a entrega local após configurar a conta Viewer:
 
 ```powershell
 $env:HEMOVIA_OBS_VERIFY='true'
-node --env-file=.env .agents/skills/onp-spec-driven/scripts/onp-spec.mjs verify observabilidade
+node --env-file=.env $onp verify observabilidade
 ```
 
 #### Pré-requisitos e portas da demonstração

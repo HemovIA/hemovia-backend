@@ -5,6 +5,9 @@
 )
 $ErrorActionPreference = 'Stop'
 $taskRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+# Motor da onp-spec-driven: instalado em .claude (Claude Code) ou .agents (Codex); veja o README.
+$onpSpec = @('.claude', '.agents') | ForEach-Object { Join-Path $taskRoot "$_/skills/onp-spec-driven/scripts/onp-spec.mjs" } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+if ($Verify -and -not $onpSpec) { throw 'Instale a skill: npx @onovoprogramador/onp-spec init --agents claude (ou codex).' }
 $taskBuild = Join-Path $taskRoot 'api/target'
 $taskCluster = Join-Path $taskBuild ('acceptance-postgres-' + [Guid]::NewGuid().ToString('N'))
 if (-not [IO.Path]::GetFullPath($taskCluster).StartsWith([IO.Path]::GetFullPath($taskBuild) + [IO.Path]::DirectorySeparatorChar)) { throw 'Cluster fora da pasta de teste' }
@@ -44,7 +47,7 @@ try {
     if ($Verify) {
         $taskResult = 0
         foreach ($taskFeature in $Features) {
-            node .agents/skills/onp-spec-driven/scripts/onp-spec.mjs verify $taskFeature
+            node $onpSpec verify $taskFeature
             if ($LASTEXITCODE -ne 0) { $taskResult = $LASTEXITCODE; break }
         }
     } else {
