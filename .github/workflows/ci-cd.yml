@@ -95,3 +95,42 @@ jobs:
           tags: |
             ${{ steps.vars.outputs.image }}:${{ github.sha }}
             ${{ steps.vars.outputs.image }}:latest
+
+  # 3) DEPLOY — commit na main → produção, só com testes e imagem verdes; teste vermelho nunca chega aqui
+  deploy:
+    name: Deploy na demo AWS
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/deploy-aws-demo.yml
+    permissions:
+      contents: read
+      actions: read
+      packages: read
+      id-token: write
+    with:
+      operation: deploy
+      ci_validated: true
+
+  # 4) FUMAÇA — confirma que a versão publicada responde
+  smoke:
+    name: Teste de fumaça na demo
+    needs: deploy
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      DEMO_URL: ${{ vars.HEMOVIA_DEMO_URL || 'https://18.216.26.95' }}
+    steps:
+      - name: SPA e API da nova versão respondem
+        run: |
+          set -euo pipefail
+          # O release.sh já confere /readyz dentro da VM; aqui conferimos pela internet, pelo Caddy
+          for tentativa in $(seq 1 20); do
+            api=$(curl -s -o /tmp/api.json -w '%{http_code} %{content_type}' "$DEMO_URL/api/v1/requests" || true)
+            case "$api" in 401*json*) break ;; esac
+            sleep 6
+          done
+          echo "API sem sessão: $api" | tee -a "$GITHUB_STEP_SUMMARY"
+          case "$api" in 401*json*) ;; *) exit 1 ;; esac
+          spa=$(curl -s -o /dev/null -w '%{http_code}' "$DEMO_URL/")
+          echo "SPA: $spa" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$spa" = 200
