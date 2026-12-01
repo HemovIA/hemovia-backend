@@ -122,15 +122,15 @@ Como squad, quero que a esteira publique a `main` depois dos testes e rode um te
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-001 | Mover todo o código para pacotes por contexto é aceito, desde que as specs anteriores tenham os caminhos atualizados e as provas regravadas. | confirmada | Usuário escolheu "Mover tudo por contexto" em 01/12/2026. |
-| ASM-002 | A estrutura "contexto primeiro" (`<contexto>.<camada>`) atende melhor à rubrica do que a árvore "camada primeiro" da Parte 2; a diferença fica explicada no README. | aberta | Diferença aceita pelo enunciado quando explicada no README. |
-| ASM-003 | O merge na `main` e o deploy real ficam com o squad. | confirmada | Usuário escolheu "Só preparar a esteira" em 01/12/2026. |
+| ASM-021 | Mover todo o código para pacotes por contexto é aceito, desde que as specs anteriores tenham os caminhos atualizados e as provas regravadas. | confirmada | Usuário escolheu "Mover tudo por contexto" em 01/12/2026. |
+| ASM-022 | A estrutura "contexto primeiro" (`<contexto>.<camada>`) atende melhor à rubrica do que a árvore "camada primeiro" da Parte 2; a diferença fica explicada no README. | aberta | Diferença aceita pelo enunciado quando explicada no README. |
+| ASM-023 | O merge na `main` e o deploy real ficam com o squad. | confirmada | Usuário escolheu "Só preparar a esteira" em 01/12/2026. |
 
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |
 |---|---|---|---|
-| Q-001 | Quanto do código reorganizar, como versionar e se fazer o deploy? | respondida | "Mover tudo por contexto"; "Use a onp-spec-driven para implementar as features, crie uma branch baseada na develop e na hora do PR o CI deve barrar caso dê algum erro."; "Só preparar a esteira". |
+| Q-034 | Quanto do código reorganizar, como versionar e se fazer o deploy? | respondida | "Mover tudo por contexto"; "Use a onp-spec-driven para implementar as features, crie uma branch baseada na develop e na hora do PR o CI deve barrar caso dê algum erro."; "Só preparar a esteira". |
 
 ## Documentos relacionados
 

@@ -99,7 +99,7 @@ Não há migração de schema. A implantação acontece pelo merge na `main`, co
 
 ## 18. Perguntas e suposições
 
-ASM-001, ASM-002 e ASM-003 e Q-001 estão na [spec](spec.md).
+ASM-021, ASM-022 e ASM-023 e Q-034 estão na [spec](spec.md).
 
 ## 19. Marcos e acompanhamento
 

@@ -8,6 +8,473 @@
     "requisicoes"
   ],
   "clientRequest": "Use a onp-spec-driven para implementar as features, crie uma branch baseada na develop e na hora do PR o CI deve barrar caso dê algum erro.",
-  "review": null,
-  "decisions": []
+  "review": {
+    "summary": "Revisão dos PRDs, ADRs e specs anteriores. A feature move as classes da API para pacotes com.hemovia.api.<contexto>.<camada> e reescreve os caminhos citados em Arquivos:, srcGlobs e no manifesto JUnit, sem alterar regras de negócio nem contratos HTTP. Em poous06-poous12, a alocação passa a usar o agregado Alocacao e a interface ReservaDeBolsas, preservando AC-030 a AC-035 (FEFO, reserva integral, 409 INSUFFICIENT_INVENTORY e REQUEST_ALREADY_PROCESSED). ADR 0001 e ADR 0002 da Parte 2 seguem vigentes; a árvore camada primeiro da Parte 2 é substituída pela organização contexto primeiro (adr.md desta feature).",
+    "reviewer": "Claude Code (Opus 5.5), sessão local de implementação da Parte 3, 01/12/2026",
+    "conflicts": [
+      {
+        "id": "impacto:aedus04-poous07-roteirizacao",
+        "automatic": true,
+        "feature": "aedus04-poous07-roteirizacao",
+        "summary": "A mudança interfere no domínio da feature aedus04-poous07-roteirizacao.",
+        "files": [
+          "README.md",
+          "api/src/main/java/com/hemovia/api/**",
+          "api/src/main/resources/application.yaml",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/aedus04-poous07-roteirizacao/spec.md"
+      },
+      {
+        "id": "impacto:aedus05-aedus07",
+        "automatic": true,
+        "feature": "aedus05-aedus07",
+        "summary": "A mudança interfere no domínio da feature aedus05-aedus07.",
+        "files": [
+          "api/src/main/java/com/hemovia/api/**",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/aedus05-aedus07/spec.md"
+      },
+      {
+        "id": "impacto:cadastro-conta-doador",
+        "automatic": true,
+        "feature": "cadastro-conta-doador",
+        "summary": "A mudança interfere no domínio da feature cadastro-conta-doador.",
+        "files": [
+          "README.md",
+          "api/pom.xml",
+          "api/src/main/java/com/hemovia/api/**",
+          "api/src/main/resources/application.yaml",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/cadastro-conta-doador/spec.md"
+      },
+      {
+        "id": "impacto:chat-com-ia",
+        "automatic": true,
+        "feature": "chat-com-ia",
+        "summary": "A mudança interfere no domínio da feature chat-com-ia.",
+        "files": [
+          "README.md",
+          "api/src/main/java/com/hemovia/api/**",
+          "api/src/main/resources/application.yaml",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/chat-com-ia/spec.md"
+      },
+      {
+        "id": "impacto:consultas-operacionais",
+        "automatic": true,
+        "feature": "consultas-operacionais",
+        "summary": "A mudança interfere no domínio da feature consultas-operacionais.",
+        "files": [
+          "README.md",
+          "api/src/main/java/com/hemovia/api/**",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/consultas-operacionais/spec.md"
+      },
+      {
+        "id": "impacto:documentacao-swagger",
+        "automatic": true,
+        "feature": "documentacao-swagger",
+        "summary": "A mudança interfere no domínio da feature documentacao-swagger.",
+        "files": [
+          "README.md",
+          "api/pom.xml",
+          "api/src/main/java/com/hemovia/api/**",
+          "api/src/main/resources/application.yaml",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/documentacao-swagger/spec.md"
+      },
+      {
+        "id": "impacto:estus01-estus02-estatisticas",
+        "automatic": true,
+        "feature": "estus01-estus02-estatisticas",
+        "summary": "A mudança interfere no domínio da feature estus01-estus02-estatisticas.",
+        "files": [
+          "README.md",
+          "api/src/main/java/com/hemovia/api/**",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/estus01-estus02-estatisticas/spec.md"
+      },
+      {
+        "id": "impacto:finalizando-entidades-base",
+        "automatic": true,
+        "feature": "finalizando-entidades-base",
+        "summary": "A mudança interfere no domínio da feature finalizando-entidades-base.",
+        "files": [
+          "README.md",
+          "api/pom.xml",
+          "api/src/main/java/com/hemovia/api/**",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/finalizando-entidades-base/spec.md"
+      },
+      {
+        "id": "impacto:formularios-assistidos",
+        "automatic": true,
+        "feature": "formularios-assistidos",
+        "summary": "A mudança interfere no domínio da feature formularios-assistidos.",
+        "files": [
+          "api/src/main/java/com/hemovia/api/**",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/formularios-assistidos/spec.md"
+      },
+      {
+        "id": "impacto:melhoria-fluxo-transporte",
+        "automatic": true,
+        "feature": "melhoria-fluxo-transporte",
+        "summary": "A mudança interfere no domínio da feature melhoria-fluxo-transporte.",
+        "files": [
+          "README.md",
+          "api/src/main/java/com/hemovia/api/**",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/melhoria-fluxo-transporte/spec.md"
+      },
+      {
+        "id": "impacto:observabilidade",
+        "automatic": true,
+        "feature": "observabilidade",
+        "summary": "A mudança interfere no domínio da feature observabilidade.",
+        "files": [
+          ".github/workflows/ci-cd.yml",
+          "README.md",
+          "api/pom.xml",
+          "api/src/main/java/com/hemovia/api/**",
+          "api/src/main/resources/application.yaml",
+          "onpspec.config.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/observabilidade/spec.md"
+      },
+      {
+        "id": "impacto:poous04-emissao-requisicoes",
+        "automatic": true,
+        "feature": "poous04-emissao-requisicoes",
+        "summary": "A mudança interfere no domínio da feature poous04-emissao-requisicoes.",
+        "files": [
+          "api/src/main/java/com/hemovia/api/**",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/poous04-emissao-requisicoes/spec.md"
+      },
+      {
+        "id": "impacto:poous06-poous12",
+        "automatic": true,
+        "feature": "poous06-poous12",
+        "summary": "A mudança interfere no domínio da feature poous06-poous12.",
+        "files": [
+          "api/src/main/java/com/hemovia/api/**",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/poous06-poous12/spec.md"
+      },
+      {
+        "id": "impacto:poous09-poous11-transporte-entrega",
+        "automatic": true,
+        "feature": "poous09-poous11-transporte-entrega",
+        "summary": "A mudança interfere no domínio da feature poous09-poous11-transporte-entrega.",
+        "files": [
+          "README.md",
+          "api/src/main/java/com/hemovia/api/**",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/poous09-poous11-transporte-entrega/spec.md"
+      },
+      {
+        "id": "impacto:poous10-cancelamento-requisicoes",
+        "automatic": true,
+        "feature": "poous10-cancelamento-requisicoes",
+        "summary": "A mudança interfere no domínio da feature poous10-cancelamento-requisicoes.",
+        "files": [
+          "README.md",
+          "api/src/main/java/com/hemovia/api/**",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/poous10-cancelamento-requisicoes/spec.md"
+      },
+      {
+        "id": "impacto:poous13-cadastro-hemocentros",
+        "automatic": true,
+        "feature": "poous13-cadastro-hemocentros",
+        "summary": "A mudança interfere no domínio da feature poous13-cadastro-hemocentros.",
+        "files": [
+          "api/src/main/java/com/hemovia/api/**",
+          "onpspec.config.json",
+          "scripts/spec-java/acceptance-cases.json"
+        ],
+        "domains": [],
+        "rule": ".spec/features/poous13-cadastro-hemocentros/spec.md"
+      },
+      {
+        "id": "arvore-parte2",
+        "summary": "A organização contexto primeiro substitui a árvore camada primeiro planejada na Parte 2.",
+        "rule": "docs/arquitetura/README.md#c-cinco-pacotes-e-três-camadas-lógicas"
+      }
+    ],
+    "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+    "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+    "reviewedAt": "2026-12-01T16:21:09.762Z",
+    "documents": [
+      ".spec/features/aedus04-poous07-roteirizacao/design.md",
+      ".spec/features/aedus04-poous07-roteirizacao/spec.md",
+      ".spec/features/aedus04-poous07-roteirizacao/tasks.md",
+      ".spec/features/aedus05-aedus07/spec.md",
+      ".spec/features/aedus05-aedus07/tasks.md",
+      ".spec/features/cadastro-conta-doador/design.md",
+      ".spec/features/cadastro-conta-doador/spec.md",
+      ".spec/features/cadastro-conta-doador/tasks.md",
+      ".spec/features/chat-com-ia/design.md",
+      ".spec/features/chat-com-ia/spec.md",
+      ".spec/features/chat-com-ia/tasks.md",
+      ".spec/features/consultas-operacionais/spec.md",
+      ".spec/features/consultas-operacionais/tasks.md",
+      ".spec/features/ddd-parte3/prd.md",
+      ".spec/features/ddd-parte3/adr.md",
+      ".spec/features/ddd-parte3/design.md",
+      ".spec/features/ddd-parte3/spec.md",
+      ".spec/features/ddd-parte3/tasks.md",
+      ".spec/features/ddd-parte3/research.md",
+      ".spec/features/documentacao-swagger/spec.md",
+      ".spec/features/documentacao-swagger/tasks.md",
+      ".spec/features/estus01-estus02-estatisticas/design.md",
+      ".spec/features/estus01-estus02-estatisticas/spec.md",
+      ".spec/features/estus01-estus02-estatisticas/tasks.md",
+      ".spec/features/finalizando-entidades-base/design.md",
+      ".spec/features/finalizando-entidades-base/spec.md",
+      ".spec/features/finalizando-entidades-base/tasks.md",
+      ".spec/features/formularios-assistidos/spec.md",
+      ".spec/features/formularios-assistidos/tasks.md",
+      ".spec/features/mascaras-cadastros/spec.md",
+      ".spec/features/mascaras-cadastros/tasks.md",
+      ".spec/features/melhoria-fluxo-transporte/design.md",
+      ".spec/features/melhoria-fluxo-transporte/spec.md",
+      ".spec/features/melhoria-fluxo-transporte/tasks.md",
+      ".spec/features/observabilidade/design.md",
+      ".spec/features/observabilidade/spec.md",
+      ".spec/features/observabilidade/tasks.md",
+      ".spec/features/poous04-emissao-requisicoes/spec.md",
+      ".spec/features/poous04-emissao-requisicoes/tasks.md",
+      ".spec/features/poous06-poous12/spec.md",
+      ".spec/features/poous06-poous12/tasks.md",
+      ".spec/features/poous09-poous11-transporte-entrega/design.md",
+      ".spec/features/poous09-poous11-transporte-entrega/spec.md",
+      ".spec/features/poous09-poous11-transporte-entrega/tasks.md",
+      ".spec/features/poous10-cancelamento-requisicoes/spec.md",
+      ".spec/features/poous10-cancelamento-requisicoes/tasks.md",
+      ".spec/features/poous13-cadastro-hemocentros/spec.md",
+      ".spec/features/poous13-cadastro-hemocentros/tasks.md",
+      ".spec/features/revisao-projeto/design.md",
+      ".spec/features/revisao-projeto/spec.md",
+      ".spec/features/revisao-projeto/tasks.md",
+      ".spec/constituicao.md",
+      "onpspec.config.json"
+    ]
+  },
+  "decisions": [
+    {
+      "conflictId": "impacto:aedus04-poous07-roteirizacao",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "10de3c8bd7224208a0a87627c93adaf1a5f9f4d2a8c811256db07a889abd9031",
+      "answeredAt": "2026-12-01T16:21:12.496Z"
+    },
+    {
+      "conflictId": "impacto:aedus05-aedus07",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "e89489a22a39cf649f96a39c3e19fc10041a93886283e7ef7ea8e1a2c61c97e5",
+      "answeredAt": "2026-12-01T16:21:14.102Z"
+    },
+    {
+      "conflictId": "impacto:cadastro-conta-doador",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "a72b48b1c71f5c163e37e0f1d7dd8df5f4e459818b073f6dfa53eabaa7bfeb4d",
+      "answeredAt": "2026-12-01T16:21:15.516Z"
+    },
+    {
+      "conflictId": "impacto:chat-com-ia",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "164525005669301dc1171cca4239ed9e0a6f257588e5622dae5efd505abe9a18",
+      "answeredAt": "2026-12-01T16:21:16.918Z"
+    },
+    {
+      "conflictId": "impacto:consultas-operacionais",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "74cc359989f0c0b28c23a824016f3a36f89576264e8dd5b95b00f897262b1328",
+      "answeredAt": "2026-12-01T16:21:18.384Z"
+    },
+    {
+      "conflictId": "impacto:documentacao-swagger",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "a8786f8ec90127b987b1556ce0dc1b16fabc3e7709b920dda7bbf2dc03e5ff08",
+      "answeredAt": "2026-12-01T16:21:19.791Z"
+    },
+    {
+      "conflictId": "impacto:estus01-estus02-estatisticas",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "539aa8a584c73041c8df8d7c9edde3407de5f141acbb0eb98a72f2395da32a91",
+      "answeredAt": "2026-12-01T16:21:21.207Z"
+    },
+    {
+      "conflictId": "impacto:finalizando-entidades-base",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "2501f11f1708c8c1ddb201364b08713e7d259ca9f8a6a73bce3eb219a0327d92",
+      "answeredAt": "2026-12-01T16:21:22.643Z"
+    },
+    {
+      "conflictId": "impacto:formularios-assistidos",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "e84226b44abd832288e306dc6173f32660088b2ae0375fada482266e4468005a",
+      "answeredAt": "2026-12-01T16:21:24.042Z"
+    },
+    {
+      "conflictId": "impacto:melhoria-fluxo-transporte",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "cf8b859c22de849da8f14bf3682438b62c4cfcd4f6c40d691aae2cee2d8dc2eb",
+      "answeredAt": "2026-12-01T16:21:25.503Z"
+    },
+    {
+      "conflictId": "impacto:observabilidade",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "ecbcea2d428026c8bc815db8bca1b2af7a1dc86a9964b50fb5c16774400429ea",
+      "answeredAt": "2026-12-01T16:21:26.925Z"
+    },
+    {
+      "conflictId": "impacto:poous04-emissao-requisicoes",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "c3f3339365fcb97f60f21aacf2993996d785d74bdf844c80cdf2ffb07454b021",
+      "answeredAt": "2026-12-01T16:21:28.328Z"
+    },
+    {
+      "conflictId": "impacto:poous06-poous12",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "72ff4a98673f7e6b8c8a95ed712316090b39c9e2e86f3b9b1368c1c5f018b0a5",
+      "answeredAt": "2026-12-01T16:21:29.827Z"
+    },
+    {
+      "conflictId": "impacto:poous09-poous11-transporte-entrega",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "4802cdc8f9da93e7e379d26e3585b7d5182f1f44b86a1fd0a10f36306d19ea81",
+      "answeredAt": "2026-12-01T16:21:31.231Z"
+    },
+    {
+      "conflictId": "impacto:poous10-cancelamento-requisicoes",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "84aa82985578a152b6fe989d380a99ef37d1e8fe012524bda7253f6263bf2328",
+      "answeredAt": "2026-12-01T16:21:32.657Z"
+    },
+    {
+      "conflictId": "impacto:poous13-cadastro-hemocentros",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "6792fe66e5ec3b7279a0e681315b5f6816f6f6ec540cecb5119c2bba9d034062",
+      "answeredAt": "2026-12-01T16:21:34.078Z"
+    },
+    {
+      "conflictId": "arvore-parte2",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "64a4b72652dfb2bda8a4329598b26a3ac3f53a7b854328d4303e645c3b4ef6e3",
+      "ownFingerprint": "c007d8c4e52cdc86c306630481de64be5a9083a5d3b464d405bae7264f6641b4",
+      "conflictFingerprint": "1c20a1daa5e1ab216b767aa2106627b5579706c026dfc6962eaf872ed071a244",
+      "answeredAt": "2026-12-01T16:21:35.518Z"
+    }
+  ]
 }
