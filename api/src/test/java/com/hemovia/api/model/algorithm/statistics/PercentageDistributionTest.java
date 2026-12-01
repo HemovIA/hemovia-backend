@@ -1,5 +1,7 @@
 package com.hemovia.api.model.algorithm.statistics;
 
+
+import com.hemovia.api.estatisticas.model.algorithm.statistics.PercentageDistribution;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 

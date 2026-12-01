@@ -22,41 +22,41 @@ final class RegrasDeArquitetura {
     static ArchRule codigoNasCincoCamadas(String raiz) {
         return classes().that().resideInAPackage(raiz + "..")
                 .should().resideInAnyPackage(raiz,
-                        raiz + ".controller..", raiz + ".service..", raiz + ".dto..",
-                        raiz + ".repository..", raiz + ".model..");
+                        raiz + "..controller..", raiz + "..service..", raiz + "..dto..",
+                        raiz + "..repository..", raiz + "..model..");
     }
 
     static ArchRule controllersSemPersistencia(String raiz) {
-        return noClasses().that().resideInAPackage(raiz + ".controller..")
+        return noClasses().that().resideInAPackage(raiz + "..controller..")
                 .should().dependOnClassesThat(resideInAnyPackage(
-                        raiz + ".repository..", raiz + ".model.entity..", "org.springframework.data..", "jakarta.persistence..")
+                        raiz + "..repository..", raiz + "..model.entity..", "org.springframework.data..", "jakarta.persistence..")
                         // O handler global ainda traduz a exceção dos serviços legados para HTTP 404.
                         .and(not(equivalentTo(EntityNotFoundException.class))));
     }
 
     static ArchRule servicosSemControllers(String raiz) {
-        return noClasses().that().resideInAPackage(raiz + ".service..")
-                .should().dependOnClassesThat().resideInAPackage(raiz + ".controller..");
+        return noClasses().that().resideInAPackage(raiz + "..service..")
+                .should().dependOnClassesThat().resideInAPackage(raiz + "..controller..");
     }
 
     static ArchRule repositoriosSemDependenciasDasCamadasSuperiores(String raiz) {
-        return noClasses().that().resideInAPackage(raiz + ".repository..")
+        return noClasses().that().resideInAPackage(raiz + "..repository..")
                 .should().dependOnClassesThat().resideInAnyPackage(
-                        raiz + ".controller..", raiz + ".service..");
+                        raiz + "..controller..", raiz + "..service..");
     }
 
     static ArchRule dtosSemPersistenciaNemDependenciasDasCamadasSuperiores(String raiz) {
-        return noClasses().that().resideInAPackage(raiz + ".dto..")
+        return noClasses().that().resideInAPackage(raiz + "..dto..")
                 .should().dependOnClassesThat().resideInAnyPackage(
-                        raiz + ".controller..", raiz + ".service..", raiz + ".repository..",
-                        raiz + ".model.entity..", "jakarta.persistence..", "org.springframework.data..");
+                        raiz + "..controller..", raiz + "..service..", raiz + "..repository..",
+                        raiz + "..model.entity..", "jakarta.persistence..", "org.springframework.data..");
     }
 
     static ArchRule modeloSemDependenciasDasCamadasSuperiores(String raiz) {
-        return noClasses().that().resideInAPackage(raiz + ".model..")
+        return noClasses().that().resideInAPackage(raiz + "..model..")
                 .should().dependOnClassesThat().resideInAnyPackage(
-                        raiz + ".controller..", raiz + ".service..", raiz + ".dto..",
-                        raiz + ".repository..", "org.springframework..");
+                        raiz + "..controller..", raiz + "..service..", raiz + "..dto..",
+                        raiz + "..repository..", "org.springframework..");
     }
 
     static ArchRule controllersNaoDevolvemEntidades(String raiz) {
@@ -65,7 +65,7 @@ final class RegrasDeArquitetura {
                     @Override
                     public void check(JavaMethod metodo, ConditionEvents eventos) {
                         metodo.getReturnType().getAllInvolvedRawTypes().stream()
-                                .filter(tipo -> tipo.getPackageName().startsWith(raiz + ".model") && !tipo.isEnum())
+                                .filter(tipo -> tipo.getPackageName().startsWith(raiz) && (tipo.getPackageName() + ".").contains(".model.") && !tipo.isEnum())
                                 .forEach(tipo -> eventos.add(SimpleConditionEvent.violated(
                                         metodo, metodo.getFullName() + " devolve " + tipo.getName())));
                     }

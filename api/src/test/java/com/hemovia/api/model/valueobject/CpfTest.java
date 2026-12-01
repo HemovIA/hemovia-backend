@@ -1,6 +1,8 @@
 package com.hemovia.api.model.valueobject;
 
-import com.hemovia.api.model.exception.InvalidDataException;
+
+import com.hemovia.api.compartilhado.model.valueobject.Cpf;
+import com.hemovia.api.compartilhado.model.exception.InvalidDataException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;

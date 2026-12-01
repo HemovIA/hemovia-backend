@@ -1,10 +1,10 @@
 package com.hemovia.api.service.usecase.auth;
 
 import com.hemovia.api.support.CenarioDeAutenticacao;
-import com.hemovia.api.dto.request.LoginRequest;
-import com.hemovia.api.dto.internal.SessionTokens;
-import com.hemovia.api.model.exception.InvalidCredentialsException;
-import com.hemovia.api.model.RefreshToken;
+import com.hemovia.api.identidade.dto.request.LoginRequest;
+import com.hemovia.api.identidade.dto.internal.SessionTokens;
+import com.hemovia.api.identidade.model.exception.InvalidCredentialsException;
+import com.hemovia.api.identidade.model.RefreshToken;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

@@ -1,10 +1,12 @@
 package com.hemovia.api.service.usecase.vehicle;
 
-import com.hemovia.api.dto.request.VehicleRequest;
-import com.hemovia.api.dto.response.VehicleResponse;
-import com.hemovia.api.model.entity.Vehicle;
-import com.hemovia.api.model.exception.DuplicateResourceException;
-import com.hemovia.api.repository.jpa.VehicleRepository;
+
+import com.hemovia.api.expedicao.service.usecase.ManageVehicles;
+import com.hemovia.api.expedicao.dto.request.VehicleRequest;
+import com.hemovia.api.expedicao.dto.response.VehicleResponse;
+import com.hemovia.api.expedicao.model.entity.Vehicle;
+import com.hemovia.api.compartilhado.model.exception.DuplicateResourceException;
+import com.hemovia.api.expedicao.repository.jpa.VehicleRepository;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.UUID;

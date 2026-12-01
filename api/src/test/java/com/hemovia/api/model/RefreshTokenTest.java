@@ -1,5 +1,7 @@
 package com.hemovia.api.model;
 
+
+import com.hemovia.api.identidade.model.RefreshToken;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;

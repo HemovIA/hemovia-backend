@@ -1,13 +1,13 @@
 package com.hemovia.api.controller;
 
 import com.hemovia.api.support.RouteGraphFixtures;
-import com.hemovia.api.controller.security.SessionCookies;
-import com.hemovia.api.model.User;
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.valueobject.Cpf;
-import com.hemovia.api.model.valueobject.Email;
-import com.hemovia.api.service.port.output.AccessTokenIssuer;
-import com.hemovia.api.service.port.output.ClockProvider;
+import com.hemovia.api.identidade.controller.security.SessionCookies;
+import com.hemovia.api.identidade.model.User;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.compartilhado.model.valueobject.Cpf;
+import com.hemovia.api.compartilhado.model.valueobject.Email;
+import com.hemovia.api.identidade.service.port.output.AccessTokenIssuer;
+import com.hemovia.api.compartilhado.service.port.output.ClockProvider;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;

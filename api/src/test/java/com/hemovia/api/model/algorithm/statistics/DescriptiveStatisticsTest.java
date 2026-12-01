@@ -1,5 +1,8 @@
 package com.hemovia.api.model.algorithm.statistics;
 
+
+import com.hemovia.api.estatisticas.model.algorithm.statistics.DescriptiveStatistics;
+import com.hemovia.api.estatisticas.model.algorithm.statistics.Frequency;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;

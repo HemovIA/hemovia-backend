@@ -1,6 +1,8 @@
 package com.hemovia.api.model.algorithm.compatibility;
 
-import com.hemovia.api.model.enums.BloodType;
+
+import com.hemovia.api.estoque.model.algorithm.compatibility.BloodCompatibility;
+import com.hemovia.api.compartilhado.model.enums.BloodType;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
