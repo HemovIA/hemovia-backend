@@ -1778,10 +1778,10 @@
       "codigo": "VERIFY_FALHOU",
       "feature": "observabilidade",
       "ref": "AC-123",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-11-22T17:15:53.216Z",
-      "ultimaVez": "2026-11-22T17:15:53.216Z",
-      "gitRev": "5f40672"
+      "ultimaVez": "2026-12-01T16:04:00.548Z",
+      "gitRev": "b7f4afd"
     },
     "VERIFY_OBSOLETO::formularios-assistidos::—": {
       "codigo": "VERIFY_OBSOLETO",

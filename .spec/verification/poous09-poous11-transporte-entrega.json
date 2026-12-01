@@ -1,11 +1,11 @@
 {
   "feature": "poous09-poous11-transporte-entrega",
-  "timestamp": "2026-11-27T18:15:40.193Z",
-  "gitRev": "84e5762",
+  "timestamp": "2026-12-01T15:52:58.460Z",
+  "gitRev": "b7f4afd",
   "command": "node scripts/spec-java/run-spec-tests.mjs",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 138,
+  "testsParsed": 156,
   "results": {
     "AC-057": {
       "status": "pass",

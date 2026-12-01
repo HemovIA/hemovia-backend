@@ -1,7 +1,7 @@
 {
   "feature": "melhoria-fluxo-transporte",
-  "timestamp": "2026-11-30T15:28:30.641Z",
-  "gitRev": "561f83c",
+  "timestamp": "2026-12-01T15:43:26.742Z",
+  "gitRev": "b7f4afd",
   "command": "node scripts/spec-java/run-spec-tests.mjs",
   "reporter": "tap",
   "exitCode": 0,

@@ -1,11 +1,11 @@
 {
   "feature": "revisao-projeto",
-  "timestamp": "2026-11-27T18:15:42.356Z",
-  "gitRev": "84e5762",
+  "timestamp": "2026-12-01T16:01:33.217Z",
+  "gitRev": "b7f4afd",
   "command": "node scripts/spec-java/run-spec-tests.mjs",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 138,
+  "testsParsed": 156,
   "results": {
     "AC-001": {
       "status": "pass",
