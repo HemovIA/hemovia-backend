@@ -11,6 +11,7 @@ import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 /*
 Runner do Cucumber (BDD) da Parte 3. O nome termina em Test para o Surefire e a CI executarem o cenário
 Gherkin da Parte 2 a cada push, junto com os testes unitários.
+Cenários executados (alocacao.feature): @spec:AC-163 estoque insuficiente e @spec:AC-164 reserva por FEFO.
 */
 @Suite
 @IncludeEngines("cucumber")

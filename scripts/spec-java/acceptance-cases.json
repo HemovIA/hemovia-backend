@@ -494,7 +494,7 @@
     "com.hemovia.api.architecture.ContextosTest#ac165_classesEmContextoECamada",
     "com.hemovia.api.architecture.ContextosTest#ac165_cadaContextoTemTresCamadas",
     "com.hemovia.api.architecture.ContextosTest#ac165_dominioPuro",
-    "com.hemovia.api.architecture.ArquiteturaTest#codigoNasCincoCamadas"
+    "ArquiteturaTest#codigoNasCincoCamadas"
   ],
   "AC-166": [
     "com.hemovia.api.architecture.ContextosTest#ac166_semRepositorioDeOutroContexto",
