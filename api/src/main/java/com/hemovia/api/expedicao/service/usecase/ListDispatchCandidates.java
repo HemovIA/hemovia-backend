@@ -12,8 +12,8 @@ import com.hemovia.api.estoque.model.enums.ReservationStatus;
 import com.hemovia.api.identidade.model.enums.Role;
 import com.hemovia.api.compartilhado.model.exception.InvalidDataException;
 import com.hemovia.api.compartilhado.model.exception.InvalidStateTransitionException;
-import com.hemovia.api.estoque.repository.jpa.AllocationRepository;
-import com.hemovia.api.identidade.repository.jpa.SpringDataUserRepository;
+import com.hemovia.api.estoque.model.contrato.ConsultaDeReservas;
+import com.hemovia.api.identidade.model.contrato.ConsultaDeUsuarios;
 import com.hemovia.api.compartilhado.service.port.output.CurrentUserProvider;
 import com.hemovia.api.expedicao.service.usecase.CalculateDeliveryRoute;
 import java.util.HashSet;
@@ -25,11 +25,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ListDispatchCandidates {
-    private final AllocationRepository allocations;
-    private final SpringDataUserRepository users;
+    private final ConsultaDeReservas allocations;
+    private final ConsultaDeUsuarios users;
     private final CurrentUserProvider currentUser;
 
-    public ListDispatchCandidates(AllocationRepository allocations, SpringDataUserRepository users,
+    public ListDispatchCandidates(ConsultaDeReservas allocations, ConsultaDeUsuarios users,
                                   CurrentUserProvider currentUser) {
         this.allocations = allocations;
         this.users = users;
@@ -38,14 +38,14 @@ public class ListDispatchCandidates {
 
     @Transactional(readOnly = true)
     public List<Candidate> execute() {
-        return allocations.findByBloodCenter_IdAndStatus(centerId(), AllocationStatus.ALLOCATED).stream()
+        return allocations.alocacoesDoHemocentro(centerId(), AllocationStatus.ALLOCATED).stream()
                 .filter(ListDispatchCandidates::eligible).map(ListDispatchCandidates::candidate).toList();
     }
 
     @Transactional(readOnly = true)
     public List<Driver> drivers(UUID vehicleId) {
         centerId();
-        return users.findByRoleAndVehicleIdAndActiveTrueOrderByName(Role.TRANSPORTADOR, vehicleId).stream()
+        return users.usuariosDoVeiculo(Role.TRANSPORTADOR, vehicleId).stream()
                 .map(user -> new Driver(user.getId(), user.getName())).toList();
     }
 
@@ -58,7 +58,7 @@ public class ListDispatchCandidates {
     }
 
     void validateDriver(UUID driverId, UUID vehicleId) {
-        if (users.findById(driverId).filter(UserEntity::isActive)
+        if (users.usuario(driverId).filter(UserEntity::isActive)
                 .filter(user -> user.getRole() == Role.TRANSPORTADOR && vehicleId.equals(user.getVehicleId())).isEmpty()) {
             throw new InvalidDataException("Selecione um motorista ativo vinculado ao veículo.");
         }
@@ -68,7 +68,7 @@ public class ListDispatchCandidates {
         if (new HashSet<>(ids).size() != ids.size()) {
             throw new InvalidDataException("Cada requisição deve ser selecionada uma única vez.");
         }
-        return ids.stream().map(id -> allocations.findById(id)
+        return ids.stream().map(id -> allocations.alocacao(id)
                 .filter(allocation -> centerId.equals(allocation.getBloodCenter().getId()))
                 .filter(ListDispatchCandidates::eligible)
                 .orElseThrow(() -> new InvalidStateTransitionException(

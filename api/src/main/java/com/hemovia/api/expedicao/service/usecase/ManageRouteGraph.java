@@ -13,8 +13,8 @@ import com.hemovia.api.compartilhado.model.exception.InvalidDataException;
 import com.hemovia.api.expedicao.model.exception.InvalidRouteException;
 import com.hemovia.api.compartilhado.model.exception.ResourceNotFoundException;
 import com.hemovia.api.compartilhado.model.valueobject.GeoPoint;
-import com.hemovia.api.rede.repository.jpa.BloodCenterRepository;
-import com.hemovia.api.rede.repository.jpa.HospitalRepository;
+import com.hemovia.api.rede.model.contrato.RedeDeAtendimento;
+
 import com.hemovia.api.expedicao.repository.port.RouteGraphStore;
 import com.hemovia.api.compartilhado.service.port.output.ClockProvider;
 import com.hemovia.api.expedicao.service.port.output.RoadRoutingProvider;
@@ -27,12 +27,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ManageRouteGraph {
     private final RouteGraphStore store;
-    private final BloodCenterRepository centers;
-    private final HospitalRepository hospitals;
+    private final RedeDeAtendimento centers;
+    private final RedeDeAtendimento hospitals;
     private final RoadRoutingProvider routing;
     private final ClockProvider clock;
 
-    public ManageRouteGraph(RouteGraphStore store, BloodCenterRepository centers, HospitalRepository hospitals,
+    public ManageRouteGraph(RouteGraphStore store, RedeDeAtendimento centers, RedeDeAtendimento hospitals,
                             RoadRoutingProvider routing, ClockProvider clock) {
         this.store = store;
         this.centers = centers;
@@ -54,7 +54,7 @@ public class ManageRouteGraph {
                 throw new InvalidDataException("Coordenadas não são aceitas junto a um vínculo.");
             }
             if (request.bloodCenterId() != null) {
-                var center = centers.findActiveForUse(request.bloodCenterId())
+                var center = centers.hemocentroAtivo(request.bloodCenterId())
                         .orElseThrow(() -> new ResourceNotFoundException("Hemocentro", request.bloodCenterId()));
                 if (store.findNodeForBloodCenter(request.bloodCenterId()).isPresent()) {
                     throw new DuplicateResourceException("Hemocentro já vinculado a um ponto.");
@@ -62,7 +62,7 @@ public class ManageRouteGraph {
                 latitude = center.getLatitude();
                 longitude = center.getLongitude();
             } else {
-                var hospital = hospitals.findById(request.hospitalId())
+                var hospital = hospitals.hospital(request.hospitalId())
                         .orElseThrow(() -> new ResourceNotFoundException("Hospital", request.hospitalId()));
                 if (store.findNodeForHospital(request.hospitalId()).isPresent()) {
                     throw new DuplicateResourceException("Hospital já vinculado a um ponto.");
@@ -123,7 +123,7 @@ public class ManageRouteGraph {
 
     private void requireActiveCenter(RouteNode node) {
         if (node.getBloodCenterId() != null) {
-            centers.findActiveForUse(node.getBloodCenterId())
+            centers.hemocentroAtivo(node.getBloodCenterId())
                     .orElseThrow(() -> new ResourceNotFoundException("Hemocentro", node.getBloodCenterId()));
         }
     }

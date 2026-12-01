@@ -10,8 +10,8 @@ import com.hemovia.api.requisicoes.model.entity.BloodRequest;
 import com.hemovia.api.requisicoes.dto.internal.RequestQuery;
 import com.hemovia.api.compartilhado.dto.request.QueryPage;
 import com.hemovia.api.compartilhado.model.exception.ResourceNotFoundException;
-import com.hemovia.api.estoque.repository.jpa.AllocationRepository;
-import com.hemovia.api.expedicao.repository.jpa.TransportRepository;
+import com.hemovia.api.estoque.model.contrato.ConsultaDeReservas;
+import com.hemovia.api.expedicao.model.contrato.ConsultaDeTransportes;
 import com.hemovia.api.requisicoes.repository.port.BloodRequestQueryStore;
 import com.hemovia.api.compartilhado.service.port.output.CurrentUserProvider;
 import org.springframework.stereotype.Service;
@@ -22,10 +22,10 @@ import java.util.UUID;
 @Service
 public class QueryBloodRequests {
     private final BloodRequestQueryStore store;
-    private final AllocationRepository allocations;
-    private final TransportRepository transports;
+    private final ConsultaDeReservas allocations;
+    private final ConsultaDeTransportes transports;
     private final CurrentUserProvider currentUser;
-    public QueryBloodRequests(BloodRequestQueryStore store, AllocationRepository allocations, TransportRepository transports, CurrentUserProvider currentUser) {
+    public QueryBloodRequests(BloodRequestQueryStore store, ConsultaDeReservas allocations, ConsultaDeTransportes transports, CurrentUserProvider currentUser) {
         this.store = store; this.allocations = allocations; this.transports = transports; this.currentUser = currentUser;
     }
     @Transactional(readOnly = true)
@@ -37,10 +37,10 @@ public class QueryBloodRequests {
     public BloodRequestDetailsResponse detail(UUID id) {
         var found = store.find(new RequestQuery(id, null, null, null, null, null, null), currentUser.current(), 0, 1);
         var request = found.getContent().stream().findFirst().orElseThrow(() -> new ResourceNotFoundException("Requisição", id));
-        var details = allocations.findByRequestId(id).stream().map(a -> new BloodRequestDetailsResponse.AllocationDetails(
+        var details = allocations.alocacoesDaRequisicao(id).stream().map(a -> new BloodRequestDetailsResponse.AllocationDetails(
                 a.getId(), a.getBloodCenter().getId(), a.getStatus(), a.getCreatedAt(), a.getUpdatedAt(),
                 a.getItems().stream().map(i -> new BloodRequestDetailsResponse.BagDetails(i.getBloodBag().getId(), i.getStatus())).toList(),
-                route(a.getRoute()), transports.findByAllocationId(a.getId()).map(Transport::getId).orElse(null))).toList();
+                route(a.getRoute()), transports.transporteDaAlocacao(a.getId()).map(Transport::getId).orElse(null))).toList();
         return new BloodRequestDetailsResponse(summary(request), details);
     }
     public static BloodRequestSummaryResponse summary(BloodRequest r) {

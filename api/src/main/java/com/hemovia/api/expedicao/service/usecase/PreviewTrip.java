@@ -9,7 +9,7 @@ import com.hemovia.api.compartilhado.model.exception.InvalidDataException;
 import com.hemovia.api.expedicao.model.exception.InvalidRouteException;
 import com.hemovia.api.compartilhado.model.exception.ResourceNotFoundException;
 import com.hemovia.api.compartilhado.model.valueobject.GeoPoint;
-import com.hemovia.api.rede.repository.jpa.BloodCenterRepository;
+import com.hemovia.api.rede.model.contrato.RedeDeAtendimento;
 import com.hemovia.api.expedicao.repository.jpa.VehicleRepository;
 import com.hemovia.api.compartilhado.service.port.output.ClockProvider;
 import com.hemovia.api.expedicao.service.port.output.RoadRoutingProvider;
@@ -29,13 +29,13 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class PreviewTrip {
     private final ListDispatchCandidates candidates;
-    private final BloodCenterRepository centers;
+    private final RedeDeAtendimento centers;
     private final VehicleRepository vehicles;
     private final RoadRoutingProvider roads;
     private final ClockProvider clock;
     private final int maxStops;
 
-    public PreviewTrip(ListDispatchCandidates candidates, BloodCenterRepository centers, VehicleRepository vehicles,
+    public PreviewTrip(ListDispatchCandidates candidates, RedeDeAtendimento centers, VehicleRepository vehicles,
                        RoadRoutingProvider roads, ClockProvider clock,
                        @Value("${hemovia.routing.trip-max-stops:8}") int maxStops) {
         this.candidates = candidates;
@@ -55,7 +55,7 @@ public class PreviewTrip {
         if (Duration.between(clock.now(), input.departure()).abs().compareTo(Duration.ofDays(7)) > 0) {
             throw new InvalidDataException("Informe uma saída dentro dos próximos sete dias.");
         }
-        var center = centers.findByIdAndDeletedAtIsNull(centerId)
+        var center = centers.hemocentroNaoExcluido(centerId)
                 .orElseThrow(() -> new ResourceNotFoundException("Hemocentro", centerId));
         var origin = CalculateDeliveryRoute.location(center.getLatitude(), center.getLongitude(), "hemocentro " + center.getName());
         var vehicle = vehicles.findById(input.vehicleId())

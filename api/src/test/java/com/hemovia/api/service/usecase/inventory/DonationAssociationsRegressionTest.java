@@ -1,12 +1,12 @@
 package com.hemovia.api.service.usecase.inventory;
 
 
-import com.hemovia.api.doacao.repository.jpa.PersonRepository;
+import com.hemovia.api.doacao.model.contrato.CadastroDePessoas;
 import com.hemovia.api.estoque.repository.jpa.BloodBagRepository;
 import com.hemovia.api.estoque.repository.jpa.DonationRepository;
 import com.hemovia.api.estoque.service.usecase.InventoryLinks;
 import com.hemovia.api.estoque.service.usecase.ManageDonations;
-import com.hemovia.api.rede.repository.jpa.BloodCenterRepository;
+import com.hemovia.api.rede.model.contrato.RedeDeAtendimento;
 import com.hemovia.api.estoque.model.entity.BloodBag;
 import com.hemovia.api.rede.model.entity.BloodCenter;
 import com.hemovia.api.estoque.model.entity.Donation;
@@ -64,7 +64,7 @@ class DonationAssociationsRegressionTest {
         DonationRepository donations = mock(DonationRepository.class);
         BloodBagRepository bags = mock(BloodBagRepository.class);
         var service = new ManageDonations(donations, bags,
-                new InventoryLinks(mock(PersonRepository.class), mock(BloodCenterRepository.class)));
+                new InventoryLinks(mock(CadastroDePessoas.class), mock(RedeDeAtendimento.class)));
         BloodBag bag = new BloodBag(); bag.setId(UUID.randomUUID());
         Donation original = new Donation(); original.addBloodBag(bag);
         when(bags.findById(bag.getId())).thenReturn(Optional.of(bag));

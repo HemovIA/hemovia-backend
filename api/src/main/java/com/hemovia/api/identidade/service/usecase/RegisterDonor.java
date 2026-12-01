@@ -9,7 +9,7 @@ import com.hemovia.api.compartilhado.model.exception.InvalidDataException;
 import com.hemovia.api.compartilhado.model.valueobject.Cpf;
 import com.hemovia.api.compartilhado.model.valueobject.Email;
 import com.hemovia.api.identidade.repository.adapter.DonorRegistrationStore;
-import com.hemovia.api.doacao.repository.jpa.PersonRepository;
+import com.hemovia.api.doacao.model.contrato.CadastroDePessoas;
 import com.hemovia.api.identidade.repository.port.UserRepository;
 import com.hemovia.api.compartilhado.service.port.output.ClockProvider;
 import com.hemovia.api.identidade.service.port.output.PasswordHasher;
@@ -37,12 +37,12 @@ public class RegisterDonor {
 
     private final DonorRegistrationStore registrations;
     private final UserRepository users;
-    private final PersonRepository people;
+    private final CadastroDePessoas people;
     private final PasswordHasher hasher;
     private final RegistrationEmailSender mail;
     private final ClockProvider clock;
 
-    public RegisterDonor(DonorRegistrationStore registrations, UserRepository users, PersonRepository people,
+    public RegisterDonor(DonorRegistrationStore registrations, UserRepository users, CadastroDePessoas people,
                          PasswordHasher hasher, RegistrationEmailSender mail, ClockProvider clock) {
         this.registrations = registrations;
         this.users = users;
@@ -79,7 +79,7 @@ public class RegisterDonor {
         Email verifiedEmail = registrations.lockValidEmail(hash, clock.now()).map(Email::new)
                 .orElseThrow(() -> new InvalidDataException("Link inválido, expirado ou já utilizado. Solicite um novo link."));
         registrations.consume(hash);
-        UUID donorId = people.findByCpf(cpf.digits()).map(person -> matchingDonor(person, verifiedEmail)).orElse(null);
+        UUID donorId = people.pessoaPorCpf(cpf.digits()).map(person -> matchingDonor(person, verifiedEmail)).orElse(null);
         User account = User.create(request.name(), verifiedEmail, cpf, null, hasher.hash(request.password()),
                 Role.DOADOR, donorId);
         if (!registrations.insertDonor(account)) {

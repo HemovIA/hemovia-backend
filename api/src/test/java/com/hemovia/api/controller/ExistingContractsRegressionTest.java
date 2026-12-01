@@ -20,8 +20,8 @@ import com.hemovia.api.estoque.service.usecase.ManageDonations;
 import com.hemovia.api.estoque.service.usecase.ManageBloodBags;
 import com.hemovia.api.estoque.repository.jpa.BloodBagRepository;
 import com.hemovia.api.estoque.repository.jpa.DonationRepository;
-import com.hemovia.api.rede.repository.jpa.BloodCenterRepository;
-import com.hemovia.api.doacao.repository.jpa.PersonRepository;
+import com.hemovia.api.rede.model.contrato.RedeDeAtendimento;
+import com.hemovia.api.doacao.model.contrato.CadastroDePessoas;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -43,8 +43,8 @@ import org.springframework.http.MediaType;
 class ExistingContractsRegressionTest {
     private final BloodBagRepository bags = mock(BloodBagRepository.class);
     private final DonationRepository donations = mock(DonationRepository.class);
-    private final PersonRepository people = mock(PersonRepository.class);
-    private final InventoryLinks links = new InventoryLinks(people, mock(BloodCenterRepository.class));
+    private final CadastroDePessoas people = mock(CadastroDePessoas.class);
+    private final InventoryLinks links = new InventoryLinks(people, mock(RedeDeAtendimento.class));
 
     private BloodBagRequest legacyRequest(UUID donorId) throws Exception {
         return legacyRequest(donorId, LocalDate.now(ZoneOffset.UTC));
@@ -58,7 +58,7 @@ class ExistingContractsRegressionTest {
     }
 
     private void donorLookup(Person donor) {
-        when(people.findById(donor.getId())).thenReturn(Optional.of(donor));
+        when(people.pessoa(donor.getId())).thenReturn(Optional.of(donor));
     }
 
     @Test @DisplayName("@spec:AC-015 endpoint hospitalar preserva criação e rejeição de entrada inválida")

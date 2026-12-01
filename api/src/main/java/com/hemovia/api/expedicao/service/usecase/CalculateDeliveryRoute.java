@@ -7,8 +7,8 @@ import com.hemovia.api.compartilhado.model.enums.BloodComponent;
 import com.hemovia.api.expedicao.model.exception.InvalidRouteException;
 import com.hemovia.api.compartilhado.model.exception.ResourceNotFoundException;
 import com.hemovia.api.compartilhado.model.valueobject.GeoPoint;
-import com.hemovia.api.rede.repository.jpa.BloodCenterRepository;
-import com.hemovia.api.rede.repository.jpa.HospitalRepository;
+import com.hemovia.api.rede.model.contrato.RedeDeAtendimento;
+
 import com.hemovia.api.expedicao.repository.port.RouteGraphStore;
 import com.hemovia.api.expedicao.service.config.RoutingProperties;
 import com.hemovia.api.compartilhado.service.port.output.ClockProvider;
@@ -23,12 +23,12 @@ public class CalculateDeliveryRoute {
     private final RouteGraphStore graph;
     private final ClockProvider clock;
     private final RoutingProperties properties;
-    private final BloodCenterRepository centers;
-    private final HospitalRepository hospitals;
+    private final RedeDeAtendimento centers;
+    private final RedeDeAtendimento hospitals;
     private final RoadRoutingProvider roads;
 
     public CalculateDeliveryRoute(RouteGraphStore graph, ClockProvider clock, RoutingProperties properties,
-                                  BloodCenterRepository centers, HospitalRepository hospitals, RoadRoutingProvider roads) {
+                                  RedeDeAtendimento centers, RedeDeAtendimento hospitals, RoadRoutingProvider roads) {
         this.graph = graph;
         this.clock = clock;
         this.properties = properties;
@@ -38,9 +38,9 @@ public class CalculateDeliveryRoute {
     }
 
     public Dijkstra.Path execute(UUID centerId, UUID hospitalId, BloodComponent component, Instant deadline) {
-        var center = centers.findActiveForUse(centerId)
+        var center = centers.hemocentroAtivo(centerId)
                 .orElseThrow(() -> new ResourceNotFoundException("Hemocentro", centerId));
-        var hospital = hospitals.findById(hospitalId)
+        var hospital = hospitals.hospital(hospitalId)
                 .orElseThrow(() -> new ResourceNotFoundException("Hospital", hospitalId));
         var from = location(center.getLatitude(), center.getLongitude(), "hemocentro " + center.getName());
         var to = location(hospital.getLatitude(), hospital.getLongitude(), "hospital " + hospital.getName());

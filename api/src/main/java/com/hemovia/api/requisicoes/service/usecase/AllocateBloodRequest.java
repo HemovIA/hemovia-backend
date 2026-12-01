@@ -1,43 +1,47 @@
 package com.hemovia.api.requisicoes.service.usecase;
 
-import com.hemovia.api.requisicoes.dto.response.AllocationResponse;
+import com.hemovia.api.compartilhado.model.enums.BloodComponent;
+import com.hemovia.api.compartilhado.model.exception.InvalidDataException;
+import com.hemovia.api.compartilhado.model.exception.InvalidStateTransitionException;
+import com.hemovia.api.compartilhado.model.exception.ResourceNotFoundException;
+import com.hemovia.api.compartilhado.service.port.output.CurrentUserProvider;
+import com.hemovia.api.estoque.model.contrato.PedidoDeReserva;
+import com.hemovia.api.estoque.model.contrato.ReservaDeBolsas;
 import com.hemovia.api.expedicao.dto.response.RouteResponse;
 import com.hemovia.api.expedicao.service.usecase.CalculateDeliveryRoute;
 import com.hemovia.api.expedicao.service.usecase.PreviewDeliveryRoute;
-import com.hemovia.api.compartilhado.service.port.output.ClockProvider;
-import com.hemovia.api.compartilhado.service.port.output.CurrentUserProvider;
-import com.hemovia.api.estoque.repository.port.RequestAllocationStore;
-import com.hemovia.api.estoque.model.algorithm.compatibility.BloodCompatibility;
-import com.hemovia.api.estoque.model.algorithm.priority.FefoQueue;
-import com.hemovia.api.estoque.model.exception.InsufficientInventoryException;
-import com.hemovia.api.compartilhado.model.exception.InvalidDataException;
-import com.hemovia.api.compartilhado.model.exception.InvalidStateTransitionException;
-import com.hemovia.api.requisicoes.model.exception.RequestAlreadyProcessedException;
-import com.hemovia.api.compartilhado.model.exception.ResourceNotFoundException;
-import com.hemovia.api.estoque.model.entity.BloodBag;
-import com.hemovia.api.compartilhado.model.enums.BloodComponent;
+import com.hemovia.api.expedicao.service.usecase.RegisterAllocationRoute;
+import com.hemovia.api.requisicoes.dto.response.AllocationResponse;
+import com.hemovia.api.requisicoes.model.contrato.ConsultaDeRequisicoes;
 import com.hemovia.api.requisicoes.model.enums.RequestStatus;
-import com.hemovia.api.compartilhado.model.enums.RhFactor;
+import com.hemovia.api.requisicoes.model.exception.RequestAlreadyProcessedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.ZoneOffset;
-import java.util.ArrayList;
 import java.util.UUID;
 
+/*
+Alocar uma requisição (POOUS06). Requisições governa o estado do pedido e pede a reserva ao Estoque pelo
+contrato ReservaDeBolsas; quem escolhe as bolsas é o agregado Alocacao. O estado ALLOCATED chega pelo
+evento ReservaConfirmada, e a Expedição calcula e registra a rota, tudo na mesma transação.
+*/
 @Service
 public class AllocateBloodRequest {
-    private final RequestAllocationStore store;
+    private final ConsultaDeRequisicoes requests;
+    private final ReservaDeBolsas reservaDeBolsas;
     private final CurrentUserProvider currentUser;
-    private final ClockProvider clock;
     private final CalculateDeliveryRoute calculateRoute;
+    private final RegisterAllocationRoute registerRoute;
 
-    public AllocateBloodRequest(RequestAllocationStore store, CurrentUserProvider currentUser, ClockProvider clock, CalculateDeliveryRoute calculateRoute) {
-        this.store = store;
+    public AllocateBloodRequest(ConsultaDeRequisicoes requests, ReservaDeBolsas reservaDeBolsas,
+                                CurrentUserProvider currentUser, CalculateDeliveryRoute calculateRoute,
+                                RegisterAllocationRoute registerRoute) {
+        this.requests = requests;
+        this.reservaDeBolsas = reservaDeBolsas;
         this.currentUser = currentUser;
-        this.clock = clock;
         this.calculateRoute = calculateRoute;
+        this.registerRoute = registerRoute;
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -46,7 +50,7 @@ public class AllocateBloodRequest {
         if (!user.worksAtBloodCenter(user.bloodCenterId())) {
             throw new InvalidDataException("É necessário um vínculo com um hemocentro para alocar a requisição.");
         }
-        var request = store.lockRequest(requestId).orElseThrow(() -> new ResourceNotFoundException("Requisição", requestId));
+        var request = requests.bloquearRequisicao(requestId).orElseThrow(() -> new ResourceNotFoundException("Requisição", requestId));
         if (request.getStatus() != RequestStatus.PENDING) {
             throw new RequestAlreadyProcessedException();
         }
@@ -54,29 +58,14 @@ public class AllocateBloodRequest {
             throw new InvalidStateTransitionException("Somente requisições de hemácias podem ser alocadas.");
         }
 
-        var today = clock.now().atZone(ZoneOffset.UTC).toLocalDate();
-        boolean recipientRhPositive = request.getRhFactor() == RhFactor.POSITIVE;
-        var compatible = store.lockEligibleBags(user.bloodCenterId(), request.getComponent(), today).stream()
-                .filter(bag -> BloodCompatibility.canTransfuse(bag.getBloodTypeEnum(),
-                        bag.getRhFactor() == RhFactor.POSITIVE, request.getBloodType(), recipientRhPositive))
-                .toList();
-        var queue = FefoQueue.prepare(compatible, today);
-        int quantity = request.getQuantity();
-        if (queue.size() < quantity) {
-            throw new InsufficientInventoryException();
-        }
-
-        var selected = new ArrayList<BloodBag>(quantity);
-        for (int i = 0; i < quantity; i++) {
-            selected.add(queue.remove());
-        }
-        var allocation = store.reserve(request, user.bloodCenterId(), selected);
+        var reserva = reservaDeBolsas.reservar(new PedidoDeReserva(requestId, user.bloodCenterId(),
+                request.getComponent(), request.getBloodType(), request.getRhFactor(), request.getQuantity()));
         var path = calculateRoute.execute(user.bloodCenterId(), request.getHospital().getId(),
                 request.getComponent(), request.getDeliveryDeadline());
-        var route = store.saveRoute(allocation, path);
+        var route = registerRoute.execute(reserva.alocacaoId(), path);
         var routeResponse = new RouteResponse(route.getId(), path.nodeIds(), path.distanceKm(),
                 path.durationSeconds(), PreviewDeliveryRoute.geometry(path));
-        return new AllocationResponse(allocation.getId(), requestId, request.getStatus(),
-                selected.stream().map(BloodBag::getId).toList(), routeResponse);
+        return new AllocationResponse(reserva.alocacaoId(), requestId, request.getStatus(),
+                reserva.bolsasReservadas(), routeResponse);
     }
 }

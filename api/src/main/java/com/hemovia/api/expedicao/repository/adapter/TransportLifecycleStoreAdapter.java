@@ -7,11 +7,11 @@ import com.hemovia.api.requisicoes.model.entity.BloodRequest;
 import com.hemovia.api.expedicao.model.entity.Transport;
 import com.hemovia.api.expedicao.model.entity.Vehicle;
 import com.hemovia.api.expedicao.model.enums.TransportStatus;
-import com.hemovia.api.estoque.repository.jpa.AllocationItemRepository;
-import com.hemovia.api.estoque.repository.jpa.AllocationRepository;
-import com.hemovia.api.estoque.repository.jpa.BloodBagRepository;
-import com.hemovia.api.rede.repository.jpa.BloodCenterRepository;
-import com.hemovia.api.requisicoes.repository.jpa.BloodRequestRepository;
+
+import com.hemovia.api.estoque.model.contrato.ConsultaDeReservas;
+
+import com.hemovia.api.rede.model.contrato.RedeDeAtendimento;
+import com.hemovia.api.requisicoes.model.contrato.ConsultaDeRequisicoes;
 import com.hemovia.api.expedicao.repository.jpa.TransportRepository;
 import com.hemovia.api.expedicao.repository.jpa.VehicleRepository;
 import com.hemovia.api.expedicao.repository.port.TransportLifecycleStore;
@@ -22,17 +22,17 @@ import java.util.UUID;
 
 @Repository
 public class TransportLifecycleStoreAdapter implements TransportLifecycleStore {
-    private final AllocationRepository allocations;
-    private final AllocationItemRepository items;
-    private final BloodBagRepository bags;
-    private final BloodCenterRepository centers;
-    private final BloodRequestRepository requests;
+    private final ConsultaDeReservas allocations;
+    private final ConsultaDeReservas items;
+    private final ConsultaDeReservas bags;
+    private final RedeDeAtendimento centers;
+    private final ConsultaDeRequisicoes requests;
     private final TransportRepository transports;
     private final VehicleRepository vehicles;
     private final TripStore trips;
 
-    public TransportLifecycleStoreAdapter(AllocationRepository allocations, AllocationItemRepository items,
-            BloodBagRepository bags, BloodCenterRepository centers, BloodRequestRepository requests,
+    public TransportLifecycleStoreAdapter(ConsultaDeReservas allocations, ConsultaDeReservas items,
+            ConsultaDeReservas bags, RedeDeAtendimento centers, ConsultaDeRequisicoes requests,
             TransportRepository transports, VehicleRepository vehicles, TripStore trips) {
         this.allocations = allocations;
         this.items = items;
@@ -46,7 +46,7 @@ public class TransportLifecycleStoreAdapter implements TransportLifecycleStore {
 
     @Override
     public Optional<UUID> allocationRequestId(UUID id) {
-        return allocations.findRequestId(id);
+        return allocations.requisicaoDaAlocacao(id);
     }
 
     @Override
@@ -56,12 +56,12 @@ public class TransportLifecycleStoreAdapter implements TransportLifecycleStore {
 
     @Override
     public Optional<BloodRequest> lockRequest(UUID id) {
-        return requests.lockById(id);
+        return requests.bloquearRequisicao(id);
     }
 
     @Override
     public Optional<Allocation> allocation(UUID id) {
-        return allocations.findById(id);
+        return allocations.alocacao(id);
     }
 
     @Override
@@ -71,7 +71,7 @@ public class TransportLifecycleStoreAdapter implements TransportLifecycleStore {
 
     @Override
     public boolean lockActiveCenter(UUID id) {
-        return centers.findActiveForUse(id).isPresent();
+        return centers.hemocentroAtivo(id).isPresent();
     }
 
     @Override
@@ -81,22 +81,22 @@ public class TransportLifecycleStoreAdapter implements TransportLifecycleStore {
 
     @Override
     public List<BloodBag> lockBags(List<UUID> ids) {
-        return ids.isEmpty() ? List.of() : bags.lockByIds(ids);
+        return ids.isEmpty() ? List.of() : bags.bloquearBolsas(ids);
     }
 
     @Override
     public List<Allocation> allocations(UUID requestId) {
-        return allocations.findByRequestId(requestId);
+        return allocations.alocacoesDaRequisicao(requestId);
     }
 
     @Override
     public List<AllocationItem> items(UUID requestId) {
-        return items.findByRequestId(requestId);
+        return items.itensDeReservaDaRequisicao(requestId);
     }
 
     @Override
     public boolean otherReservations(List<UUID> ids, UUID requestId) {
-        return !ids.isEmpty() && items.countOtherActiveReservations(ids, requestId) > 0;
+        return !ids.isEmpty() && items.outrasReservasAtivas(ids, requestId) > 0;
     }
 
     @Override

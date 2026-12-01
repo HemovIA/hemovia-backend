@@ -1,9 +1,9 @@
 package com.hemovia.api.identidade.repository.adapter;
 
 import com.hemovia.api.identidade.repository.port.LinkedResourceChecker;
-import com.hemovia.api.rede.repository.jpa.BloodCenterRepository;
-import com.hemovia.api.rede.repository.jpa.HospitalRepository;
-import com.hemovia.api.expedicao.repository.jpa.VehicleRepository;
+import com.hemovia.api.rede.model.contrato.RedeDeAtendimento;
+
+import com.hemovia.api.expedicao.model.contrato.ConsultaDeTransportes;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,12 +15,12 @@ Confere nos repositórios existentes se o hospital, hemocentro ou veículo do v�
 @Component
 public class LinkedResourceCheckerAdapter implements LinkedResourceChecker {
 
-    private final HospitalRepository hospitals;
-    private final BloodCenterRepository bloodCenters;
-    private final VehicleRepository vehicles;
+    private final RedeDeAtendimento hospitals;
+    private final RedeDeAtendimento bloodCenters;
+    private final ConsultaDeTransportes vehicles;
 
-    public LinkedResourceCheckerAdapter(HospitalRepository hospitals, BloodCenterRepository bloodCenters,
-                                        VehicleRepository vehicles) {
+    public LinkedResourceCheckerAdapter(RedeDeAtendimento hospitals, RedeDeAtendimento bloodCenters,
+                                        ConsultaDeTransportes vehicles) {
         this.hospitals = hospitals;
         this.bloodCenters = bloodCenters;
         this.vehicles = vehicles;
@@ -28,17 +28,17 @@ public class LinkedResourceCheckerAdapter implements LinkedResourceChecker {
 
     @Override
     public boolean hospitalExists(UUID id) {
-        return hospitals.existsById(id);
+        return hospitals.hospitalExiste(id);
     }
 
     @Override
     @Transactional
     public boolean bloodCenterExists(UUID id) {
-        return bloodCenters.findActiveForUse(id).isPresent();
+        return bloodCenters.hemocentroAtivo(id).isPresent();
     }
 
     @Override
     public boolean vehicleExists(UUID id) {
-        return vehicles.existsById(id);
+        return vehicles.veiculoExiste(id);
     }
 }
