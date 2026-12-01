@@ -40,3 +40,7 @@ target/
 
 # Local Files
 guia-desenvolvimento
+
+# Skills de agentes de IA (cada pessoa instala a sua; veja o README)
+.claude/
+.agents/

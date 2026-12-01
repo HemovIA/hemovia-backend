@@ -1,13 +1,13 @@
 package com.hemovia.api.controller;
 
-import com.hemovia.api.controller.security.SessionCookies;
-import com.hemovia.api.model.User;
-import com.hemovia.api.model.entity.Hospital;
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.valueobject.Cpf;
-import com.hemovia.api.model.valueobject.Email;
-import com.hemovia.api.repository.jpa.HospitalRepository;
-import com.hemovia.api.service.port.output.AccessTokenIssuer;
+import com.hemovia.api.identidade.controller.security.SessionCookies;
+import com.hemovia.api.identidade.model.User;
+import com.hemovia.api.rede.model.entity.Hospital;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.compartilhado.model.valueobject.Cpf;
+import com.hemovia.api.compartilhado.model.valueobject.Email;
+import com.hemovia.api.rede.repository.jpa.HospitalRepository;
+import com.hemovia.api.identidade.service.port.output.AccessTokenIssuer;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,7 +73,7 @@ class OperationalQueriesContractTest {
         return new Cookie(SessionCookies.ACCESS, issuer.issue(user).value());
     }
     @org.springframework.test.context.bean.override.mockito.MockitoBean
-    com.hemovia.api.service.port.output.RoadRoutingProvider routing;
+    com.hemovia.api.expedicao.service.port.output.RoadRoutingProvider routing;
 
     @Test @DisplayName("@spec:AC-087 as seis consultas exigem sessão")
     void exigeSessao() throws Exception {

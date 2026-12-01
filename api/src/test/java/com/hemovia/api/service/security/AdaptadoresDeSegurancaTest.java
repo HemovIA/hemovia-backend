@@ -1,9 +1,13 @@
 package com.hemovia.api.service.security;
 
-import com.hemovia.api.controller.security.SecurityContextCurrentUserProvider;
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.exception.InvalidCredentialsException;
-import com.hemovia.api.model.AuthenticatedUser;
+
+import com.hemovia.api.identidade.service.security.BCryptPasswordHasher;
+import com.hemovia.api.identidade.service.security.SecureRandomOpaqueTokenGenerator;
+import com.hemovia.api.identidade.service.security.Sha256TokenHasher;
+import com.hemovia.api.identidade.controller.security.SecurityContextCurrentUserProvider;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.identidade.model.exception.InvalidCredentialsException;
+import com.hemovia.api.identidade.model.AuthenticatedUser;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

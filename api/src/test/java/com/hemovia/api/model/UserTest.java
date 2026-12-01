@@ -1,9 +1,11 @@
 package com.hemovia.api.model;
 
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.exception.InvalidDataException;
-import com.hemovia.api.model.valueobject.Cpf;
-import com.hemovia.api.model.valueobject.Email;
+
+import com.hemovia.api.identidade.model.User;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.compartilhado.model.exception.InvalidDataException;
+import com.hemovia.api.compartilhado.model.valueobject.Cpf;
+import com.hemovia.api.compartilhado.model.valueobject.Email;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;

@@ -1,6 +1,6 @@
 package com.hemovia.api.repository.adapter;
 
-import com.hemovia.api.repository.port.LinkedResourceChecker;
+import com.hemovia.api.identidade.repository.port.LinkedResourceChecker;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -17,10 +17,66 @@ Projeto Integrador desenvolvido na **CESAR School**, curso de Análise e Desenvo
 
 ## Sumário
 
+- [Arquitetura](#arquitetura) e [Uso de IA](#uso-de-ia)
 - [Início rápido](#início-rápido)
 - [Entregas](#entregas)
 - [Documentação técnica](#documentação-técnica)
 - [Equipe](#equipe)
+
+## Arquitetura
+
+A API é um **monólito modular** (ADR 0001 da Parte 2) organizado por **bounded context**. Cada contexto é um pacote `com.hemovia.api.<contexto>` com as três camadas dentro dele. O planejamento completo, o mapa de contextos, o glossário e os ADRs estão em [docs/arquitetura/](docs/arquitetura/README.md).
+
+| Contexto | Responsabilidade | Exemplos |
+|---|---|---|
+| `estoque` | Bolsas, entrada por doação, validade, reserva e **alocação** | `BloodBagController`, `ConfirmarReservaDeBolsas`, agregado `Alocacao` |
+| `requisicoes` | Pedido do hospital e o estado dele até a entrega ou o cancelamento | `BloodRequestController`, `AllocateBloodRequest`, `ReservaConfirmadaListener` |
+| `expedicao` | Malha viária, rota, carga, transporte, viagem e veículo | `RouteController`, `CalculateDeliveryRoute`, `StartTransport` |
+| `identidade` | Sessão, credenciais, usuários, papéis e vínculo | `AuthController`, `Login`, `SecurityConfig` |
+| `rede` | Hemocentros e hospitais da rede (contexto extra) | `HospitalController`, `ManageBloodCenters` |
+| `doacao` | Doadores e chat de doação (contexto extra) | `DonorController`, `AnswerDonationQuestion` |
+| `estatisticas` | Indicadores de estoque e demanda (contexto extra) | `StatisticsController`, `CalculateDemandStatistics` |
+| `compartilhado` | Núcleo compartilhado: erros HTTP, configuração web, tipos sanguíneos, relógio, paginação | `GlobalExceptionHandler`, `BloodType`, `ClockProvider` |
+
+**Camadas dentro de cada contexto**
+
+| Camada | Pacote | O que fica ali |
+|---|---|---|
+| Apresentação | `<contexto>.controller` e `<contexto>.dto` | Rotas HTTP e os records de entrada e saída |
+| Negócio | `<contexto>.service` e `<contexto>.model` | Casos de uso (`service.usecase`), o domínio puro (`model.domain`) e os contratos publicados (`model.contrato`) |
+| Dados | `<contexto>.repository` e `<contexto>.model.entity` | Portas, adaptadores, Spring Data JPA e entidades JPA |
+
+**Onde está o agregado.** O agregado **Alocação** fica em [`api/src/main/java/com/hemovia/api/estoque/model/domain`](api/src/main/java/com/hemovia/api/estoque/model/domain/Alocacao.java), em Java puro, sem Spring nem JPA. A raiz `Alocacao` é o único ponto de alteração: `confirmar(...)` escolhe exatamente a **Quantidade Solicitada** de bolsas elegíveis por FEFO, ou rejeita a operação inteira. As bolsas rejeitadas são as vencidas, as incompatíveis, as indisponíveis, as de outro hemocentro e as repetidas. Os objetos de valor `QuantidadeSolicitada`, `TipoSanguineo`, `Validade` e `CriteriosDeSelecao` são `record` imutáveis que validam no construtor. `ItemDeReserva` é a entidade interna.
+
+**Comunicação entre contextos.** Nenhum contexto usa o repositório de outro. Cada contexto publica contratos em `<contexto>.model.contrato`, implementados por ele mesmo. Requisições pede a reserva ao Estoque por `ReservaDeBolsas`. O Estoque publica o evento de domínio `ReservaConfirmada` (`ApplicationEventPublisher`), e Requisições o consome com `@EventListener` para marcar o pedido como `ALLOCATED`. O fluxo de ponta a ponta é `POST /api/v1/requests/{id}/allocate` → `AllocateBloodRequest` → `ReservaDeBolsas` → `Alocacao.confirmar` → `ReservaConfirmada` → `ReservaConfirmadaListener`. Depois, a Expedição calcula e registra a rota, tudo na mesma transação (ADR 0002).
+
+**Diferença em relação à árvore da Parte 2.** A Parte 2 propunha "camada primeiro" (`controller/{inventory,...}`). Adotamos "contexto primeiro" (`estoque/controller`, ...) para cada contexto conter as próprias camadas, como pede a rubrica, e para preparar a extração de um serviço por contexto. Também criamos os contextos extras `rede`, `doacao` e `estatisticas` e o núcleo `compartilhado`, para o que não cabia nos quatro contextos planejados. A decisão está no [ADR da feature](.spec/features/ddd-parte3/adr.md). Dívidas conhecidas: as entidades JPA ainda têm associações entre contextos (por exemplo, `Allocation` → `BloodRequest`), e as classes anteriores à Parte 3 continuam com nomes em inglês. O código novo do domínio usa os termos do glossário.
+
+**Regras verificadas pelo ArchUnit** ([ContextosTest](api/src/test/java/com/hemovia/api/architecture/ContextosTest.java) e [ArquiteturaTest](api/src/test/java/com/hemovia/api/architecture/ArquiteturaTest.java)): toda classe fica em contexto e camada; cada contexto tem apresentação, negócio e dados; `model.domain` não importa controller, repositório, JPA nem Spring; nenhum contexto usa o repositório de outro; e as regras de camada da Parte 1 continuam valendo.
+
+**Como rodar os testes**
+
+| O quê | Comando, no diretório `api` |
+|---|---|
+| Testes unitários do domínio (sem banco nem Spring) | `./mvnw test -Dtest="AlocacaoTest,ObjetosDeValorTest"` |
+| Cenário BDD (Cucumber, [alocacao.feature](api/src/test/resources/features/alocacao.feature)) | `./mvnw test -Dtest=AlocacaoCucumberTest` (exige PostgreSQL, como os testes de aceite) |
+| Regras de arquitetura | `./mvnw test -Dtest="ContextosTest,ArquiteturaTest"` |
+| Suíte completa, como na CI | `./mvnw -B -Pbase-entities-acceptance verify` |
+
+**Esteira.** A cada push, a [CI/CD](.github/workflows/ci-cd.yml) roda os testes unitários, os de integração e o cenário Cucumber; um teste vermelho barra o job. Na `main`, depois dos testes verdes, a esteira publica a imagem, chama o [deploy na AWS](.github/workflows/deploy-aws-demo.yml) (commit → produção) e roda o **teste de fumaça**: a API sem sessão responde 401 em JSON e a SPA responde 200. Demo: [https://18.216.26.95/](https://18.216.26.95/).
+
+O ciclo TDD aparece no histórico da branch `feat/ddd-parte3`: `test(estoque): ... (vermelho)` → `feat(estoque): ... (verde)` → `refactor(...)`. A especificação ([.spec/features/ddd-parte3](.spec/features/ddd-parte3/spec.md)) entrou no repositório antes do código.
+
+## Uso de IA
+
+Declaração conforme o PO-CESAR-021 (categoria **Condicionado**).
+
+| Ferramenta | Finalidade | Como foi validado |
+|---|---|---|
+| OpenAI Codex (ChatGPT) | Parte 2: comparar o enunciado com o código, redigir a proposta, os ADRs, os diagramas e a planilha | Cruzamento com os fluxos e os testes existentes, e revisão do squad (detalhes em [docs/arquitetura](docs/arquitetura/README.md#uso-de-ia)) |
+| Claude Code (Anthropic) com a skill onp-spec-driven | Parte 3: revisar a entrega contra a rubrica, especificar a feature `ddd-parte3`, escrever os testes antes do código, implementar o agregado, mover os pacotes por contexto, configurar o Cucumber e a esteira | Ciclo vermelho → verde nos commits, suíte Maven completa com PostgreSQL, ArchUnit, Cucumber, `onp-spec audit --ci` e revisão do PR pelo squad |
+
+Todo dado usado em exemplos, testes e demonstração é sintético. Nenhum código gerado entrou sem passar pela suíte de testes e pela revisão humana.
 
 ## Início rápido
 
@@ -128,24 +184,35 @@ Consulte o [diagrama do deploy atual](docs/arquitetura/diagramas/deploy-atual.md
 
 As especificações e tarefas de cada funcionalidade ficam em [`.spec/features`](.spec/features/). As provas dos critérios de aceite ficam em [`.spec/verification`](.spec/verification/).
 
+#### Ferramenta de especificação
+
+As especificações são escritas e auditadas com a skill [onp-spec-driven](https://github.com/onovoprogramador/onp-spec-driven). A skill não é versionada neste repositório: cada pessoa instala a variante do agente que usa. Na raiz do backend, com Node.js 18 ou superior, execute o comando do seu agente:
+
+```powershell
+npx @onovoprogramador/onp-spec init --agents claude
+```
+
+```powershell
+npx @onovoprogramador/onp-spec init --agents codex
+```
+
+A instalação cria a skill em `.claude/skills/onp-spec-driven/` (Claude Code) ou em `.agents/skills/onp-spec-driven/` (Codex). As duas pastas estão no `.gitignore`. A instalação preserva `.spec/` e `onpspec.config.json`, que continuam versionados. Nos comandos deste README, `$onp` indica o motor instalado. Defina a variável conforme o agente:
+
+```powershell
+$onp = '.claude/skills/onp-spec-driven/scripts/onp-spec.mjs'   # Claude Code; no Codex use .agents/skills/...
+```
+
+Os scripts em `scripts/spec-java/` localizam o motor em qualquer uma das duas pastas.
+
 ### Organização do backend
 
-As cinco camadas ficam sob o pacote `com.hemovia.api`.
+O código fica em pacotes por bounded context, cada um com as camadas `controller`, `dto`, `service`, `model` e `repository`; veja [Arquitetura](#arquitetura). Um controller recebe e devolve DTOs e chama o caso de uso. O caso de uso coordena a operação e usa o domínio, as portas do próprio contexto e os contratos publicados por outros contextos. O ArchUnit verifica a distribuição do código e as dependências.
 
-| Camada | Responsabilidade |
-|---|---|
-| `controller` | Rotas HTTP, tratamento de erros, configuração do Swagger e segurança da sessão HTTP. |
-| `service` | Casos de uso, regras de aplicação, transações e serviços de autenticação. |
-| `dto` | Dados de entrada, de saída e de troca interna, separados dos modelos persistidos. |
-| `repository` | Contratos de persistência, repositórios Spring Data JPA, adaptadores e mapeadores. |
-| `model` | Modelos de negócio, entidades JPA em `model.entity`, enums, objetos de valor e algoritmos. |
-
-Um controller recebe e devolve DTOs e chama o serviço. O serviço coordena a operação e usa o modelo e os repositórios. O ArchUnit verifica a distribuição do código e as dependências entre as camadas.
-
-- Agrupe os casos de uso em `service/usecase/<área>`. Use uma classe por operação com regras próprias, como `CreateHospital`. Agrupe as operações de um mesmo cadastro em classes como `ManageBloodCenters`.
-- Use `record` para os DTOs. O repositório pode receber dados internos em `dto.internal`. Os DTOs HTTP ficam em `dto.request` e `dto.response`.
-- Use as interfaces de persistência, relógio e autenticação para separar os casos de uso de dependências externas.
-- Os planos de execução em `.spec` registram o trabalho de cada entrega. Para localizar os arquivos no checkout atual, consulte o `tasks.md` da história.
+- Coloque o caso de uso em `<contexto>/service/usecase`, com uma classe por operação com regras próprias, como `CreateHospital`. Agrupe as operações de um mesmo cadastro em classes como `ManageBloodCenters`.
+- Use `record` para os DTOs. Os DTOs HTTP ficam em `dto.request` e `dto.response`; os dados internos ficam em `dto.internal`.
+- Regras de negócio novas entram no domínio puro (`model.domain`), testadas sem Spring.
+- Para usar dados de outro contexto, dependa do contrato em `<outro>.model.contrato`, nunca do repositório dele.
+- O mapa de quais classes foram movidas na Parte 3 fica em [scripts/spec-java/mapa-contextos.json](scripts/spec-java/mapa-contextos.json).
 
 ### Modelo persistente: entidades base
 
@@ -161,8 +228,8 @@ Para a verificação de aceitação em PostgreSQL isolado, com dependências Mav
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/spec-java/test-postgres.ps1 -Verify
-node .agents/skills/onp-spec-driven/scripts/onp-spec.mjs verify finalizando-entidades-base
-node .agents/skills/onp-spec-driven/scripts/onp-spec.mjs audit --ci
+node $onp verify finalizando-entidades-base
+node $onp audit --ci
 ```
 
 Os dois últimos comandos só devem ser considerados aprovados quando terminarem com exit code `0`; veja as limitações e evidências reais em [resultado-validacao.md](.spec/features/finalizando-entidades-base/resultado-validacao.md).
@@ -391,7 +458,7 @@ Para verificar a entrega local após configurar a conta Viewer:
 
 ```powershell
 $env:HEMOVIA_OBS_VERIFY='true'
-node --env-file=.env .agents/skills/onp-spec-driven/scripts/onp-spec.mjs verify observabilidade
+node --env-file=.env $onp verify observabilidade
 ```
 
 #### Pré-requisitos e portas da demonstração

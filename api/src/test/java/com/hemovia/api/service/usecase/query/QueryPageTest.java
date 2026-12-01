@@ -1,7 +1,7 @@
 package com.hemovia.api.service.usecase.query;
 
-import com.hemovia.api.dto.request.QueryPage;
-import com.hemovia.api.dto.response.PageResponse;
+import com.hemovia.api.compartilhado.dto.request.QueryPage;
+import com.hemovia.api.compartilhado.dto.response.PageResponse;
 import org.junit.jupiter.api.Test;
 import java.util.List;
 import static org.assertj.core.api.Assertions.*;

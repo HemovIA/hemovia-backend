@@ -5,6 +5,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $taskRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+# Motor da onp-spec-driven: instalado em .claude (Claude Code) ou .agents (Codex); veja o README.
+$onpSpec = @('.claude', '.agents') | ForEach-Object { Join-Path $taskRoot "$_/skills/onp-spec-driven/scripts/onp-spec.mjs" } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+if ($Verify -and -not $onpSpec) { throw 'Instale a skill: npx @onovoprogramador/onp-spec init --agents claude (ou codex).' }
 $front = [IO.Path]::GetFullPath((Join-Path $taskRoot '../hemovia-frontend'))
 if ($All) { $Features = @('formularios-assistidos') + @(Get-ChildItem -LiteralPath (Join-Path $taskRoot '.spec/features') -Directory | Where-Object Name -ne 'formularios-assistidos' | Sort-Object Name | ForEach-Object Name) }
 $build = Join-Path $taskRoot 'api/target'
@@ -115,7 +118,7 @@ WHERE email = 'qa-admin@example.org';
     foreach ($feature in $Features) {
       Write-Host "Verificando $feature"
       $began = [DateTimeOffset]::UtcNow
-      & node .agents/skills/onp-spec-driven/scripts/onp-spec.mjs verify $feature
+      & node $onpSpec verify $feature
       if ($LASTEXITCODE -ne 0) { $result=$LASTEXITCODE; break }
       $proofPath = Join-Path $taskRoot ".spec/verification/$feature.json"
       if (-not (Test-Path -LiteralPath $proofPath)) { Write-Error "Prova ausente: $feature" -ErrorAction Continue; $result=1; break }

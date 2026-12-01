@@ -7,6 +7,10 @@ on:
       operation:
         type: string
         required: true
+      ci_validated:
+        description: Chamado pela própria CI/CD depois dos testes e da imagem; o run atual ainda não terminou
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -47,7 +51,10 @@ jobs:
               -f "head_sha=$3" -f status=success -f branch=main \
               --jq 'any(.workflow_runs[]; .event == "push" and .conclusion == "success")'
           }
-          test "$(successful_run HemovIA/hemovia-backend ci-cd.yml "$GITHUB_SHA")" = true
+          # Na chamada pela CI/CD, os jobs test e image deste mesmo run já passaram (needs)
+          if [ "${{ inputs.ci_validated }}" != "true" ]; then
+            test "$(successful_run HemovIA/hemovia-backend ci-cd.yml "$GITHUB_SHA")" = true
+          fi
           test "$(successful_run HemovIA/hemovia-frontend ci.yml "$frontend_sha")" = true
           echo "release=$GITHUB_SHA-$frontend_sha" >> "$GITHUB_OUTPUT"
           printf 'Backend %s\nFrontend %s\n' "$GITHUB_SHA" "$frontend_sha" >> "$GITHUB_STEP_SUMMARY"

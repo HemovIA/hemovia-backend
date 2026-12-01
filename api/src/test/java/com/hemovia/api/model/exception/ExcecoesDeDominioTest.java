@@ -1,5 +1,12 @@
 package com.hemovia.api.model.exception;
 
+
+import com.hemovia.api.compartilhado.model.exception.DuplicateResourceException;
+import com.hemovia.api.compartilhado.model.exception.InvalidDataException;
+import com.hemovia.api.compartilhado.model.exception.InvalidStateTransitionException;
+import com.hemovia.api.compartilhado.model.exception.ResourceNotFoundException;
+import com.hemovia.api.estoque.model.exception.BloodBagExpiredException;
+import com.hemovia.api.identidade.model.exception.InvalidCredentialsException;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;

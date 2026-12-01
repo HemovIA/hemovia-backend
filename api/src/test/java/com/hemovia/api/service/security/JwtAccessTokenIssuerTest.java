@@ -1,15 +1,17 @@
 package com.hemovia.api.service.security;
 
+
+import com.hemovia.api.identidade.service.security.JwtAccessTokenIssuer;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.interfaces.DecodedJWT;
-import com.hemovia.api.dto.internal.IssuedToken;
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.exception.InvalidCredentialsException;
-import com.hemovia.api.model.AuthenticatedUser;
-import com.hemovia.api.model.User;
-import com.hemovia.api.model.valueobject.Cpf;
-import com.hemovia.api.model.valueobject.Email;
-import com.hemovia.api.service.config.HemoviaProperties;
+import com.hemovia.api.identidade.dto.internal.IssuedToken;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.identidade.model.exception.InvalidCredentialsException;
+import com.hemovia.api.identidade.model.AuthenticatedUser;
+import com.hemovia.api.identidade.model.User;
+import com.hemovia.api.compartilhado.model.valueobject.Cpf;
+import com.hemovia.api.compartilhado.model.valueobject.Email;
+import com.hemovia.api.compartilhado.service.config.HemoviaProperties;
 import org.junit.jupiter.api.Test;
 
 import java.time.Clock;

@@ -1,6 +1,6 @@
 package com.hemovia.api.observability;
 
-import com.hemovia.api.service.observability.BusinessMetrics;
+import com.hemovia.api.compartilhado.service.observability.BusinessMetrics;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

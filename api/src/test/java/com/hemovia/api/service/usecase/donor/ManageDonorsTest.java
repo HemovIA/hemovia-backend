@@ -1,9 +1,11 @@
 package com.hemovia.api.service.usecase.donor;
 
-import com.hemovia.api.dto.request.DonorRequest;
-import com.hemovia.api.model.entity.Person;
-import com.hemovia.api.model.exception.InvalidDataException;
-import com.hemovia.api.repository.jpa.PersonRepository;
+
+import com.hemovia.api.doacao.service.usecase.ManageDonors;
+import com.hemovia.api.doacao.dto.request.DonorRequest;
+import com.hemovia.api.doacao.model.entity.Person;
+import com.hemovia.api.compartilhado.model.exception.InvalidDataException;
+import com.hemovia.api.doacao.repository.jpa.PersonRepository;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;

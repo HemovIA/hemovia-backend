@@ -1,10 +1,12 @@
 package com.hemovia.api.service.routing;
 
-import com.hemovia.api.model.RoadSegment;
-import com.hemovia.api.model.exception.InvalidRouteException;
-import com.hemovia.api.model.exception.RoutingProviderUnavailableException;
-import com.hemovia.api.model.valueobject.GeoPoint;
-import com.hemovia.api.service.config.RoutingProperties;
+
+import com.hemovia.api.expedicao.service.routing.OsrmRoadRoutingProvider;
+import com.hemovia.api.expedicao.model.RoadSegment;
+import com.hemovia.api.expedicao.model.exception.InvalidRouteException;
+import com.hemovia.api.expedicao.model.exception.RoutingProviderUnavailableException;
+import com.hemovia.api.compartilhado.model.valueobject.GeoPoint;
+import com.hemovia.api.expedicao.service.config.RoutingProperties;
 import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;

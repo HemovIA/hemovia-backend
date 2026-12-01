@@ -1,15 +1,15 @@
 package com.hemovia.api.service.usecase.user;
 
 import com.hemovia.api.support.CenarioDeAutenticacao;
-import com.hemovia.api.dto.request.ChangeUserRoleRequest;
-import com.hemovia.api.dto.request.LoginRequest;
-import com.hemovia.api.dto.internal.SessionTokens;
-import com.hemovia.api.dto.response.UserResponse;
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.exception.InvalidCredentialsException;
-import com.hemovia.api.model.exception.ResourceNotFoundException;
-import com.hemovia.api.model.RefreshToken;
-import com.hemovia.api.model.User;
+import com.hemovia.api.identidade.dto.request.ChangeUserRoleRequest;
+import com.hemovia.api.identidade.dto.request.LoginRequest;
+import com.hemovia.api.identidade.dto.internal.SessionTokens;
+import com.hemovia.api.identidade.dto.response.UserResponse;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.identidade.model.exception.InvalidCredentialsException;
+import com.hemovia.api.compartilhado.model.exception.ResourceNotFoundException;
+import com.hemovia.api.identidade.model.RefreshToken;
+import com.hemovia.api.identidade.model.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

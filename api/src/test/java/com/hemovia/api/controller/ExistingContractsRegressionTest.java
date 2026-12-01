@@ -1,23 +1,27 @@
 package com.hemovia.api.controller;
 
+
+import com.hemovia.api.estoque.controller.BloodBagController;
+import com.hemovia.api.estoque.controller.DonationController;
+import com.hemovia.api.rede.controller.HospitalController;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.hemovia.api.model.entity.BloodBag;
-import com.hemovia.api.dto.request.BloodBagRequest;
-import com.hemovia.api.model.entity.Person;
-import com.hemovia.api.dto.response.HospitalResponse;
-import com.hemovia.api.dto.response.DonationResponse;
-import com.hemovia.api.dto.response.BloodBagResponse;
-import com.hemovia.api.controller.handler.GlobalExceptionHandler;
-import com.hemovia.api.service.config.SystemClockProvider;
+import com.hemovia.api.estoque.model.entity.BloodBag;
+import com.hemovia.api.estoque.dto.request.BloodBagRequest;
+import com.hemovia.api.doacao.model.entity.Person;
+import com.hemovia.api.rede.dto.response.HospitalResponse;
+import com.hemovia.api.estoque.dto.response.DonationResponse;
+import com.hemovia.api.estoque.dto.response.BloodBagResponse;
+import com.hemovia.api.compartilhado.controller.handler.GlobalExceptionHandler;
+import com.hemovia.api.compartilhado.service.config.SystemClockProvider;
 import java.time.Clock;
-import com.hemovia.api.service.usecase.hospital.CreateHospital;
-import com.hemovia.api.service.usecase.inventory.InventoryLinks;
-import com.hemovia.api.service.usecase.inventory.ManageDonations;
-import com.hemovia.api.service.usecase.inventory.ManageBloodBags;
-import com.hemovia.api.repository.jpa.BloodBagRepository;
-import com.hemovia.api.repository.jpa.DonationRepository;
-import com.hemovia.api.repository.jpa.BloodCenterRepository;
-import com.hemovia.api.repository.jpa.PersonRepository;
+import com.hemovia.api.rede.service.usecase.CreateHospital;
+import com.hemovia.api.estoque.service.usecase.InventoryLinks;
+import com.hemovia.api.estoque.service.usecase.ManageDonations;
+import com.hemovia.api.estoque.service.usecase.ManageBloodBags;
+import com.hemovia.api.estoque.repository.jpa.BloodBagRepository;
+import com.hemovia.api.estoque.repository.jpa.DonationRepository;
+import com.hemovia.api.rede.model.contrato.RedeDeAtendimento;
+import com.hemovia.api.doacao.model.contrato.CadastroDePessoas;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -39,8 +43,8 @@ import org.springframework.http.MediaType;
 class ExistingContractsRegressionTest {
     private final BloodBagRepository bags = mock(BloodBagRepository.class);
     private final DonationRepository donations = mock(DonationRepository.class);
-    private final PersonRepository people = mock(PersonRepository.class);
-    private final InventoryLinks links = new InventoryLinks(people, mock(BloodCenterRepository.class));
+    private final CadastroDePessoas people = mock(CadastroDePessoas.class);
+    private final InventoryLinks links = new InventoryLinks(people, mock(RedeDeAtendimento.class));
 
     private BloodBagRequest legacyRequest(UUID donorId) throws Exception {
         return legacyRequest(donorId, LocalDate.now(ZoneOffset.UTC));
@@ -54,7 +58,7 @@ class ExistingContractsRegressionTest {
     }
 
     private void donorLookup(Person donor) {
-        when(people.findById(donor.getId())).thenReturn(Optional.of(donor));
+        when(people.pessoa(donor.getId())).thenReturn(Optional.of(donor));
     }
 
     @Test @DisplayName("@spec:AC-015 endpoint hospitalar preserva criação e rejeição de entrada inválida")
@@ -63,7 +67,7 @@ class ExistingContractsRegressionTest {
         UUID id = UUID.randomUUID();
         var response = new HospitalResponse(id, "Hospital Sintético", "Recife", 0, 0, 1);
         when(service.execute(any())).thenReturn(response);
-        var mvc = MockMvcBuilders.standaloneSetup(new HospitalController(service, mock(com.hemovia.api.service.usecase.hospital.QueryHospitals.class))).setControllerAdvice(new GlobalExceptionHandler(new SystemClockProvider(Clock.systemUTC()))).build();
+        var mvc = MockMvcBuilders.standaloneSetup(new HospitalController(service, mock(com.hemovia.api.rede.service.usecase.QueryHospitals.class))).setControllerAdvice(new GlobalExceptionHandler(new SystemClockProvider(Clock.systemUTC()))).build();
         mvc.perform(post("/hospitals").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"name\":\"Hospital Sintético\",\"city\":\"Recife\",\"latitude\":0,\"longitude\":0,\"priority\":1}"))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.id").value(id.toString()));

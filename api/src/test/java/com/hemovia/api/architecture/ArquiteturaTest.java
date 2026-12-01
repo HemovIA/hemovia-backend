@@ -22,28 +22,28 @@ class ArquiteturaTest {
 
     @ArchTest
     static final ArchRule rotasNaCamadaController = classes().that().areAnnotatedWith(RestController.class)
-            .should().resideInAPackage(RAIZ + ".controller..");
+            .should().resideInAPackage(RAIZ + "..controller..");
 
     @ArchTest
     static final ArchRule casosDeUsoNaCamadaService = classes().that().areAnnotatedWith(Service.class)
-            .should().resideInAPackage(RAIZ + ".service.usecase..");
+            .should().resideInAPackage(RAIZ + "..service.usecase..");
 
     @ArchTest
     static final ArchRule repositoriosJpaNaCamadaRepository = classes().that().areAssignableTo(JpaRepository.class)
-            .should().resideInAPackage(RAIZ + ".repository.jpa..");
+            .should().resideInAPackage(RAIZ + "..repository.jpa..");
 
     @ArchTest
     static final ArchRule entidadesJpaNaCamadaModel = classes().that().areAnnotatedWith(Entity.class)
-            .should().resideInAPackage(RAIZ + ".model.entity..");
+            .should().resideInAPackage(RAIZ + "..model.entity..");
 
     @ArchTest
-    static final ArchRule dtosSaoRecords = classes().that().resideInAPackage(RAIZ + ".dto..")
+    static final ArchRule dtosSaoRecords = classes().that().resideInAPackage(RAIZ + "..dto..")
             .and().doNotHaveSimpleName("package-info")
             .should().beAssignableTo(Record.class);
 
     @ArchTest
-    static final ArchRule persistenciaNaoUsaDtosHttp = noClasses().that().resideInAPackage(RAIZ + ".repository..")
-            .should().dependOnClassesThat().resideInAnyPackage(RAIZ + ".dto.request..", RAIZ + ".dto.response..");
+    static final ArchRule persistenciaNaoUsaDtosHttp = noClasses().that().resideInAPackage(RAIZ + "..repository..")
+            .should().dependOnClassesThat().resideInAnyPackage(RAIZ + "..dto.request..", RAIZ + "..dto.response..");
 
     @ArchTest
     static final ArchRule controllersSemPersistencia = RegrasDeArquitetura.controllersSemPersistencia(RAIZ);

@@ -1,8 +1,10 @@
 package com.hemovia.api.controller.handler;
 
-import com.hemovia.api.model.exception.DomainException;
-import com.hemovia.api.model.exception.InvalidStateTransitionException;
-import com.hemovia.api.model.exception.ResourceNotFoundException;
+
+import com.hemovia.api.compartilhado.controller.handler.GlobalExceptionHandler;
+import com.hemovia.api.compartilhado.model.exception.DomainException;
+import com.hemovia.api.compartilhado.model.exception.InvalidStateTransitionException;
+import com.hemovia.api.compartilhado.model.exception.ResourceNotFoundException;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

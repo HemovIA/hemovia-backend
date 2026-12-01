@@ -1,15 +1,15 @@
 package com.hemovia.api.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.hemovia.api.controller.security.SessionCookies;
-import com.hemovia.api.model.User;
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.exception.RegistrationUnavailableException;
-import com.hemovia.api.model.valueobject.Cpf;
-import com.hemovia.api.model.valueobject.Email;
-import com.hemovia.api.repository.port.UserRepository;
-import com.hemovia.api.service.port.output.PasswordHasher;
-import com.hemovia.api.service.port.output.RegistrationEmailSender;
+import com.hemovia.api.identidade.controller.security.SessionCookies;
+import com.hemovia.api.identidade.model.User;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.identidade.model.exception.RegistrationUnavailableException;
+import com.hemovia.api.compartilhado.model.valueobject.Cpf;
+import com.hemovia.api.compartilhado.model.valueobject.Email;
+import com.hemovia.api.identidade.repository.port.UserRepository;
+import com.hemovia.api.identidade.service.port.output.PasswordHasher;
+import com.hemovia.api.identidade.service.port.output.RegistrationEmailSender;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;

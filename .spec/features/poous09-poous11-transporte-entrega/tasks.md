@@ -4,21 +4,21 @@
 
 ## T-033 — Implementar início e conclusão transacionais [concluida]
 - Refs: US-023, US-024, AC-057, AC-058, AC-059, AC-060, AC-061, AC-062, AC-063
-- Arquivos: api/src/main/java/com/hemovia/api/service/usecase/transport/StartTransport.java, api/src/main/java/com/hemovia/api/service/usecase/transport/CompleteTransport.java, api/src/main/java/com/hemovia/api/service/usecase/transport/TransportLifecycle.java, api/src/main/java/com/hemovia/api/repository/port/TransportLifecycleStore.java, api/src/main/java/com/hemovia/api/repository/adapter/TransportLifecycleStoreAdapter.java, api/src/main/java/com/hemovia/api/repository/jpa/TransportRepository.java, api/src/main/java/com/hemovia/api/repository/jpa/AllocationRepository.java, api/src/main/java/com/hemovia/api/repository/jpa/VehicleRepository.java, api/src/main/java/com/hemovia/api/model/exception/VehicleUnavailableException.java, api/src/main/java/com/hemovia/api/dto/request/StartTransportRequest.java, api/src/main/java/com/hemovia/api/dto/response/TransportResponse.java, api/src/main/resources/db/migration/V16__one_active_transport_per_vehicle.sql
+- Arquivos: api/src/main/java/com/hemovia/api/expedicao/service/usecase/StartTransport.java, api/src/main/java/com/hemovia/api/expedicao/service/usecase/CompleteTransport.java, api/src/main/java/com/hemovia/api/expedicao/service/usecase/TransportLifecycle.java, api/src/main/java/com/hemovia/api/expedicao/repository/port/TransportLifecycleStore.java, api/src/main/java/com/hemovia/api/expedicao/repository/adapter/TransportLifecycleStoreAdapter.java, api/src/main/java/com/hemovia/api/expedicao/repository/jpa/TransportRepository.java, api/src/main/java/com/hemovia/api/estoque/repository/jpa/AllocationRepository.java, api/src/main/java/com/hemovia/api/expedicao/repository/jpa/VehicleRepository.java, api/src/main/java/com/hemovia/api/expedicao/model/exception/VehicleUnavailableException.java, api/src/main/java/com/hemovia/api/expedicao/dto/request/StartTransportRequest.java, api/src/main/java/com/hemovia/api/expedicao/dto/response/TransportResponse.java, api/src/main/resources/db/migration/V16__one_active_transport_per_vehicle.sql
 - Modelo: gpt-6.1-terra
 - Esforço: medio
 - Notas: Contratos de design.md; bloquear pedido antes de carregar entidades e depois veículo/bolsas; dono, lote, rota, janela, capacidade e estados coerentes. DTOs permitem compilação independente. V16 preserva migrações antigas. Não tocar frota/segurança/testes integrados nem rodar Maven simultaneamente.
 
 ## T-034 — Disponibilizar cadastro e listagem de veículos [concluida]
 - Refs: US-025, AC-065
-- Arquivos: api/src/main/java/com/hemovia/api/service/usecase/vehicle/ManageVehicles.java, api/src/main/java/com/hemovia/api/dto/request/VehicleRequest.java, api/src/main/java/com/hemovia/api/dto/response/VehicleResponse.java, api/src/main/java/com/hemovia/api/controller/VehicleController.java, api/src/test/java/com/hemovia/api/service/usecase/vehicle/ManageVehiclesTest.java
+- Arquivos: api/src/main/java/com/hemovia/api/expedicao/service/usecase/ManageVehicles.java, api/src/main/java/com/hemovia/api/expedicao/dto/request/VehicleRequest.java, api/src/main/java/com/hemovia/api/expedicao/dto/response/VehicleResponse.java, api/src/main/java/com/hemovia/api/expedicao/controller/VehicleController.java, api/src/test/java/com/hemovia/api/service/usecase/vehicle/ManageVehiclesTest.java
 - Modelo: gpt-6.1-terra
 - Esforço: medio
 - Notas: Independente da T-033, usar métodos atuais de VehicleRepository sem editá-lo. Validação, código aparado/duplicado, listagem ordenada, Swagger JSON. Segurança vem na T-035; não rodar Maven simultaneamente.
 
 ## T-035 — Expor transporte com segurança e Swagger [concluida]
 - Refs: US-023, US-024, US-025, AC-057, AC-061, AC-064, AC-065, AC-066
-- Arquivos: api/src/main/java/com/hemovia/api/controller/TransportController.java, api/src/main/java/com/hemovia/api/controller/security/SecurityConfig.java, api/src/main/java/com/hemovia/api/controller/config/OpenApiConfiguration.java
+- Arquivos: api/src/main/java/com/hemovia/api/expedicao/controller/TransportController.java, api/src/main/java/com/hemovia/api/identidade/controller/security/SecurityConfig.java, api/src/main/java/com/hemovia/api/compartilhado/controller/config/OpenApiConfiguration.java
 - Modelo: gpt-6.1-terra
 - Esforço: medio
 - Notas: Depois de T-033/T-034. POST start HEMOCENTRO, complete HOSPITAL, POST vehicles ADMIN e GET com papéis de negócio. CSRF obrigatório, application/json e erros documentados; preservar autorização anterior.

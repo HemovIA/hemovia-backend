@@ -1,19 +1,19 @@
 package com.hemovia.api.controller;
 
-import com.hemovia.api.controller.security.SessionCookies;
-import com.hemovia.api.dto.request.StartTripRequest;
-import com.hemovia.api.dto.request.TripPlanRequest;
-import com.hemovia.api.model.RoadSegment;
-import com.hemovia.api.model.User;
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.exception.InvalidRouteException;
-import com.hemovia.api.model.exception.RoutingProviderUnavailableException;
-import com.hemovia.api.model.valueobject.Cpf;
-import com.hemovia.api.model.valueobject.Email;
-import com.hemovia.api.model.valueobject.GeoPoint;
-import com.hemovia.api.service.port.output.AccessTokenIssuer;
-import com.hemovia.api.service.port.output.ClockProvider;
-import com.hemovia.api.service.port.output.RoadRoutingProvider;
+import com.hemovia.api.identidade.controller.security.SessionCookies;
+import com.hemovia.api.expedicao.dto.request.StartTripRequest;
+import com.hemovia.api.expedicao.dto.request.TripPlanRequest;
+import com.hemovia.api.expedicao.model.RoadSegment;
+import com.hemovia.api.identidade.model.User;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.expedicao.model.exception.InvalidRouteException;
+import com.hemovia.api.expedicao.model.exception.RoutingProviderUnavailableException;
+import com.hemovia.api.compartilhado.model.valueobject.Cpf;
+import com.hemovia.api.compartilhado.model.valueobject.Email;
+import com.hemovia.api.compartilhado.model.valueobject.GeoPoint;
+import com.hemovia.api.identidade.service.port.output.AccessTokenIssuer;
+import com.hemovia.api.compartilhado.service.port.output.ClockProvider;
+import com.hemovia.api.expedicao.service.port.output.RoadRoutingProvider;
 import jakarta.servlet.http.Cookie;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
@@ -111,8 +111,8 @@ class TripAcceptanceTest {
 
     @Test @DisplayName("@spec:AC-140 calcula e persiste a rota usando somente as coordenadas dos cadastros")
     void calculatesWithoutGraph() throws Exception {
-        send("/routes/calculate", new com.hemovia.api.dto.request.CalculateRouteRequest(hospitalA,
-                com.hemovia.api.model.enums.BloodComponent.RED_BLOOD_CELLS, departure.plusSeconds(3600)), dispatch)
+        send("/routes/calculate", new com.hemovia.api.expedicao.dto.request.CalculateRouteRequest(hospitalA,
+                com.hemovia.api.compartilhado.model.enums.BloodComponent.RED_BLOOD_CELLS, departure.plusSeconds(3600)), dispatch)
                 .andExpect(status().isOk()).andExpect(jsonPath("$.estimatedDurationSeconds").value(60))
                 .andExpect(jsonPath("$.geometry.coordinates[1][0]").value(1));
         Batch batch = batch(hospitalA, "MEDIUM", 3600, true);
@@ -256,7 +256,7 @@ class TripAcceptanceTest {
     @Test @DisplayName("@spec:AC-152 o transporte de um destino mantém o contrato de histórico")
     void legacyHistory() throws Exception {
         var batch = batch(hospitalA, "MEDIUM", 3600, true);
-        var request = new com.hemovia.api.dto.request.StartTransportRequest(batch.allocation, vehicle);
+        var request = new com.hemovia.api.expedicao.dto.request.StartTransportRequest(batch.allocation, vehicle);
         var legacy = send("/transports/start", request, dispatch).andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         var id = json.readTree(legacy).path("id").asText();

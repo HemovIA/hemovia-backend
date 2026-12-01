@@ -17,13 +17,20 @@ import static org.junit.jupiter.api.Assertions.*;
 public final class BaseEntityFixtures {
     private BaseEntityFixtures() {}
 
+    private static final String[] CONTEXTOS = {
+            "compartilhado", "estoque", "requisicoes", "expedicao", "identidade", "rede", "doacao", "estatisticas"};
+
     public static Class<?> type(String name) {
-        try {
-            String prefix = name.startsWith("enums.") ? "com.hemovia.api.model." : "com.hemovia.api.model.entity.";
-            return Class.forName(prefix + name);
-        } catch (ClassNotFoundException e) {
-            throw new AssertionError("Entidade/tipo ainda não implementado: " + name, e);
+        // Desde a Parte 3 cada contexto tem o seu model; procuramos o tipo em todos eles
+        String relativo = name.startsWith("enums.") ? "model." + name : "model.entity." + name;
+        for (String contexto : CONTEXTOS) {
+            try {
+                return Class.forName("com.hemovia.api." + contexto + "." + relativo);
+            } catch (ClassNotFoundException e) {
+                // tenta o próximo contexto
+            }
         }
+        throw new AssertionError("Entidade/tipo ainda não implementado: " + name);
     }
 
     public static Object entity(String name) {
