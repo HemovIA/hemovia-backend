@@ -1958,19 +1958,19 @@
       "codigo": "REVISAO_IMPACTO_PENDENTE",
       "feature": "ddd-parte3",
       "ref": ".spec\\features\\ddd-parte3\\governance.json",
-      "ocorrencias": 8,
+      "ocorrencias": 9,
       "primeiraVez": "2026-12-01T16:20:23.425Z",
-      "ultimaVez": "2026-12-01T19:44:58.464Z",
-      "gitRev": "43bd15d"
+      "ultimaVez": "2026-12-01T19:45:10.002Z",
+      "gitRev": "fea46a7"
     },
     "DECISAO_CLIENTE_PENDENTE::ddd-parte3::.spec\\features\\ddd-parte3\\governance.json": {
       "codigo": "DECISAO_CLIENTE_PENDENTE",
       "feature": "ddd-parte3",
       "ref": ".spec\\features\\ddd-parte3\\governance.json",
-      "ocorrencias": 130,
+      "ocorrencias": 147,
       "primeiraVez": "2026-12-01T16:20:23.426Z",
-      "ultimaVez": "2026-12-01T19:44:58.465Z",
-      "gitRev": "43bd15d"
+      "ultimaVez": "2026-12-01T19:45:10.003Z",
+      "gitRev": "fea46a7"
     },
     "ID_DUPLICADO::finalizando-entidades-base::ASM-002": {
       "codigo": "ID_DUPLICADO",
@@ -2336,10 +2336,10 @@
       "codigo": "ASM_ABERTA",
       "feature": "ddd-parte3",
       "ref": "ASM-022",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-12-01T19:44:58.465Z",
-      "ultimaVez": "2026-12-01T19:44:58.465Z",
-      "gitRev": "43bd15d"
+      "ultimaVez": "2026-12-01T19:45:10.003Z",
+      "gitRev": "fea46a7"
     }
   }
 }

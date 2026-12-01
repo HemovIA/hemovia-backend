@@ -253,9 +253,9 @@
         "rule": "docs/arquitetura/README.md#c-cinco-pacotes-e-três-camadas-lógicas"
       }
     ],
-    "fingerprint": "00aa76eb2821befdcdf1d67528c5aa386c8c8dac38fefe27df3057f3a5880fe6",
-    "ownFingerprint": "789e946104bde3d8d015b066c5576a5021fe7abd4d2b868898a9eaff869888bc",
-    "reviewedAt": "2026-12-01T18:22:38.319Z",
+    "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+    "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+    "reviewedAt": "2026-12-01T19:45:21.285Z",
     "documents": [
       ".spec/features/aedus04-poous07-roteirizacao/design.md",
       ".spec/features/aedus04-poous07-roteirizacao/spec.md",
@@ -822,6 +822,176 @@
       "ownFingerprint": "789e946104bde3d8d015b066c5576a5021fe7abd4d2b868898a9eaff869888bc",
       "conflictFingerprint": "1c20a1daa5e1ab216b767aa2106627b5579706c026dfc6962eaf872ed071a244",
       "answeredAt": "2026-12-01T18:23:20.869Z"
+    },
+    {
+      "conflictId": "impacto:aedus04-poous07-roteirizacao",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "1aca52b837ff8bc34fdbaa15649f57b0044bb793312ec9d5655970177b30e252",
+      "answeredAt": "2026-12-01T19:45:25.317Z"
+    },
+    {
+      "conflictId": "impacto:aedus05-aedus07",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "8ad7b1af9a8859ff8ff6373851b79ff32f51ae06033cb9520f56dda4f216f334",
+      "answeredAt": "2026-12-01T19:45:27.669Z"
+    },
+    {
+      "conflictId": "impacto:cadastro-conta-doador",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "893de73f5851f000887a7aef91bbc74dee9a9fd3066fec8c87bffe7ecc56a8e7",
+      "answeredAt": "2026-12-01T19:45:30.105Z"
+    },
+    {
+      "conflictId": "impacto:chat-com-ia",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "c0f10c1725ae7b942a3c0c680fa8750ee6b121083b02dd82519aa92215034205",
+      "answeredAt": "2026-12-01T19:45:32.437Z"
+    },
+    {
+      "conflictId": "impacto:consultas-operacionais",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "9ea4c5f49dfc7c09ee678ca0ee4df34d7b5218ca6e4e198917aefaa825df8ab3",
+      "answeredAt": "2026-12-01T19:45:34.865Z"
+    },
+    {
+      "conflictId": "impacto:documentacao-swagger",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "426fc4d7bdd715956cb6f072e2626be54d9a6d59e337310c2dbf88a81e9db830",
+      "answeredAt": "2026-12-01T19:45:37.410Z"
+    },
+    {
+      "conflictId": "impacto:estus01-estus02-estatisticas",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "a1f96f4f9380a15bfc52905df39e039c87ce9a95df23f126aa4c7fde55b435ee",
+      "answeredAt": "2026-12-01T19:45:39.762Z"
+    },
+    {
+      "conflictId": "impacto:finalizando-entidades-base",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "297b33392eef804ddf6c17e9369c7834ec18d4b411cc48b76742c6adc0ed8b24",
+      "answeredAt": "2026-12-01T19:45:42.179Z"
+    },
+    {
+      "conflictId": "impacto:formularios-assistidos",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "892161faa46c82dbdf58506e1c63fd46b0ea2a4c4f55da9dc94b9d7d13606b91",
+      "answeredAt": "2026-12-01T19:45:44.531Z"
+    },
+    {
+      "conflictId": "impacto:melhoria-fluxo-transporte",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "45c2524d0065b280d6bc5bb2ac6ffebbfe8dd5c0e9f6db587f8f66a3f81ada9a",
+      "answeredAt": "2026-12-01T19:45:47.055Z"
+    },
+    {
+      "conflictId": "impacto:observabilidade",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "76aa8c14501832f901fb2a7cb8e8a9cd9f25989c70409a33d0457b1747fa68e0",
+      "answeredAt": "2026-12-01T19:45:49.442Z"
+    },
+    {
+      "conflictId": "impacto:poous04-emissao-requisicoes",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "ea1bbbf1c7315570a886c61faf19516406157cd85e4df04c20e0ca73e4a6a514",
+      "answeredAt": "2026-12-01T19:45:51.862Z"
+    },
+    {
+      "conflictId": "impacto:poous06-poous12",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "21bfaf3e4f881960a3600718835ef07d92a4246e430d4e65cc4078d5d679ee13",
+      "answeredAt": "2026-12-01T19:45:54.218Z"
+    },
+    {
+      "conflictId": "impacto:poous09-poous11-transporte-entrega",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "22395c9a525f5730c1cb1fc466c99cb09740254a0604fee08e8c5cca206b0236",
+      "answeredAt": "2026-12-01T19:45:56.614Z"
+    },
+    {
+      "conflictId": "impacto:poous10-cancelamento-requisicoes",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "88856e0a3f8cb99a68d0ad0b3587141feb0e47327a9563eb1a6dcadeca7e32af",
+      "answeredAt": "2026-12-01T19:45:59.027Z"
+    },
+    {
+      "conflictId": "impacto:poous13-cadastro-hemocentros",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "9969d6a97f56e65a22f4773ac73d5f63f10da404d024efd57bd78400b3736049",
+      "answeredAt": "2026-12-01T19:46:01.437Z"
+    },
+    {
+      "conflictId": "arvore-parte2",
+      "choice": "prosseguir",
+      "answer": "Mover tudo por contexto",
+      "source": "AskUserQuestion em 01/12/2026: \"Item A da Parte 3 (pacote por bounded context): quanto do código do hemovia-backend eu reorganizo até as 19h15? Mover tudo deixa desatualizados ~700 caminhos citados nas specs da onp-spec e exige regravar as 157 provas.\"",
+      "fingerprint": "a9aa7221d508741babfb0274bc0f468c85b0f1c486bab7fb1810847ace85bd26",
+      "ownFingerprint": "c59ba65b90537278161072e0607a6d1677f5c0a9249733ec3468344fe4543fc2",
+      "conflictFingerprint": "1c20a1daa5e1ab216b767aa2106627b5579706c026dfc6962eaf872ed071a244",
+      "answeredAt": "2026-12-01T19:46:03.778Z"
     }
   ]
 }
