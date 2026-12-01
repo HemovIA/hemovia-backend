@@ -12,7 +12,9 @@ RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
 COPY src/ src/
 # Testes unitários rodam aqui; se algum falhar, a imagem não é gerada.
 # Os testes marcados com @Tag("integration") precisam do PostgreSQL e rodam na esteira (CI).
-RUN ./mvnw -B package -DexcludedGroups=integration
+# O cenário Cucumber (PostgreSQL) e o EsteiraTest (lê .github e README, fora de api/) também rodam só na CI.
+RUN ./mvnw -B package -DexcludedGroups=integration \
+    "-Dtest=*Test,*Tests,Test*,*TestCase,!AlocacaoCucumberTest,!EsteiraTest" -Dsurefire.failIfNoSpecifiedTests=false
 
 # ---------- 2º estágio: leva só o artefato ----------
 FROM eclipse-temurin:21-jre-alpine
