@@ -1,10 +1,10 @@
 package com.hemovia.api.repository.adapter;
 
-import com.hemovia.api.repository.port.UserRepository;
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.User;
-import com.hemovia.api.model.valueobject.Cpf;
-import com.hemovia.api.model.valueobject.Email;
+import com.hemovia.api.identidade.repository.port.UserRepository;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.identidade.model.User;
+import com.hemovia.api.compartilhado.model.valueobject.Cpf;
+import com.hemovia.api.compartilhado.model.valueobject.Email;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

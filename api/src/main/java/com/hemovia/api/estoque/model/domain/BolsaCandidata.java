@@ -1,6 +1,6 @@
 package com.hemovia.api.estoque.model.domain;
 
-import com.hemovia.api.model.enums.BloodComponent;
+import com.hemovia.api.compartilhado.model.enums.BloodComponent;
 
 import java.util.UUID;
 

@@ -1,5 +1,7 @@
 package com.hemovia.api.controller.config;
 
+
+import com.hemovia.api.compartilhado.controller.config.ApiPrefixConfiguration;
 import br.exemplo.externo.ControllerExterno;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Bean;

@@ -1,10 +1,16 @@
 package com.hemovia.api.service.usecase.inventory;
 
-import com.hemovia.api.model.entity.BloodBag;
-import com.hemovia.api.model.entity.BloodCenter;
-import com.hemovia.api.model.entity.Donation;
-import com.hemovia.api.dto.request.DonationRequest;
-import com.hemovia.api.repository.jpa.*;
+
+import com.hemovia.api.doacao.repository.jpa.PersonRepository;
+import com.hemovia.api.estoque.repository.jpa.BloodBagRepository;
+import com.hemovia.api.estoque.repository.jpa.DonationRepository;
+import com.hemovia.api.estoque.service.usecase.InventoryLinks;
+import com.hemovia.api.estoque.service.usecase.ManageDonations;
+import com.hemovia.api.rede.repository.jpa.BloodCenterRepository;
+import com.hemovia.api.estoque.model.entity.BloodBag;
+import com.hemovia.api.rede.model.entity.BloodCenter;
+import com.hemovia.api.estoque.model.entity.Donation;
+import com.hemovia.api.estoque.dto.request.DonationRequest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

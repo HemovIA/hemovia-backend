@@ -1,8 +1,11 @@
 package com.hemovia.api.service.chat;
 
-import com.hemovia.api.dto.request.DonationChatRequest.Message;
-import com.hemovia.api.dto.response.DonationChatResponse.Source;
-import com.hemovia.api.model.exception.DonationChatUnavailableException;
+
+import com.hemovia.api.doacao.service.chat.DonationChatCatalog;
+import com.hemovia.api.doacao.service.chat.ModelDonationChatInterpreter;
+import com.hemovia.api.doacao.dto.request.DonationChatRequest.Message;
+import com.hemovia.api.doacao.dto.response.DonationChatResponse.Source;
+import com.hemovia.api.doacao.model.exception.DonationChatUnavailableException;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterEach;

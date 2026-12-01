@@ -1,11 +1,14 @@
 package com.hemovia.api.service.usecase.inventory;
 
-import com.hemovia.api.model.exception.BloodBagExpiredException;
-import com.hemovia.api.dto.request.BloodBagRequest;
-import com.hemovia.api.dto.response.BloodBagResponse;
-import com.hemovia.api.model.enums.BloodBagStatus;
-import com.hemovia.api.model.enums.BloodType;
-import com.hemovia.api.repository.jpa.BloodBagRepository;
+
+import com.hemovia.api.estoque.service.usecase.InventoryLinks;
+import com.hemovia.api.estoque.service.usecase.ManageBloodBags;
+import com.hemovia.api.estoque.model.exception.BloodBagExpiredException;
+import com.hemovia.api.estoque.dto.request.BloodBagRequest;
+import com.hemovia.api.estoque.dto.response.BloodBagResponse;
+import com.hemovia.api.estoque.model.enums.BloodBagStatus;
+import com.hemovia.api.compartilhado.model.enums.BloodType;
+import com.hemovia.api.estoque.repository.jpa.BloodBagRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -52,8 +55,8 @@ class ManageBloodBagsTest {
         when(repository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
 
         BloodBagResponse response = service.create(request);
-        ArgumentCaptor<com.hemovia.api.model.entity.BloodBag> captor =
-                ArgumentCaptor.forClass(com.hemovia.api.model.entity.BloodBag.class);
+        ArgumentCaptor<com.hemovia.api.estoque.model.entity.BloodBag> captor =
+                ArgumentCaptor.forClass(com.hemovia.api.estoque.model.entity.BloodBag.class);
 
         verify(repository).save(captor.capture());
         assertThat(captor.getValue().getStatus()).isEqualTo(BloodBagStatus.AVAILABLE);

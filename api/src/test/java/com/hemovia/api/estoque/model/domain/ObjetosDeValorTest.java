@@ -1,8 +1,8 @@
 package com.hemovia.api.estoque.model.domain;
 
-import com.hemovia.api.model.enums.BloodComponent;
-import com.hemovia.api.model.enums.BloodType;
-import com.hemovia.api.model.enums.RhFactor;
+import com.hemovia.api.compartilhado.model.enums.BloodComponent;
+import com.hemovia.api.compartilhado.model.enums.BloodType;
+import com.hemovia.api.compartilhado.model.enums.RhFactor;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

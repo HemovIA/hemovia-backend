@@ -1,5 +1,8 @@
 package com.hemovia.api.service.config;
 
+
+import com.hemovia.api.compartilhado.service.config.HemoviaProperties;
+import com.hemovia.api.compartilhado.service.config.HemoviaPropertiesConfiguration;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.ConfigDataApplicationContextInitializer;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;

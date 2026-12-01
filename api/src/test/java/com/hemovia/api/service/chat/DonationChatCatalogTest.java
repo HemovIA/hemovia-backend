@@ -1,7 +1,9 @@
 package com.hemovia.api.service.chat;
 
-import com.hemovia.api.dto.response.DonationChatResponse;
-import com.hemovia.api.dto.response.DonationChatResponse.Source;
+
+import com.hemovia.api.doacao.service.chat.DonationChatCatalog;
+import com.hemovia.api.doacao.dto.response.DonationChatResponse;
+import com.hemovia.api.doacao.dto.response.DonationChatResponse.Source;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;

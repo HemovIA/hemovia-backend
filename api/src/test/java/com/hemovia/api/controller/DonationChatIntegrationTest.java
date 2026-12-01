@@ -1,20 +1,22 @@
 package com.hemovia.api.controller;
 
-import com.hemovia.api.controller.handler.SecurityErrorHandler;
-import com.hemovia.api.controller.security.SecurityConfig;
-import com.hemovia.api.controller.security.SessionCookies;
-import com.hemovia.api.dto.request.DonationChatRequest.Message;
-import com.hemovia.api.model.User;
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.exception.DonationChatUnavailableException;
-import com.hemovia.api.model.valueobject.Cpf;
-import com.hemovia.api.model.valueobject.Email;
-import com.hemovia.api.service.config.DonationChatConfiguration;
-import com.hemovia.api.service.config.HemoviaProperties;
-import com.hemovia.api.service.config.SystemClockProvider;
-import com.hemovia.api.service.port.output.ClockProvider;
-import com.hemovia.api.service.port.output.DonationChatInterpreter;
-import com.hemovia.api.service.security.JwtAccessTokenIssuer;
+
+import com.hemovia.api.doacao.controller.DonationChatController;
+import com.hemovia.api.compartilhado.controller.handler.SecurityErrorHandler;
+import com.hemovia.api.identidade.controller.security.SecurityConfig;
+import com.hemovia.api.identidade.controller.security.SessionCookies;
+import com.hemovia.api.doacao.dto.request.DonationChatRequest.Message;
+import com.hemovia.api.identidade.model.User;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.doacao.model.exception.DonationChatUnavailableException;
+import com.hemovia.api.compartilhado.model.valueobject.Cpf;
+import com.hemovia.api.compartilhado.model.valueobject.Email;
+import com.hemovia.api.doacao.service.config.DonationChatConfiguration;
+import com.hemovia.api.compartilhado.service.config.HemoviaProperties;
+import com.hemovia.api.compartilhado.service.config.SystemClockProvider;
+import com.hemovia.api.compartilhado.service.port.output.ClockProvider;
+import com.hemovia.api.doacao.service.port.output.DonationChatInterpreter;
+import com.hemovia.api.identidade.service.security.JwtAccessTokenIssuer;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

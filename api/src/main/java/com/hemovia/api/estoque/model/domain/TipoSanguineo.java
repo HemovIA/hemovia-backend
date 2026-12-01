@@ -1,8 +1,8 @@
 package com.hemovia.api.estoque.model.domain;
 
-import com.hemovia.api.model.algorithm.compatibility.BloodCompatibility;
-import com.hemovia.api.model.enums.BloodType;
-import com.hemovia.api.model.enums.RhFactor;
+import com.hemovia.api.estoque.model.algorithm.compatibility.BloodCompatibility;
+import com.hemovia.api.compartilhado.model.enums.BloodType;
+import com.hemovia.api.compartilhado.model.enums.RhFactor;
 
 // Tipo Sanguíneo: grupo ABO e fator Rh; responde se pode doar para um receptor
 public record TipoSanguineo(BloodType grupoAbo, RhFactor fatorRh) {

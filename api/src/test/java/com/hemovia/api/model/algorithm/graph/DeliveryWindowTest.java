@@ -1,7 +1,9 @@
 package com.hemovia.api.model.algorithm.graph;
 
-import com.hemovia.api.model.enums.BloodComponent;
-import com.hemovia.api.model.exception.InvalidRouteException;
+
+import com.hemovia.api.expedicao.model.algorithm.graph.DeliveryWindow;
+import com.hemovia.api.compartilhado.model.enums.BloodComponent;
+import com.hemovia.api.expedicao.model.exception.InvalidRouteException;
 import java.time.Instant;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

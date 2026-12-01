@@ -1,9 +1,9 @@
 package com.hemovia.api.service.usecase.user;
 
 import com.hemovia.api.support.CenarioDeAutenticacao;
-import com.hemovia.api.service.port.output.AdminBootstrapSettings;
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.User;
+import com.hemovia.api.identidade.service.port.output.AdminBootstrapSettings;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.identidade.model.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

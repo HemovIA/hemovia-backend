@@ -1,6 +1,8 @@
 package com.hemovia.api.model;
 
-import com.hemovia.api.model.enums.Role;
+
+import com.hemovia.api.identidade.model.AuthenticatedUser;
+import com.hemovia.api.identidade.model.enums.Role;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;

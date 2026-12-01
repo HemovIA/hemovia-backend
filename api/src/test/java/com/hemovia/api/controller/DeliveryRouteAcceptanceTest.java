@@ -1,12 +1,12 @@
 package com.hemovia.api.controller;
 
-import com.hemovia.api.controller.security.SessionCookies;
-import com.hemovia.api.model.User;
-import com.hemovia.api.model.enums.Role;
-import com.hemovia.api.model.valueobject.Cpf;
-import com.hemovia.api.model.valueobject.Email;
-import com.hemovia.api.service.port.output.AccessTokenIssuer;
-import com.hemovia.api.service.port.output.ClockProvider;
+import com.hemovia.api.identidade.controller.security.SessionCookies;
+import com.hemovia.api.identidade.model.User;
+import com.hemovia.api.identidade.model.enums.Role;
+import com.hemovia.api.compartilhado.model.valueobject.Cpf;
+import com.hemovia.api.compartilhado.model.valueobject.Email;
+import com.hemovia.api.identidade.service.port.output.AccessTokenIssuer;
+import com.hemovia.api.compartilhado.service.port.output.ClockProvider;
 import com.hemovia.api.support.RouteGraphFixtures;
 import jakarta.servlet.http.Cookie;
 import java.time.ZoneOffset;
@@ -86,7 +86,7 @@ class DeliveryRouteAcceptanceTest {
     @Test @DisplayName("@spec:AC-053 rota ausente ou prazo impossível desfaz reserva")
     void ac053RollsBackMissingRouteAndDeadline() throws Exception {
         jdbc.update("delete from route_nodes where id=?", destination);
-        roads.failures.add(new com.hemovia.api.model.exception.InvalidRouteException("Não há rota viária entre os pontos."));
+        roads.failures.add(new com.hemovia.api.expedicao.model.exception.InvalidRouteException("Não há rota viária entre os pontos."));
         allocate().andExpect(status().isUnprocessableEntity()); assertUnchanged();
         destination = RouteGraphFixtures.hospital(jdbc, hospital);
         RouteGraphFixtures.edge(jdbc, origin, destination, 60);

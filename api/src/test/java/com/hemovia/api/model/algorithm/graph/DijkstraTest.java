@@ -1,7 +1,10 @@
 package com.hemovia.api.model.algorithm.graph;
 
-import com.hemovia.api.model.exception.InvalidRouteException;
-import com.hemovia.api.model.valueobject.GeoPoint;
+
+import com.hemovia.api.expedicao.model.algorithm.graph.Dijkstra;
+import com.hemovia.api.expedicao.model.algorithm.graph.RoutingGraph;
+import com.hemovia.api.expedicao.model.exception.InvalidRouteException;
+import com.hemovia.api.compartilhado.model.valueobject.GeoPoint;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;

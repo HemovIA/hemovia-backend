@@ -13,7 +13,7 @@ spring:
     locations: classpath:db/migration
     clean-disabled: true
 springdoc:
-  packages-to-scan: com.hemovia.api.controller
+  packages-to-scan: com.hemovia.api
   api-docs:
     enabled: ${HEMOVIA_API_DOCS_ENABLED:true}
   swagger-ui:

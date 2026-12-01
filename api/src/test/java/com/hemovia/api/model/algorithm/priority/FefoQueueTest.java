@@ -1,7 +1,9 @@
 package com.hemovia.api.model.algorithm.priority;
 
-import com.hemovia.api.model.entity.BloodBag;
-import com.hemovia.api.model.enums.BloodBagStatus;
+
+import com.hemovia.api.estoque.model.algorithm.priority.FefoQueue;
+import com.hemovia.api.estoque.model.entity.BloodBag;
+import com.hemovia.api.estoque.model.enums.BloodBagStatus;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

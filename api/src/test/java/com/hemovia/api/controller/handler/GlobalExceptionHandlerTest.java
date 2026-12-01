@@ -1,7 +1,9 @@
 package com.hemovia.api.controller.handler;
 
-import com.hemovia.api.service.port.output.ClockProvider;
-import com.hemovia.api.service.config.SystemClockProvider;
+
+import com.hemovia.api.compartilhado.controller.handler.GlobalExceptionHandler;
+import com.hemovia.api.compartilhado.service.port.output.ClockProvider;
+import com.hemovia.api.compartilhado.service.config.SystemClockProvider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
