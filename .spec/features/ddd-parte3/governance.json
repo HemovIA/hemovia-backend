@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "large": true,
+  "documentationContract": "onp-docs-v1",
+  "domains": [
+    "arquitetura",
+    "estoque",
+    "requisicoes"
+  ],
+  "clientRequest": "Use a onp-spec-driven para implementar as features, crie uma branch baseada na develop e na hora do PR o CI deve barrar caso dê algum erro.",
+  "review": null,
+  "decisions": []
+}
