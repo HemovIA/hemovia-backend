@@ -18,14 +18,14 @@
 
 ## T-075 — Usar o agregado na alocação e publicar ReservaConfirmada (refatoração) [pendente]
 
-- Refs: US-050, US-054, AC-167, AC-030, AC-031
-- Arquivos: api/src/main/java/com/hemovia/api/estoque/service/ReservaDeBolsas.java, api/src/main/java/com/hemovia/api/estoque/service/usecase/ConfirmarReservaDeBolsas.java, api/src/main/java/com/hemovia/api/estoque/model/domain/evento/ReservaConfirmada.java, api/src/main/java/com/hemovia/api/requisicoes/service/ReservaConfirmadaListener.java, api/src/main/java/com/hemovia/api/requisicoes/service/usecase/AllocateBloodRequest.java
+- Refs: US-050, US-053, US-054, AC-166, AC-167
+- Arquivos: api/src/main/java/com/hemovia/api/estoque/model/contrato/ReservaDeBolsas.java, api/src/main/java/com/hemovia/api/estoque/model/contrato/PedidoDeReserva.java, api/src/main/java/com/hemovia/api/estoque/model/contrato/ConsultaDeReservas.java, api/src/main/java/com/hemovia/api/estoque/repository/adapter/ConsultaDeReservasAdapter.java, api/src/main/java/com/hemovia/api/estoque/service/usecase/ConfirmarReservaDeBolsas.java, api/src/main/java/com/hemovia/api/estoque/model/domain/evento/ReservaConfirmada.java, api/src/main/java/com/hemovia/api/estoque/repository/port/RequestAllocationStore.java, api/src/main/java/com/hemovia/api/estoque/repository/adapter/RequestAllocationStoreAdapter.java, api/src/main/java/com/hemovia/api/requisicoes/service/ReservaConfirmadaListener.java, api/src/main/java/com/hemovia/api/requisicoes/service/usecase/AllocateBloodRequest.java, api/src/main/java/com/hemovia/api/requisicoes/model/contrato/ConsultaDeRequisicoes.java, api/src/main/java/com/hemovia/api/requisicoes/repository/adapter/ConsultaDeRequisicoesAdapter.java, api/src/main/java/com/hemovia/api/rede/model/contrato/RedeDeAtendimento.java, api/src/main/java/com/hemovia/api/rede/repository/adapter/RedeDeAtendimentoAdapter.java, api/src/main/java/com/hemovia/api/doacao/model/contrato/CadastroDePessoas.java, api/src/main/java/com/hemovia/api/doacao/repository/adapter/CadastroDePessoasAdapter.java, api/src/main/java/com/hemovia/api/expedicao/model/contrato/ConsultaDeTransportes.java, api/src/main/java/com/hemovia/api/expedicao/repository/adapter/ConsultaDeTransportesAdapter.java, api/src/main/java/com/hemovia/api/expedicao/repository/port/DeliveryRouteStore.java, api/src/main/java/com/hemovia/api/expedicao/repository/adapter/DeliveryRouteStoreAdapter.java, api/src/main/java/com/hemovia/api/expedicao/service/usecase/RegisterAllocationRoute.java, api/src/main/java/com/hemovia/api/identidade/model/contrato/ConsultaDeUsuarios.java, api/src/main/java/com/hemovia/api/identidade/repository/adapter/ConsultaDeUsuariosAdapter.java, api/src/test/java/com/hemovia/api/estoque/service/usecase/ReservaConfirmadaEventoTest.java
 - Notas: O caso de uso de Requisições deixa de acessar as bolsas e chama a interface pública de Estoque. O contrato HTTP não muda.
 
 ## T-076 — Mover o código para pacotes por contexto e reforçar o ArchUnit [pendente]
 
 - Refs: US-053, AC-165, AC-166
-- Arquivos: api/src/main/java/com/hemovia/api/**, api/src/test/java/com/hemovia/api/architecture/ArquiteturaTest.java, api/src/test/java/com/hemovia/api/architecture/RegrasDeArquitetura.java, api/src/main/resources/application.yaml
+- Arquivos: api/src/main/java/com/hemovia/api/**, api/src/test/java/com/hemovia/api/architecture/ArquiteturaTest.java, api/src/test/java/com/hemovia/api/architecture/RegrasDeArquitetura.java, api/src/test/java/com/hemovia/api/architecture/ContextosTest.java, api/src/main/resources/application.yaml, scripts/spec-java/mover-por-contexto.mjs, scripts/spec-java/mapa-contextos.json
 - Notas: Script de movimentação com mapa explícito de classe para contexto. Os testes continuam nos pacotes atuais, só com os imports atualizados.
 
 ## T-077 — Executar o cenário Gherkin com Cucumber [pendente]
@@ -37,7 +37,7 @@
 ## T-078 — Deploy automático na main e teste de fumaça [pendente]
 
 - Refs: US-055, AC-168
-- Arquivos: .github/workflows/ci-cd.yml, api/src/test/java/com/hemovia/api/architecture/EsteiraTest.java
+- Arquivos: .github/workflows/ci-cd.yml, .github/workflows/deploy-aws-demo.yml, api/src/test/java/com/hemovia/api/architecture/EsteiraTest.java
 - Notas: O deploy reutiliza deploy-aws-demo.yml e só roda após test e image.
 
 ## T-079 — README com Arquitetura e Uso de IA [pendente]

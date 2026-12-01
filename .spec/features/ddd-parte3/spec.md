@@ -3,7 +3,7 @@
 # Spec: Alocar bolsa compatível com DDD em código (Parte 3)
 
 > feature: ddd-parte3
-> status: revisado
+> status: em-implementacao
 
 ## Contexto
 

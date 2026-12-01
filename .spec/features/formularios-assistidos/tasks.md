@@ -6,7 +6,7 @@ Execução manual sequencial e modelo autorizados.
 
 ## T-046 — Cadastro e consulta de doadores [concluida]
 - Refs: US-032, AC-094, AC-095, AC-107
-- Arquivos: api/src/main/java/com/hemovia/api/model/entity/Person.java, api/src/main/java/com/hemovia/api/repository/jpa/PersonRepository.java, api/src/main/resources/db/migration/V17__add_donor_cpf.sql, api/src/main/java/com/hemovia/api/controller/DonorController.java, api/src/main/java/com/hemovia/api/controller/security/SecurityConfig.java, api/src/main/java/com/hemovia/api/dto/request/DonorRequest.java, api/src/main/java/com/hemovia/api/dto/response/DonorResponse.java, api/src/main/java/com/hemovia/api/service/usecase/donor/ManageDonors.java, api/src/test/java/com/hemovia/api/controller/DonorAcceptanceTest.java, api/src/test/java/com/hemovia/api/model/DonorMigrationIT.java, api/src/test/java/com/hemovia/api/service/usecase/donor/ManageDonorsTest.java
+- Arquivos: api/src/main/java/com/hemovia/api/doacao/model/entity/Person.java, api/src/main/java/com/hemovia/api/doacao/repository/jpa/PersonRepository.java, api/src/main/resources/db/migration/V17__add_donor_cpf.sql, api/src/main/java/com/hemovia/api/doacao/controller/DonorController.java, api/src/main/java/com/hemovia/api/identidade/controller/security/SecurityConfig.java, api/src/main/java/com/hemovia/api/doacao/dto/request/DonorRequest.java, api/src/main/java/com/hemovia/api/doacao/dto/response/DonorResponse.java, api/src/main/java/com/hemovia/api/doacao/service/usecase/ManageDonors.java, api/src/test/java/com/hemovia/api/controller/DonorAcceptanceTest.java, api/src/test/java/com/hemovia/api/model/DonorMigrationIT.java, api/src/test/java/com/hemovia/api/service/usecase/donor/ManageDonorsTest.java
 - Modelo: gpt-6.1-terra
 - Esforço: medio
 
