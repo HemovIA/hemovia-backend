@@ -1,11 +1,11 @@
 {
   "feature": "poous04-emissao-requisicoes",
-  "timestamp": "2026-12-01T15:46:48.546Z",
-  "gitRev": "b7f4afd",
+  "timestamp": "2026-12-01T19:21:17.354Z",
+  "gitRev": "43bd15d",
   "command": "node scripts/spec-java/run-spec-tests.mjs",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 156,
+  "testsParsed": 168,
   "results": {
     "AC-022": {
       "status": "pass",

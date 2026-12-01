@@ -1,11 +1,11 @@
 {
   "feature": "mascaras-cadastros",
-  "timestamp": "2026-12-01T15:40:25.456Z",
-  "gitRev": "b7f4afd",
+  "timestamp": "2026-12-01T19:13:02.072Z",
+  "gitRev": "43bd15d",
   "command": "node scripts/spec-java/run-spec-tests.mjs",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 156,
+  "testsParsed": 168,
   "results": {
     "AC-109": {
       "status": "pass",
