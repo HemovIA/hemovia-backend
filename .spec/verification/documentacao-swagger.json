@@ -1,11 +1,11 @@
 {
   "feature": "documentacao-swagger",
-  "timestamp": "2026-12-01T15:30:00.350Z",
-  "gitRev": "b7f4afd",
+  "timestamp": "2026-12-01T19:01:39.731Z",
+  "gitRev": "43bd15d",
   "command": "node scripts/spec-java/run-spec-tests.mjs",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 156,
+  "testsParsed": 168,
   "results": {
     "AC-016": {
       "status": "pass",

@@ -3,7 +3,7 @@
 # Spec: Alocar bolsa compatível com DDD em código (Parte 3)
 
 > feature: ddd-parte3
-> status: em-implementacao
+> status: auditada
 
 ## Contexto
 
@@ -123,7 +123,7 @@ Como squad, quero que a esteira publique a `main` depois dos testes e rode um te
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-021 | Mover todo o código para pacotes por contexto é aceito, desde que as specs anteriores tenham os caminhos atualizados e as provas regravadas. | confirmada | Usuário escolheu "Mover tudo por contexto" em 01/12/2026. |
-| ASM-022 | A estrutura "contexto primeiro" (`<contexto>.<camada>`) atende melhor à rubrica do que a árvore "camada primeiro" da Parte 2; a diferença fica explicada no README. | aberta | Diferença aceita pelo enunciado quando explicada no README. |
+| ASM-022 | A estrutura "contexto primeiro" (`<contexto>.<camada>`) atende melhor à rubrica do que a árvore "camada primeiro" da Parte 2; a diferença fica explicada no README. | confirmada | Diferença explicada no README; o usuário fez o merge do PR #89 (HemovIA/hemovia-backend) em 01/12/2026. |
 | ASM-023 | O merge na `main` e o deploy real ficam com o squad. | confirmada | Usuário escolheu "Só preparar a esteira" em 01/12/2026. |
 
 ## Perguntas em aberto

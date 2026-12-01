@@ -1,0 +1,72 @@
+{
+  "feature": "ddd-parte3",
+  "timestamp": "2026-12-01T18:27:49.646Z",
+  "gitRev": "43bd15d",
+  "command": "node scripts/spec-java/run-spec-tests.mjs",
+  "reporter": "tap",
+  "exitCode": 0,
+  "testsParsed": 168,
+  "results": {
+    "AC-158": {
+      "status": "pass",
+      "testName": "@spec:AC-158 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    },
+    "AC-159": {
+      "status": "pass",
+      "testName": "@spec:AC-159 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    },
+    "AC-160": {
+      "status": "pass",
+      "testName": "@spec:AC-160 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    },
+    "AC-161": {
+      "status": "pass",
+      "testName": "@spec:AC-161 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    },
+    "AC-162": {
+      "status": "pass",
+      "testName": "@spec:AC-162 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    },
+    "AC-163": {
+      "status": "pass",
+      "testName": "@spec:AC-163 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    },
+    "AC-164": {
+      "status": "pass",
+      "testName": "@spec:AC-164 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    },
+    "AC-165": {
+      "status": "pass",
+      "testName": "@spec:AC-165 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    },
+    "AC-166": {
+      "status": "pass",
+      "testName": "@spec:AC-166 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    },
+    "AC-167": {
+      "status": "pass",
+      "testName": "@spec:AC-167 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    },
+    "AC-168": {
+      "status": "pass",
+      "testName": "@spec:AC-168 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    },
+    "AC-169": {
+      "status": "pass",
+      "testName": "@spec:AC-169 casos JUnit obrigatórios, inclusive PostgreSQL",
+      "method": "tap"
+    }
+  },
+  "principles": {}
+}
