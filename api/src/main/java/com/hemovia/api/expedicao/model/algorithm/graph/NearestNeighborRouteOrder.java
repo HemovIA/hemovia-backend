@@ -3,11 +3,9 @@ package com.hemovia.api.expedicao.model.algorithm.graph;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Busca gulosa de vizinho mais próximo sobre uma matriz de tempos.
- * Índice 0 é a origem; os índices 1..n são paradas. Valores negativos indicam
- * trechos indisponíveis. A ordem retornada serve como rota inicial do otimizador.
- */
+// Busca gulosa de vizinho mais próximo sobre uma matriz de tempos.
+// Índice 0 é a origem; os índices 1..n são paradas. Valores negativos indicam
+// trechos indisponíveis. A ordem retornada serve como rota inicial do otimizador.
 public final class NearestNeighborRouteOrder {
     private NearestNeighborRouteOrder() { }
 

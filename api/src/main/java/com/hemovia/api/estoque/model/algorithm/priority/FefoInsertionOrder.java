@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** Ordena por validade com inserção ordenada, como especificado para a AED U2. */
+// Ordena por validade com inserção ordenada, como especificado para a AED U2.
 public final class FefoInsertionOrder {
     private FefoInsertionOrder() { }
 
