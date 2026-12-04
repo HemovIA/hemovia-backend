@@ -1,6 +1,7 @@
 package com.hemovia.api.expedicao.service.usecase;
 
 import com.hemovia.api.expedicao.dto.internal.TripPlan.Candidate;
+import com.hemovia.api.expedicao.model.algorithm.graph.NearestNeighborRouteOrder;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,8 +28,33 @@ final class StopSequenceOptimizer {
     }
 
     Result solve() {
+        seedWithNearestNeighbor();
         search(new ArrayList<>(), 0, 0, 0, 0, 0, new long[4]);
         return best;
+    }
+
+    private void seedWithNearestNeighbor() {
+        List<Integer> order = NearestNeighborRouteOrder.find(times, returnToCenter);
+        if (order.size() != stops.size()) return;
+        long elapsed = 0;
+        long lateness = 0;
+        int late = 0;
+        int from = 0;
+        long[] priorities = new long[4];
+        for (int next : order) {
+            elapsed += times[from][next] + serviceSeconds;
+            Instant delivery = departure.plusSeconds(elapsed);
+            for (Candidate item : stops.get(next - 1)) {
+                priorities[3 - item.priority().ordinal()] += elapsed;
+                if (item.deadline() != null && delivery.isAfter(item.deadline())) {
+                    late++;
+                    lateness += java.time.Duration.between(item.deadline(), delivery).toMillis();
+                }
+            }
+            from = next;
+        }
+        long back = returnToCenter ? times[from][0] : 0;
+        if (back >= 0) best = new Result(order, late, lateness, priorities, elapsed + back);
     }
 
     private void search(List<Integer> order, int visited, int origin, long elapsed,

@@ -16,11 +16,11 @@ import jakarta.persistence.EntityManager;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 @Repository
 public class RequestAllocationStoreAdapter implements RequestAllocationStore {
@@ -53,7 +53,8 @@ public class RequestAllocationStoreAdapter implements RequestAllocationStore {
 
     @Override
     public Allocation reserve(Alocacao alocacao, List<BloodBag> lockedBags) {
-        var porId = lockedBags.stream().collect(Collectors.toMap(BloodBag::getId, Function.identity()));
+        Map<UUID, BloodBag> porId = new HashMap<>();
+        for (BloodBag bag : lockedBags) porId.put(bag.getId(), bag);
         var allocation = new Allocation();
         // A Requisição pertence a outro contexto: a Alocação guarda só a referência pelo ID
         allocation.setRequest(entityManager.getReference(BloodRequest.class, alocacao.requisicaoId()));

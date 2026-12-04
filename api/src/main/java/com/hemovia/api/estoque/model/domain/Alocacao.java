@@ -1,8 +1,8 @@
 package com.hemovia.api.estoque.model.domain;
 
+import com.hemovia.api.estoque.model.algorithm.priority.FefoInsertionOrder;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -50,8 +50,8 @@ public final class Alocacao {
         }
         var elegiveis = candidatas.stream()
                 .filter(this::elegivel)
-                .sorted(Comparator.comparing(BolsaCandidata::validade))
                 .toList();
+        elegiveis = FefoInsertionOrder.sort(elegiveis);
         if (elegiveis.size() < quantidade.valor()) {
             throw new EstoqueInsuficienteException(elegiveis.size(), quantidade.valor());
         }
