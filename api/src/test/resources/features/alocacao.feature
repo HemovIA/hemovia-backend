@@ -20,8 +20,11 @@ Funcionalidade: Alocar bolsas de hemácias para uma requisição
     Dado que uma operadora do hemocentro está autenticada
     E há uma requisição pendente de 2 bolsas de hemácias A positivo
     E o hemocentro tem bolsas elegíveis que vencem em 3, 10 e 30 dias
+    E há uma bolsa B positivo com validade em 1 dia, incompatível com a requisição
     Quando a operadora solicita a alocação com CSRF válido
     Então a API responde 201
+    E a resposta contém a rota calculada para o hospital
     E as bolsas que vencem em 3 e 10 dias ficam em "RESERVED"
     E a bolsa que vence em 30 dias continua em "AVAILABLE"
+    E a bolsa incompatível continua em "AVAILABLE"
     E a requisição fica em "ALLOCATED"

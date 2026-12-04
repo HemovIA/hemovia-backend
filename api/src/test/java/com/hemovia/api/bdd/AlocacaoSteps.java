@@ -54,6 +54,7 @@ public class AlocacaoSteps {
     private UUID noHemocentro;
     private UUID noHospital;
     private UUID requisicao;
+    private UUID bolsaIncompativel;
     private Cookie sessao;
     private MvcResult resposta;
     private final List<UUID> bolsas = new ArrayList<>();
@@ -113,6 +114,11 @@ public class AlocacaoSteps {
         for (int dias : List.of(terceira, primeira, segunda)) bolsaPorDias.put(dias, bolsa("A", "POSITIVE", dias));
     }
 
+    @E("há uma bolsa B positivo com validade em 1 dia, incompatível com a requisição")
+    public void bolsaIncompativel() {
+        bolsaIncompativel = bolsa("B", "POSITIVE", 1);
+    }
+
     @Quando("a operadora solicita a alocação com CSRF válido")
     public void solicitaAlocacao() throws Exception {
         Cookie csrf = mvc.perform(get("/api/v1/auth/csrf")).andReturn().getResponse().getCookie("XSRF-TOKEN");
@@ -129,6 +135,14 @@ public class AlocacaoSteps {
     @Então("a API responde {int}")
     public void responde(int status) {
         assertThat(resposta.getResponse().getStatus()).isEqualTo(status);
+    }
+
+    @Então("a resposta contém a rota calculada para o hospital")
+    public void respostaComRota() throws Exception {
+        var body = json.readTree(resposta.getResponse().getContentAsString());
+        assertThat(body.get("route")).isNotNull();
+        assertThat(body.get("route").get("nodeIds").isArray()).isTrue();
+        assertThat(body.get("route").get("estimatedDurationSeconds").asLong()).isPositive();
     }
 
     @E("a requisição continua em {string}")
@@ -156,6 +170,11 @@ public class AlocacaoSteps {
     @E("a bolsa que vence em {int} dias continua em {string}")
     public void bolsaContinuaEm(int dias, String estado) {
         assertThat(estadoDaBolsa(bolsaPorDias.get(dias))).isEqualTo(estado);
+    }
+
+    @E("a bolsa incompatível continua em {string}")
+    public void bolsaIncompativelContinuaEm(String estado) {
+        assertThat(estadoDaBolsa(bolsaIncompativel)).isEqualTo(estado);
     }
 
     @E("nenhuma alocação ou reserva é gravada para a requisição")
