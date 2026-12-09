@@ -27,6 +27,7 @@ O anexo de procedimentos do regulamento fixa espera de sete dias quando o servi�
 | Cirurgias e odontologia | O prazo varia pelo procedimento e a equipe precisa considerar a recuperação. Identificar qual procedimento a pessoa fez antes de fornecer prazo específico. | Portaria, Anexo 2 do Anexo IV-B |
 | Medicamentos | A avaliação considera o medicamento e o motivo do uso. Orientar a informar à equipe o que usa e a manter o tratamento conforme prescrito. | Portaria, Anexo IV-B, art. 44 e Anexo 3 |
 | Doenças e sintomas | Adiar a doação com sintomas de gripe ou resfriado e conferir o prazo de recuperação. Para dengue, o FAQ informa quatro semanas após a recuperação completa nos casos sem gravidade e seis meses nos casos graves. | FAQ do Ministério da Saúde |
+| Condições de saúde | Diabetes (tipo e uso de insulina), hepatite (idade e tipo), hipotireoidismo, malária e traço falciforme ou talassêmico têm ficha própria. Revisado em 9 de dezembro de 2026. | FAQ do Ministério da Saúde |
 | Local de doação | Consultar a lista nacional e verificar diretamente com a unidade o agendamento, o horário e os documentos exigidos. | Lista de Hemocentros no Brasil e FAQ do Ministério da Saúde |
 
 ## Atualização

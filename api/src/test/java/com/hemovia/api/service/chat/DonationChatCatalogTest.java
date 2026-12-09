@@ -67,7 +67,12 @@ class DonationChatCatalogTest {
                 Map.entry("piercing", List.of("quatro meses após a retirada", ORDINANCE)),
                 Map.entry("gestacao", List.of("12 semanas após o parto ou abortamento", ORDINANCE)),
                 Map.entry("menstruacao", List.of("A menstruação por si só", FAQ)),
-                Map.entry("transfusao", List.of("quatro meses a partir da data da transfusão", FAQ)));
+                Map.entry("transfusao", List.of("quatro meses a partir da data da transfusão", FAQ)),
+                Map.entry("diabetes", List.of("em uso de insulina, não pode doar", FAQ)),
+                Map.entry("hepatite", List.of("hepatite B ou C é inaptidão definitiva", FAQ)),
+                Map.entry("hipotireoidismo", List.of("tireoide esteja bem regulada", FAQ)),
+                Map.entry("malaria", List.of("espécie do parasita", FAQ)),
+                Map.entry("traco-falciforme", List.of("não impede automaticamente", FAQ)));
         expected.forEach((id, known) -> {
             DonationChatResponse response = catalog.respond(List.of(id));
             assertThat(response.answer()).as(id).contains(known.getFirst());

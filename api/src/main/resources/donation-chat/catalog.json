@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revisedOn": "2026-11-27",
+  "revisedOn": "2026-12-09",
   "sources": {
     "portaria": {
       "title": "Portaria GM/MS nº 11.685/2026",
@@ -163,6 +163,61 @@
       "appliesWhen": "Dúvidas sobre voltar a doar após dengue.",
       "answer": "Segundo o Ministério da Saúde, a espera é de quatro semanas após a recuperação completa para dengue sem gravidade e de seis meses para dengue grave. Confirme o prazo com o hemocentro se tiver dúvidas sobre o quadro ou a data de recuperação.",
       "referenceSection": "FAQ, orientação sobre dengue",
+      "sourceIds": [
+        "faq",
+        "hemocentros"
+      ]
+    },
+    {
+      "id": "diabetes",
+      "topic": "Diabetes",
+      "appliesWhen": "Diabetes, glicemia alta, insulina ou remédio para diabetes, inclusive perguntas em primeira pessoa como 'sou diabético, posso doar?'. Prefira esta ficha à de medicamentos e ao encaminhamento.",
+      "answer": "Depende do tipo de diabetes e do tratamento. Pessoas com diabetes tipo 2 bem controlado apenas com alimentação, hábitos saudáveis ou remédios de tomar pela boca podem doar. Quem tem diabetes tipo 1, ou tipo 2 em uso de insulina, não pode doar: é uma inaptidão definitiva. A equipe do hemocentro faz a avaliação individual na triagem.",
+      "referenceSection": "FAQ, orientação sobre diabetes",
+      "sourceIds": [
+        "faq",
+        "hemocentros"
+      ]
+    },
+    {
+      "id": "hepatite",
+      "topic": "Hepatite",
+      "appliesWhen": "Hepatite atual ou passada, de qualquer tipo, inclusive perguntas em primeira pessoa.",
+      "answer": "Depende da idade em que teve a hepatite e do tipo. Quem teve hepatite antes dos 13 anos pode doar. Depois dessa idade, quem teve hepatite A pode doar se estiver totalmente curado e puder comprovar o diagnóstico da época; hepatite B ou C é inaptidão definitiva. Se tiver exames ou laudos, leve para a triagem.",
+      "referenceSection": "FAQ, orientação sobre hepatite",
+      "sourceIds": [
+        "faq",
+        "hemocentros"
+      ]
+    },
+    {
+      "id": "hipotireoidismo",
+      "topic": "Hipotireoidismo",
+      "appliesWhen": "Hipotireoidismo ou remédio para a tireoide em tratamento de hipotireoidismo. Prefira esta ficha à de medicamentos.",
+      "answer": "Na maioria dos casos, quem tem hipotireoidismo pode doar, desde que a tireoide esteja bem regulada e o tratamento estável. Informe o remédio e a dosagem na triagem. Levar exames recentes, como TSH e T4 livre, pode ajudar.",
+      "referenceSection": "FAQ, orientação sobre hipotireoidismo",
+      "sourceIds": [
+        "faq",
+        "hemocentros"
+      ]
+    },
+    {
+      "id": "malaria",
+      "topic": "Malária",
+      "appliesWhen": "Dúvidas sobre doação depois de ter malária.",
+      "answer": "O prazo depende do tratamento feito e da espécie do parasita. Informe na triagem que teve malária e, se possível, apresente os registros do diagnóstico e do tratamento. A equipe do hemocentro define se e quando você pode doar.",
+      "referenceSection": "FAQ, orientação sobre malária",
+      "sourceIds": [
+        "faq",
+        "hemocentros"
+      ]
+    },
+    {
+      "id": "traco-falciforme",
+      "topic": "Traço falciforme ou talassêmico",
+      "appliesWhen": "Traço falciforme ou traço talassêmico. Não use para a doença falciforme ou a talassemia.",
+      "answer": "Ter apenas o traço falciforme não impede automaticamente a doação, mas o uso do sangue doado pode ter restrições. Informe essa condição na triagem, onde a avaliação é individual, inclusive no caso de traço talassêmico.",
+      "referenceSection": "FAQ, orientação sobre traço falciforme e talassêmico",
       "sourceIds": [
         "faq",
         "hemocentros"
